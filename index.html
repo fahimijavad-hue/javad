@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۱ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۲ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -527,35 +527,92 @@
       align-items: center;
     }
 
+    /* دکمه ثابت و لمسیِ ظریف برای باز/بسته کردن نوار تنظیمات در حالت تمام‌صفحه */
+    .fs-hud-toggle {
+      display: none;
+      position: fixed;
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      left: 8px;
+      z-index: 68;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--bg-toolbar) 86%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+      color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      opacity: 0.52;
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.is-fullscreen .fs-hud-toggle { display: inline-flex; }
+    .fs-hud-toggle:hover,
+    .fs-hud-toggle:active { opacity: 1; }
+    body.is-fullscreen.fs-hud-open .fs-hud-toggle {
+      opacity: 1;
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .fs-hud-toggle .fs-ico-close { display: none; }
+    body.is-fullscreen.fs-hud-open .fs-hud-toggle .fs-ico-open { display: none; }
+    body.is-fullscreen.fs-hud-open .fs-hud-toggle .fs-ico-close { display: block; }
+
+    /* نوار شناور تمام‌صفحه: در حالت پیش‌فرض کاملاً مخفی؛ با لمس آیکون بالا به نرمی ظاهر و با لمس دوباره مخفی می‌شود */
     .fs-hud {
       display: none;
       position: fixed;
-      top: 8px;
+      top: calc(8px + env(safe-area-inset-top, 0px));
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
       z-index: 65;
-      background: color-mix(in srgb, var(--bg-toolbar) 92%, transparent);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--bg-toolbar) 95%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 4px 8px;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
       align-items: center;
       gap: 4px;
-      transition: opacity 0.28s ease;
-      max-width: 96vw;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      max-width: calc(100vw - 104px);
       flex-wrap: nowrap;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    .fs-hud::-webkit-scrollbar { display: none; }
     body.is-fullscreen .fs-hud { display: flex; }
-    .fs-hud.dimmed { opacity: 0.2; }
-    .fs-hud:hover, .fs-hud:focus-within { opacity: 1 !important; }
+    body.is-fullscreen.fs-hud-open .fs-hud {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (max-width: 680px) {
+      .fs-hud {
+        left: 48px;
+        right: 8px;
+        max-width: none;
+        transform: translateY(-140%);
+      }
+      body.is-fullscreen.fs-hud-open .fs-hud {
+        transform: translateY(0);
+      }
+    }
     .fs-hud button {
       font-size: 11.5px;
       padding: 4px 7px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .fs-page-label {
       font-size: 11.5px;
@@ -563,6 +620,7 @@
       padding: 0 5px;
       color: var(--text-main);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* ==================== ناحیه اصلی مصحف و حاشیه بیرونی اطلاعات صفحه ==================== */
@@ -3034,6 +3092,18 @@
       <span id="fontBadge" class="badge-status" style="display:none;">۱۴۰۵</span>
     </div>
   </header>
+
+  <!-- ==================== دکمه ثابت و لمسی نمایش/مخفی کردن نوار تمام‌صفحه ==================== -->
+  <button id="fsHudToggleBtn" class="fs-hud-toggle" title="نمایش نوار تنظیمات تمام‌صفحه" aria-label="نمایش یا مخفی کردن نوار تنظیمات تمام‌صفحه" aria-expanded="false">
+    <svg class="fs-ico-open" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor"/>
+      <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/>
+      <line x1="4" y1="17" x2="20" y2="17"/><circle cx="10" cy="17" r="2" fill="currentColor"/>
+    </svg>
+    <svg class="fs-ico-close" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
 
   <!-- ==================== نوار شناور تمام‌صفحه ==================== -->
   <div id="fsHud" class="fs-hud">
@@ -7120,24 +7190,39 @@
     }
 
     // ==================== تمام‌صفحه ====================
+    let fsHudOpen = false;
+
+    function setFsHudOpen(open) {
+      fsHudOpen = Boolean(open && isFullscreen);
+      document.body.classList.toggle('fs-hud-open', fsHudOpen);
+      const btn = document.getElementById('fsHudToggleBtn');
+      if (btn) {
+        btn.setAttribute('aria-expanded', fsHudOpen ? 'true' : 'false');
+        btn.title = fsHudOpen ? 'مخفی کردن نوار تنظیمات' : 'نمایش نوار تنظیمات تمام‌صفحه';
+      }
+      if (!fsHudOpen) closeAllMenus();
+    }
+
+    function toggleFsHud() {
+      if (!isFullscreen) return;
+      setFsHudOpen(!fsHudOpen);
+    }
+
     function wakeFsHud() {
-      const hud = document.getElementById('fsHud');
-      hud.classList.remove('dimmed');
-      clearTimeout(hudDimTimer);
-      if (isFullscreen) hudDimTimer = setTimeout(() => hud.classList.add('dimmed'), 3200);
+      // نوار تنظیمات تمام‌صفحه اکنون صرفاً به صورت دستی با لمس آیکون بالا باز و بسته می‌شود
     }
 
     async function toggleFullscreen() {
       if (!isFullscreen) {
         isFullscreen = true;
         document.body.classList.add('is-fullscreen');
+        setFsHudOpen(false);
         try {
           const el = document.documentElement;
           if (el.requestFullscreen) await el.requestFullscreen();
           else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
         } catch (e) {}
         fitPagesToViewport();
-        wakeFsHud();
       } else {
         exitFullscreenMode();
       }
@@ -7145,6 +7230,7 @@
 
     function exitFullscreenMode() {
       isFullscreen = false;
+      setFsHudOpen(false);
       document.body.classList.remove('is-fullscreen');
       clearTimeout(hudDimTimer);
       try {
@@ -7157,6 +7243,7 @@
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement && isFullscreen) {
         isFullscreen = false;
+        setFsHudOpen(false);
         document.body.classList.remove('is-fullscreen');
         fitPagesToViewport();
       }
@@ -11907,6 +11994,7 @@
 
       document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
       document.getElementById('fsBtnExit').addEventListener('click', exitFullscreenMode);
+      document.getElementById('fsHudToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleFsHud(); });
 
       document.getElementById('btnBookmark').addEventListener('click', () => {
         const visible = getVisiblePages();
