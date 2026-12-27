@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۲۸ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۰ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -138,17 +138,27 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html {
+      height: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
 
     body {
       font-family: 'Vazirmatn', 'Vazir', Tahoma, sans-serif;
       background: var(--bg-app);
       color: var(--text-main);
+      width: 100%;
+      max-width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       transition: background 0.2s, color 0.2s;
       overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* ==================== نوار ابزار بالا (تک‌ردیفه، مینیمال و گوشه‌های گرد) ==================== */
@@ -186,8 +196,23 @@
       flex-shrink: 0;
     }
 
+    .toolbar { width: 100%; max-width: 100%; }
     #surahSelect { max-width: 122px; }
     #juzSelect { max-width: 94px; }
+
+    /* فشرده‌سازی هوشمند نوار ابزار روی تبلت و صفحه‌نمایش‌های متوسط تا همه آیکون‌ها در یک ردیف بدون بریدگی جا بگیرند */
+    @media (max-width: 1260px) {
+      .toolbar { padding: 4px 6px; gap: 3px; min-height: 36px; }
+      .toolbar-group { gap: 2.5px; }
+      .toolbar button, .toolbar select, .toolbar input { font-size: 11px; padding: 3px 5.5px; border-radius: 9px; }
+      .toolbar .page-input { width: 54px; padding: 3px 4px; }
+      #surahSelect { max-width: 96px; }
+      #juzSelect { max-width: 72px; }
+    }
+    @media (max-width: 900px) {
+      .toolbar { justify-content: flex-start; gap: 4px; }
+      .toolbar button, .toolbar select, .toolbar input { font-size: 11.5px; padding: 3.5px 6px; }
+    }
 
     button, select, input {
       font-family: inherit;
@@ -543,12 +568,21 @@
     /* ==================== ناحیه اصلی مصحف و حاشیه بیرونی اطلاعات صفحه ==================== */
     .stage {
       flex: 1;
+      width: 100%;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 6px;
+      overflow: hidden;
+      position: relative;
       touch-action: pan-y;
+    }
+    body.is-zoomed .stage {
+      overflow: auto;
+      align-items: safe center;
+      justify-content: safe center;
     }
 
     .mushaf-spread {
@@ -1087,6 +1121,59 @@
       font-size: 7.8px;
       opacity: 0.78;
       line-height: 1.15;
+    }
+
+    /* ردیف کوچک و فوری انتخاب رنگ هایلایت کلمه (داخل کادر دوصفحه‌ای و سربرگ آیه فعلی) */
+    .ql-hl-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 3.5px 3px;
+      border-top: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+      background: color-mix(in srgb, var(--bg-surface) 45%, transparent);
+      flex-shrink: 0;
+    }
+    .ql-hl-row.visible { display: flex; }
+
+    .inline-hl-dots {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .inline-hl-dots.visible { display: inline-flex; }
+
+    .mini-hl-dot {
+      width: 12px;
+      height: 12px;
+      min-width: 12px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      line-height: 1;
+      transition: transform 0.12s, box-shadow 0.12s;
+      flex-shrink: 0;
+    }
+    .mini-hl-dot:hover { transform: scale(1.16); }
+    .mini-hl-dot.active {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 1.8px var(--bg-page), 0 0 0 3.2px var(--accent);
+    }
+    .mini-hl-dot.c-red { background: var(--hl-red-solid); }
+    .mini-hl-dot.c-yellow { background: var(--hl-yellow-solid); }
+    .mini-hl-dot.c-blue { background: var(--hl-blue-solid); }
+    .mini-hl-dot.c-green { background: var(--hl-green-solid); }
+    .mini-hl-dot.c-clear {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border-color: var(--border);
+      font-weight: 700;
     }
 
     .ql-col-actions {
@@ -2523,6 +2610,7 @@
     }
     body.annot-mode-on.annot-tool-select .page-annot-svg { cursor: default; }
     body.annot-mode-on.annot-tool-text .page-annot-svg { cursor: text; }
+    body.annot-mode-on.annot-tool-smart_hl .page-annot-svg { cursor: text; }
     body.annot-mode-on.annot-tool-eraser .page-annot-svg { cursor: cell; }
 
     .annot-shape {
@@ -3319,6 +3407,14 @@
       <button class="annot-tool-btn" data-annot-tool="highlighter" title="ماژیک هایلایت آزاد (نیمه‌شفاف روی متن)">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
       </button>
+      <button class="annot-tool-btn" data-annot-tool="smart_hl" title="ماژیک هوشمند کلمات (کشیدن روی کلمات یا سطرها برای هایلایت صاف و تمیز)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="9.5" width="14.5" height="6" rx="2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="4.5" y1="6" x2="14.5" y2="6" stroke-width="1.8"/>
+          <line x1="4.5" y1="19" x2="17" y2="19" stroke-width="1.8"/>
+          <path d="M19.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
       <button class="annot-tool-btn" data-annot-tool="line" title="خط صاف (با نگه داشتن Shift کاملاً افقی یا عمودی می‌شود)">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg>
       </button>
@@ -3420,6 +3516,13 @@
         <button class="ql-ico-btn" onclick="closeMyLinkPopover()" title="بستن">✕</button>
       </div>
       <div id="qlTabs" class="ql-tabs"></div>
+      <div id="qlWordHlRow" class="ql-hl-row" title="هایلایت فوری این کلمه">
+        <button class="mini-hl-dot c-red" data-hl-color="red" title="هایلایت قرمز این کلمه" onclick="applyQuickWordHighlight('red')"></button>
+        <button class="mini-hl-dot c-yellow" data-hl-color="yellow" title="هایلایت زرد این کلمه" onclick="applyQuickWordHighlight('yellow')"></button>
+        <button class="mini-hl-dot c-blue" data-hl-color="blue" title="هایلایت آبی این کلمه" onclick="applyQuickWordHighlight('blue')"></button>
+        <button class="mini-hl-dot c-green" data-hl-color="green" title="هایلایت سبز این کلمه" onclick="applyQuickWordHighlight('green')"></button>
+        <button class="mini-hl-dot c-clear" data-hl-color="" title="پاک کردن هایلایت این کلمه" onclick="applyQuickWordHighlight(null)">✕</button>
+      </div>
       <div class="ql-col-actions">
         <button id="qlBtnToggleLink" class="ql-ico-btn" title="لینک دوطرفه در متشابهات من">🔗</button>
         <button id="qlBtnJumpActive" class="ql-ico-btn" title="پرش به این صفحه در مصحف اصلی">↗</button>
@@ -3479,6 +3582,13 @@
             <span id="drawerSourcePage">ص …</span>
             <span id="drawerSourcePctSep">·</span>
             <span id="drawerSourcePct" class="link-meta-tag">۱۰۰٪</span>
+          </div>
+          <div id="drawerWordHlDots" class="inline-hl-dots" title="هایلایت فوری کلمه انتخاب‌شده">
+            <button class="mini-hl-dot c-red" data-hl-color="red" title="هایلایت قرمز این کلمه" onclick="applyDrawerWordHighlight('red')"></button>
+            <button class="mini-hl-dot c-yellow" data-hl-color="yellow" title="هایلایت زرد این کلمه" onclick="applyDrawerWordHighlight('yellow')"></button>
+            <button class="mini-hl-dot c-blue" data-hl-color="blue" title="هایلایت آبی این کلمه" onclick="applyDrawerWordHighlight('blue')"></button>
+            <button class="mini-hl-dot c-green" data-hl-color="green" title="هایلایت سبز این کلمه" onclick="applyDrawerWordHighlight('green')"></button>
+            <button class="mini-hl-dot c-clear" data-hl-color="" title="پاک کردن هایلایت این کلمه" onclick="applyDrawerWordHighlight(null)">✕</button>
           </div>
         </div>
         <div id="drawerAyahText" class="link-card-ayah"></div>
@@ -6922,14 +7032,19 @@
       const totalBaseW = BASE_PAGE_W * visibleCount;
       const totalBaseH = BASE_PAGE_H;
 
+      const vpW = document.documentElement.clientWidth || window.innerWidth;
+      const vpH = (window.visualViewport ? Math.round(window.visualViewport.height) : 0)
+        || window.innerHeight
+        || document.documentElement.clientHeight;
+
       let availW, availH;
       if (isFullscreen) {
-        availW = window.innerWidth - 10;
-        availH = window.innerHeight - 10;
+        availW = vpW - 10;
+        availH = vpH - 10;
       } else {
-        const toolbarH = document.getElementById('mainToolbar')?.offsetHeight || 44;
-        availW = window.innerWidth - 12;
-        availH = window.innerHeight - toolbarH - 14;
+        const toolbarH = document.getElementById('mainToolbar')?.offsetHeight || 42;
+        availW = vpW - 12;
+        availH = vpH - toolbarH - 14;
       }
 
       // اول حداکثر مقیاس ممکن بر اساس ارتفاع صفحه را می‌سنجیم تا متن قرآن تا حد ممکن بزرگ باشد
@@ -6958,6 +7073,7 @@
 
       document.documentElement.style.setProperty('--scale', finalScale.toFixed(4));
       document.documentElement.style.setProperty('--rail-w', railW + 'px');
+      document.body.classList.toggle('is-zoomed', !isFullscreen && userZoom > 0);
       document.querySelectorAll('.rail-page-nav').forEach(el => el.classList.toggle('compact-rail', railW < 74));
 
 
@@ -7634,6 +7750,40 @@
         el.addEventListener('click', (e) => handleWordClick(e, el));
         el.addEventListener('mouseenter', () => togglePhraseHover(el, true));
         el.addEventListener('mouseleave', () => togglePhraseHover(el, false));
+        if (el.dataset.type === 'word') {
+          // کلیک راست (دسکتاپ): باز کردن مستقیم کادر انتخاب رنگ هایلایت برای هر کلمه (حتی کلمات دارای متشابه)
+          el.addEventListener('contextmenu', (e) => {
+            if (annotMode) return;
+            e.preventDefault();
+            e.stopPropagation();
+            closeMyLinkPopover();
+            openPopover(e, el);
+          });
+          // نگه‌داشتن انگشت (تبلت و گوشی ~۴۰۰ میلی‌ثانیه): باز کردن مستقیم کادر هایلایت کلمه
+          let lpTimer = null;
+          let lpStartX = 0, lpStartY = 0;
+          const cancelLp = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+          el.addEventListener('touchstart', (e) => {
+            if (annotMode || e.touches.length !== 1) { cancelLp(); return; }
+            lpStartX = e.touches[0].clientX;
+            lpStartY = e.touches[0].clientY;
+            cancelLp();
+            lpTimer = setTimeout(() => {
+              lpTimer = null;
+              wordLongPressUntil = Date.now() + 550;
+              closeMyLinkPopover();
+              openPopover({ stopPropagation(){} }, el);
+            }, 410);
+          }, { passive: true });
+          el.addEventListener('touchmove', (e) => {
+            if (!lpTimer || !e.touches.length) return;
+            if (Math.hypot(e.touches[0].clientX - lpStartX, e.touches[0].clientY - lpStartY) > 10) {
+              cancelLp();
+            }
+          }, { passive: true });
+          el.addEventListener('touchend', cancelLp, { passive: true });
+          el.addEventListener('touchcancel', cancelLp, { passive: true });
+        }
       });
     }
 
@@ -7721,8 +7871,10 @@
 
     // ==================== کلیک روی کلمه یا شماره آیه ====================
     let lastTouchInteractTime = 0;
+    let wordLongPressUntil = 0;
     function handleWordClick(e, el) {
       e.stopPropagation();
+      if (Date.now() < wordLongPressUntil) return;
       const wasQuickPopOpenBeforeClick = Boolean(document.getElementById('myLinkPopover')?.classList.contains('open'));
       const prevQuickSigBeforeClick = currentQuickSignature;
       closeAllMenus();
@@ -7825,9 +7977,21 @@
       currentPopoverTarget = null;
     }
 
-    function applyHighlight(color) {
-      if (!currentPopoverTarget) return;
-      const wId = currentPopoverTarget.wordId;
+    function syncInlineHighlightDots(containerId, wordEl) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const isWord = Boolean(wordEl && wordEl.dataset && wordEl.dataset.type === 'word' && wordEl.dataset.wordId);
+      box.classList.toggle('visible', isWord);
+      if (!isWord) return;
+      const curCol = userData.highlights[wordEl.dataset.wordId] || '';
+      box.querySelectorAll('.mini-hl-dot').forEach(btn => {
+        const c = btn.dataset.hlColor || '';
+        btn.classList.toggle('active', Boolean(c && c === curCol));
+      });
+    }
+
+    function setWordHighlightById(wId, color) {
+      if (!wId) return;
       if (color) userData.highlights[wId] = color;
       else delete userData.highlights[wId];
       saveUserData();
@@ -7836,8 +8000,29 @@
         el.classList.remove('hl-red', 'hl-yellow', 'hl-blue', 'hl-green');
         if (color) el.classList.add('hl-' + color);
       });
+      syncInlineHighlightDots('qlWordHlRow', currentQuickLinkWordEl);
+      syncInlineHighlightDots('drawerWordHlDots', currentDrawerWordEl);
+    }
+
+    function applyHighlight(color) {
+      if (!currentPopoverTarget) return;
+      setWordHighlightById(currentPopoverTarget.wordId, color);
       closePopover();
     }
+
+    window.applyQuickWordHighlight = function(color) {
+      if (!currentQuickLinkWordEl || !currentQuickLinkWordEl.dataset?.wordId) return;
+      const wId = currentQuickLinkWordEl.dataset.wordId;
+      const cur = userData.highlights[wId] || null;
+      setWordHighlightById(wId, (color && cur === color) ? null : color);
+    };
+
+    window.applyDrawerWordHighlight = function(color) {
+      if (!currentDrawerWordEl || !currentDrawerWordEl.dataset?.wordId) return;
+      const wId = currentDrawerWordEl.dataset.wordId;
+      const cur = userData.highlights[wId] || null;
+      setWordHighlightById(wId, (color && cur === color) ? null : color);
+    };
 
     // ==================== منوهای شناور ====================
     function openAnchoredMenu(menuId, anchorEl) {
@@ -8250,6 +8435,7 @@
       });
       updateQuickCountPill();
       updateQuickToggleLinkButton();
+      syncInlineHighlightDots('qlWordHlRow', wordEl);
 
       const stage = document.getElementById('qlSpreadStage');
       stage.innerHTML = `<div class="loading-box" style="font-size:12px;">بارگذاری دو صفحه...</div>`;
@@ -8767,7 +8953,8 @@
       document.getElementById('linkAyahInput').value = '';
       if (document.getElementById('linkPhraseInput')) document.getElementById('linkPhraseInput').value = '';
       document.getElementById('linkDiffInput').value = '';
-      document.getElementById('btnDrawerManualHl').style.display = wordEl ? 'inline-flex' : 'none';
+      document.getElementById('btnDrawerManualHl').style.display = (wordEl && wordEl.dataset?.type === 'word') ? 'inline-flex' : 'none';
+      syncInlineHighlightDots('drawerWordHlDots', wordEl);
 
       document.getElementById('drawerBackdrop').classList.add('open');
       document.getElementById('ayahDrawer').classList.add('open');
@@ -10315,6 +10502,142 @@
       return { w, h };
     }
 
+    // ==================== موتور ماژیک هوشمند کلمات (تشخیص دقیق سطرها و کلمات قرآن و کشیدن هایلایت کاملاً صاف) ====================
+    function collectPageSmartWords(pageEl, svgEl) {
+      if (!pageEl || !svgEl) return { words: [], lineBands: [] };
+      const svgRect = svgEl.getBoundingClientRect();
+      if (svgRect.width < 10 || svgRect.height < 10) return { words: [], lineBands: [] };
+      const vb = getSvgViewBoxBounds(svgEl);
+      const toSvgX = (cx) => vb.minX + ((cx - svgRect.left) / svgRect.width) * vb.width;
+      const toSvgY = (cy) => vb.minY + ((cy - svgRect.top) / svgRect.height) * vb.height;
+
+      const words = [];
+      const lineBands = [];
+      const lineEls = pageEl.querySelectorAll('.mushaf-line');
+
+      lineEls.forEach((lineEl, lineIdx) => {
+        const lRect = lineEl.getBoundingClientRect();
+        if (lRect.width < 4 || lRect.height < 4) return;
+        const lTop = toSvgY(lRect.top);
+        const lBot = toSvgY(lRect.bottom);
+        const lHeight = Math.max(12, lBot - lTop);
+        const lMidY = (lTop + lBot) / 2;
+
+        // ارتفاع یکنواخت، تمیز و بدون تداخل با سطرهای بالا و پایین
+        const bandH = Math.round(Math.min(27, Math.max(15, lHeight * 0.68)) * 10) / 10;
+        const bandY = Math.round((lMidY - bandH / 2) * 10) / 10;
+
+        const wEls = lineEl.querySelectorAll('.q-word');
+        const lineWords = [];
+        wEls.forEach(wEl => {
+          const wr = wEl.getBoundingClientRect();
+          if (wr.width < 1 || wr.height < 1) return;
+          const x1 = toSvgX(wr.left);
+          const x2 = toSvgX(wr.right);
+          const y1 = toSvgY(wr.top);
+          const y2 = toSvgY(wr.bottom);
+          const entry = {
+            idx: words.length,
+            lineIdx,
+            x1: Math.round(x1 * 10) / 10,
+            x2: Math.round(x2 * 10) / 10,
+            y1: Math.round(y1 * 10) / 10,
+            y2: Math.round(y2 * 10) / 10,
+            cx: (x1 + x2) / 2,
+            cy: lMidY
+          };
+          words.push(entry);
+          lineWords.push(entry);
+        });
+
+        if (lineWords.length) {
+          lineBands[lineIdx] = {
+            lineIdx,
+            y: bandY,
+            h: bandH,
+            midY: lMidY,
+            minX: Math.min(...lineWords.map(w => w.x1)),
+            maxX: Math.max(...lineWords.map(w => w.x2)),
+            firstIdx: lineWords[0].idx,
+            lastIdx: lineWords[lineWords.length - 1].idx,
+            words: lineWords
+          };
+        }
+      });
+
+      return { words, lineBands };
+    }
+
+    function findSmartWordAtPoint(pt, smartCache, allowLoose = false) {
+      const { lineBands } = smartCache || {};
+      if (!lineBands || !lineBands.length) return -1;
+
+      // ۱) پیدا کردن نزدیک‌ترین سطر به موقعیت عمودی نشانگر
+      let bestLine = null;
+      let bestDy = Infinity;
+      for (const band of lineBands) {
+        if (!band) continue;
+        const dy = Math.abs(pt.y - band.midY);
+        if (dy < bestDy) {
+          bestDy = dy;
+          bestLine = band;
+        }
+      }
+      const maxVerticalTol = allowLoose ? 42 : 22;
+      if (!bestLine || bestDy > maxVerticalTol) return -1;
+
+      // اگر نقطه خیلی دور از محدوده افقی سطر است (مثلاً در حاشیه خالی)، شروع نکن
+      const maxHorizTol = allowLoose ? 90 : 28;
+      if (pt.x < bestLine.minX - maxHorizTol || pt.x > bestLine.maxX + maxHorizTol) return -1;
+
+      // ۲) پیدا کردن کلمه‌ای که نشانگر رویش قرار دارد یا نزدیک‌ترین کلمه در همان سطر
+      let bestWord = null;
+      let bestDx = Infinity;
+      for (const w of bestLine.words) {
+        if (pt.x >= w.x1 - 2 && pt.x <= w.x2 + 2) {
+          return w.idx;
+        }
+        const dx = pt.x < w.x1 ? (w.x1 - pt.x) : (pt.x - w.x2);
+        if (dx < bestDx) {
+          bestDx = dx;
+          bestWord = w;
+        }
+      }
+      return bestWord ? bestWord.idx : -1;
+    }
+
+    function buildSmartHighlightRects(smartCache, anchorIdx, focusIdx) {
+      if (anchorIdx < 0 || focusIdx < 0) return [];
+      const start = Math.min(anchorIdx, focusIdx);
+      const end = Math.max(anchorIdx, focusIdx);
+      const { words, lineBands } = smartCache;
+      const byLine = new Map();
+
+      for (let i = start; i <= end; i++) {
+        const w = words[i];
+        if (!w) continue;
+        let rec = byLine.get(w.lineIdx);
+        if (!rec) {
+          rec = { minX: w.x1, maxX: w.x2 };
+          byLine.set(w.lineIdx, rec);
+        } else {
+          if (w.x1 < rec.minX) rec.minX = w.x1;
+          if (w.x2 > rec.maxX) rec.maxX = w.x2;
+        }
+      }
+
+      const rects = [];
+      const padX = 2.0;
+      for (const [lineIdx, span] of byLine.entries()) {
+        const band = lineBands[lineIdx];
+        if (!band) continue;
+        const x = Math.round((span.minX - padX) * 10) / 10;
+        const w = Math.round(Math.max(4, (span.maxX - span.minX) + padX * 2) * 10) / 10;
+        rects.push({ x, y: band.y, w, h: band.h });
+      }
+      return rects;
+    }
+
     function getItemBounds(item) {
       if (item.type === 'pen' || item.type === 'highlighter') {
         let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -10338,6 +10661,17 @@
       }
       if (item.type === 'ellipse') {
         return { x: item.cx - item.rx, y: item.cy - item.ry, w: item.rx * 2, h: item.ry * 2 };
+      }
+      if (item.type === 'smart_hl') {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const r of (item.rects || [])) {
+          if (r.x < minX) minX = r.x;
+          if (r.y < minY) minY = r.y;
+          if (r.x + r.w > maxX) maxX = r.x + r.w;
+          if (r.y + r.h > maxY) maxY = r.y + r.h;
+        }
+        if (!Number.isFinite(minX)) return { x: 0, y: 0, w: 0, h: 0 };
+        return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
       }
       return { x: 0, y: 0, w: 0, h: 0 };
     }
@@ -10364,6 +10698,13 @@
       } else if (item.type === 'ellipse') {
         item.cx = Math.round((item.cx + dx) * 10) / 10;
         item.cy = Math.round((item.cy + dy) * 10) / 10;
+      } else if (item.type === 'smart_hl') {
+        item.rects = (item.rects || []).map(r => ({
+          x: Math.round((r.x + dx) * 10) / 10,
+          y: Math.round((r.y + dy) * 10) / 10,
+          w: r.w,
+          h: r.h
+        }));
       }
     }
 
@@ -10400,6 +10741,21 @@
           'stroke-linejoin': 'round',
           opacity: '0.34'
         }));
+      } else if (item.type === 'smart_hl') {
+        const op = item.opacity || 0.34;
+        for (const r of (item.rects || [])) {
+          g.appendChild(createSvgEl('rect', {
+            class: 'annot-hl-path',
+            x: r.x,
+            y: r.y,
+            width: Math.max(2, r.w),
+            height: Math.max(4, r.h),
+            rx: 4.5,
+            ry: 4.5,
+            fill: col,
+            opacity: String(op)
+          }));
+        }
       } else if (item.type === 'line') {
         g.appendChild(createSvgEl('line', {
           x1: item.x1, y1: item.y1, x2: item.x2, y2: item.y2,
@@ -10807,6 +11163,34 @@
 
         // ۴) شروع ترسیم شکل یا کادر دیالوگ
         let draft = null;
+        if (annotTool === 'smart_hl') {
+          const pageEl = svgEl.closest('.mushaf-page');
+          const smartCache = collectPageSmartWords(pageEl, svgEl);
+          const anchorIdx = findSmartWordAtPoint(pt, smartCache, false);
+          draft = {
+            id: makeAnnotId(),
+            type: 'smart_hl',
+            rects: anchorIdx >= 0 ? buildSmartHighlightRects(smartCache, anchorIdx, anchorIdx) : [],
+            color: annotColor,
+            opacity: 0.34
+          };
+          annotSelected = null;
+          annotDragState = {
+            mode: 'draw',
+            page,
+            svgEl,
+            startX: pt.x,
+            startY: pt.y,
+            draft,
+            smartCache,
+            anchorIdx,
+            focusIdx: anchorIdx,
+            pointerId: e.pointerId
+          };
+          try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+          renderPageAnnotations(page, draft.rects.length ? draft : null);
+          return;
+        }
         if (annotTool === 'pen' || annotTool === 'highlighter') {
           draft = { id: makeAnnotId(), type: annotTool, points: [[pt.x, pt.y]], color: annotColor, width: annotWidth };
         } else if (annotTool === 'line' || annotTool === 'zigzag' || annotTool === 'arrow') {
@@ -10878,6 +11262,18 @@
 
         if (annotDragState.mode === 'draw') {
           const d = annotDragState.draft;
+          if (d.type === 'smart_hl') {
+            const wIdx = findSmartWordAtPoint(pt, annotDragState.smartCache, annotDragState.anchorIdx >= 0);
+            if (wIdx >= 0) {
+              if (annotDragState.anchorIdx < 0) annotDragState.anchorIdx = wIdx;
+              if (wIdx !== annotDragState.focusIdx) {
+                annotDragState.focusIdx = wIdx;
+                d.rects = buildSmartHighlightRects(annotDragState.smartCache, annotDragState.anchorIdx, annotDragState.focusIdx);
+                renderPageAnnotations(page, d);
+              }
+            }
+            return;
+          }
           if (d.type === 'pen' || d.type === 'highlighter') {
             const last = d.points[d.points.length - 1];
             if (Math.hypot(pt.x - last[0], pt.y - last[1]) >= 1.8) {
@@ -10949,6 +11345,8 @@
             valid = d.w >= 4 && d.h >= 4;
           } else if (d.type === 'ellipse') {
             valid = d.rx >= 3 && d.ry >= 3;
+          } else if (d.type === 'smart_hl') {
+            valid = Array.isArray(d.rects) && d.rects.length > 0;
           }
 
           if (valid) {
@@ -11048,8 +11446,8 @@
       document.body.classList.toggle('annot-bar-open', annotMode);
 
       // کلاس ابزار فعال برای تغییر نشانگر ماوس
-      document.body.classList.remove('annot-tool-select', 'annot-tool-text', 'annot-tool-eraser');
-      if (annotMode && (annotTool === 'select' || annotTool === 'text' || annotTool === 'eraser')) {
+      document.body.classList.remove('annot-tool-select', 'annot-tool-text', 'annot-tool-smart_hl', 'annot-tool-eraser');
+      if (annotMode && (annotTool === 'select' || annotTool === 'text' || annotTool === 'smart_hl' || annotTool === 'eraser')) {
         document.body.classList.add('annot-tool-' + annotTool);
       }
 
@@ -11623,8 +12021,12 @@
         }
       });
 
-      window.addEventListener('resize', () => { fitPagesToViewport(); fitMiniSpreadInPopover(); });
-      window.addEventListener('orientationchange', () => setTimeout(() => { fitPagesToViewport(); fitMiniSpreadInPopover(); }, 140));
+      const onViewportRefit = () => { fitPagesToViewport(); fitMiniSpreadInPopover(); };
+      window.addEventListener('resize', onViewportRefit);
+      window.addEventListener('orientationchange', () => setTimeout(onViewportRefit, 180));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', onViewportRefit);
+      }
 
       document.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
