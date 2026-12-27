@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۲ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۳ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -520,7 +520,8 @@
     }
     body.is-fullscreen .stage {
       padding: 6px !important;
-      height: 100dvh;
+      flex: 1;
+      min-height: 0;
       width: 100vw;
       overflow: hidden;
       justify-content: center;
@@ -690,7 +691,7 @@
       box-shadow: var(--page-shadow), var(--spine-shadow-left);
     }
 
-    /* کادر بیرونی و خالی دو طرف صفحه (محل نمایش نام سوره، جزء، حزب، شماره صفحه و نشانک) */
+    /* کادر بیرونی و خالی دو طرف صفحه (محل نمایش نام سوره، جزء، شماره صفحه و نشانک) */
     .page-outer-rail {
       width: var(--rail-w);
       height: calc(612px * var(--scale));
@@ -2707,34 +2708,50 @@
       cursor: grabbing;
     }
 
-    /* نوار شناور مینیمال ابزارهای ترسیم و یادداشت (گوشه‌های گرد) */
+    /* نوار ابزار رسم در ردیف دوم بالای صفحه (زیر نوار ابزار اصلی، بدون پوشش روی صفحات قرآن) */
     .annot-bar {
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 76;
+      position: sticky;
+      top: 40px;
+      z-index: 38;
+      width: 100%;
+      max-width: 100%;
       background: color-mix(in srgb, var(--bg-toolbar) 96%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.20);
-      border-radius: 20px;
-      padding: 7px 11px;
-      max-width: 96vw;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      padding: 4px 8px;
       display: none;
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: safe center;
       gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      flex-shrink: 0;
     }
+    .annot-bar::-webkit-scrollbar { display: none; }
     .annot-bar.open { display: flex; }
-    body.annot-bar-open .gradual-bar.open { bottom: 112px; }
+    body.is-fullscreen .annot-bar {
+      top: 0;
+      padding-left: 48px;
+    }
 
     .annot-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px;
+      flex-wrap: nowrap;
+      gap: 3.5px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1080px) {
+      .annot-bar { justify-content: flex-start; padding: 4px 6px; gap: 4px; }
+      .annot-tool-btn { width: 28px; height: 26px; border-radius: 8px; }
+      .annot-width-wrap input[type="range"] { width: 54px; }
     }
 
     .annot-sep {
@@ -3092,6 +3109,86 @@
       <span id="fontBadge" class="badge-status" style="display:none;">۱۴۰۵</span>
     </div>
   </header>
+
+  <!-- نوار ابزار رسم و یادداشت در ردیف دوم بالای صفحه (زیر نوار ابزار اصلی) -->
+  <div id="annotBar" class="annot-bar" aria-label="ابزارهای یادداشت و رسم شکل روی صفحه">
+    <div class="annot-row">
+      <button class="annot-tool-btn" data-annot-tool="select" title="انتخاب و جابه‌جایی شکل یا یادداشت (دوبار کلیک روی متن برای ویرایش)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg>
+      </button>
+      <button class="annot-tool-btn active" data-annot-tool="pen" title="قلم آزاد (رسم آزاد)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="highlighter" title="ماژیک هایلایت آزاد (نیمه‌شفاف روی متن)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="smart_hl" title="ماژیک هوشمند کلمات (کشیدن روی کلمات یا سطرها برای هایلایت صاف و تمیز)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="9.5" width="14.5" height="6" rx="2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="4.5" y1="6" x2="14.5" y2="6" stroke-width="1.8"/>
+          <line x1="4.5" y1="19" x2="17" y2="19" stroke-width="1.8"/>
+          <path d="M19.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="line" title="خط صاف (با نگه داشتن Shift کاملاً افقی یا عمودی می‌شود)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="zigzag" title="خط زیگزاگ / موج‌دار">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 14 5.5 9 9 14 12.5 9 16 14 19.5 9 22 12"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="arrow" title="فلش (اتصال کلمات و آیات)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="rect" title="کادر مستطیلی (گوشه‌گرد)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="5" width="16" height="14" rx="3"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="ellipse" title="دایره / بیضی">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="text" title="یادداشت متنی مستقیم روی صفحه">
+        <span style="font-weight:800; font-size:13.5px; font-family:serif;">T</span>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="callout" title="کادر دیالوگ با فلش اشاره‌گر (از روی کلمه بکشید تا حباب باز شود)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-8 8H7l-4 3 1.2-4.2A8 8 0 1 1 21 11.5z"/></svg>
+      </button>
+      <button class="annot-tool-btn" data-annot-tool="eraser" title="پاک‌کن (کلیک یا کشیدن روی هر شکل برای حذف آن)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9L4 15a2.1 2.1 0 0 1 0-3L12 4a2.1 2.1 0 0 1 3 0l5 5a2.1 2.1 0 0 1 0 3l-6 6"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+      </button>
+
+      <span class="annot-sep"></span>
+
+      <button id="btnAnnotUndo" class="annot-tool-btn" title="بازگشت (Ctrl+Z)">↶</button>
+      <button id="btnAnnotRedo" class="annot-tool-btn" title="تکرار (Ctrl+Y)">↷</button>
+      <button id="btnAnnotVis" class="annot-tool-btn" title="مخفی / نمایش ترسیم‌ها روی صفحات">👁</button>
+      <button id="btnAnnotClose" class="annot-tool-btn" title="خروج از حالت رسم (ترسیم‌ها روی صفحه باقی می‌مانند)">✕</button>
+    </div>
+    <span class="annot-sep"></span>
+    <div class="annot-row">
+      <button class="annot-color-dot active" data-annot-color="#dc2626" style="background:#dc2626;" title="قرمز"></button>
+      <button class="annot-color-dot" data-annot-color="#0f8a43" style="background:#0f8a43;" title="سبز"></button>
+      <button class="annot-color-dot" data-annot-color="#2563eb" style="background:#2563eb;" title="آبی"></button>
+      <button class="annot-color-dot" data-annot-color="#eab308" style="background:#eab308;" title="زرد (مناسب ماژیک)"></button>
+      <button class="annot-color-dot" data-annot-color="#7c3aed" style="background:#7c3aed;" title="بنفش"></button>
+      <button class="annot-color-dot" data-annot-color="#1f2937" style="background:#1f2937;" title="مشکی"></button>
+      <input id="annotColorPicker" class="annot-color-picker" type="color" value="#dc2626" title="رنگ دلخواه" />
+
+      <span class="annot-sep"></span>
+
+      <div class="annot-width-wrap" title="ضخامت قلم، خطوط یا اندازه متن">
+        <span>ضخامت</span>
+        <input id="annotWidthSlider" type="range" min="1" max="10" step="1" value="3" />
+        <strong id="annotWidthVal" style="min-width:14px; text-align:center; color:var(--text-main);">۳</strong>
+      </div>
+
+      <button id="btnAnnotFill" class="annot-mini-btn" title="پس‌زمینه ملایم برای کادر مستطیلی، بیضی، یادداشت و دیالوگ">پرکردن</button>
+
+      <span class="annot-sep"></span>
+
+      <button id="btnAnnotEditSel" class="annot-mini-btn" style="display:none;" title="ویرایش متن یادداشت انتخاب‌شده">✎ ویرایش</button>
+      <button id="btnAnnotDelSel" class="annot-mini-btn btn-danger" style="display:none;" title="حذف شکل انتخاب‌شده (Delete)">حذف شکل</button>
+      <button id="btnAnnotClearPage" class="annot-mini-btn btn-danger" title="پاک کردن تمام ترسیم‌های صفحات باز فعلی">پاک صفحه</button>
+    </div>
+  </div>
 
   <!-- ==================== دکمه ثابت و لمسی نمایش/مخفی کردن نوار تمام‌صفحه ==================== -->
   <button id="fsHudToggleBtn" class="fs-hud-toggle" title="نمایش نوار تنظیمات تمام‌صفحه" aria-label="نمایش یا مخفی کردن نوار تنظیمات تمام‌صفحه" aria-expanded="false">
@@ -3463,86 +3560,6 @@
 
     <div id="recErrorBox" class="rec-error"></div>
     <audio id="recAudioEl" preload="metadata" style="display:none;"></audio>
-  </div>
-
-  <!-- نوار شناور ابزارهای یادداشت و رسم شکل روی صفحه (مشابه ویرایشگر PDF) -->
-  <div id="annotBar" class="annot-bar" aria-label="ابزارهای یادداشت و رسم شکل روی صفحه">
-    <div class="annot-row">
-      <button class="annot-tool-btn" data-annot-tool="select" title="انتخاب و جابه‌جایی شکل یا یادداشت (دوبار کلیک روی متن برای ویرایش)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg>
-      </button>
-      <button class="annot-tool-btn active" data-annot-tool="pen" title="قلم آزاد (رسم آزاد)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="highlighter" title="ماژیک هایلایت آزاد (نیمه‌شفاف روی متن)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="smart_hl" title="ماژیک هوشمند کلمات (کشیدن روی کلمات یا سطرها برای هایلایت صاف و تمیز)">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2.5" y="9.5" width="14.5" height="6" rx="2" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.6"/>
-          <line x1="4.5" y1="6" x2="14.5" y2="6" stroke-width="1.8"/>
-          <line x1="4.5" y1="19" x2="17" y2="19" stroke-width="1.8"/>
-          <path d="M19.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="line" title="خط صاف (با نگه داشتن Shift کاملاً افقی یا عمودی می‌شود)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="zigzag" title="خط زیگزاگ / موج‌دار">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 14 5.5 9 9 14 12.5 9 16 14 19.5 9 22 12"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="arrow" title="فلش (اتصال کلمات و آیات)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="rect" title="کادر مستطیلی (گوشه‌گرد)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="5" width="16" height="14" rx="3"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="ellipse" title="دایره / بیضی">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="text" title="یادداشت متنی مستقیم روی صفحه">
-        <span style="font-weight:800; font-size:13.5px; font-family:serif;">T</span>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="callout" title="کادر دیالوگ با فلش اشاره‌گر (از روی کلمه بکشید تا حباب باز شود)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-8 8H7l-4 3 1.2-4.2A8 8 0 1 1 21 11.5z"/></svg>
-      </button>
-      <button class="annot-tool-btn" data-annot-tool="eraser" title="پاک‌کن (کلیک یا کشیدن روی هر شکل برای حذف آن)">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9L4 15a2.1 2.1 0 0 1 0-3L12 4a2.1 2.1 0 0 1 3 0l5 5a2.1 2.1 0 0 1 0 3l-6 6"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
-      </button>
-
-      <span class="annot-sep"></span>
-
-      <button id="btnAnnotUndo" class="annot-tool-btn" title="بازگشت (Ctrl+Z)">↶</button>
-      <button id="btnAnnotRedo" class="annot-tool-btn" title="تکرار (Ctrl+Y)">↷</button>
-      <button id="btnAnnotVis" class="annot-tool-btn" title="مخفی / نمایش ترسیم‌ها روی صفحات">👁</button>
-      <button id="btnAnnotClose" class="annot-tool-btn" title="خروج از حالت رسم (ترسیم‌ها روی صفحه باقی می‌مانند)">✕</button>
-    </div>
-
-    <div class="annot-row">
-      <button class="annot-color-dot active" data-annot-color="#dc2626" style="background:#dc2626;" title="قرمز"></button>
-      <button class="annot-color-dot" data-annot-color="#0f8a43" style="background:#0f8a43;" title="سبز"></button>
-      <button class="annot-color-dot" data-annot-color="#2563eb" style="background:#2563eb;" title="آبی"></button>
-      <button class="annot-color-dot" data-annot-color="#eab308" style="background:#eab308;" title="زرد (مناسب ماژیک)"></button>
-      <button class="annot-color-dot" data-annot-color="#7c3aed" style="background:#7c3aed;" title="بنفش"></button>
-      <button class="annot-color-dot" data-annot-color="#1f2937" style="background:#1f2937;" title="مشکی"></button>
-      <input id="annotColorPicker" class="annot-color-picker" type="color" value="#dc2626" title="رنگ دلخواه" />
-
-      <span class="annot-sep"></span>
-
-      <div class="annot-width-wrap" title="ضخامت قلم، خطوط یا اندازه متن">
-        <span>ضخامت</span>
-        <input id="annotWidthSlider" type="range" min="1" max="10" step="1" value="3" />
-        <strong id="annotWidthVal" style="min-width:14px; text-align:center; color:var(--text-main);">۳</strong>
-      </div>
-
-      <button id="btnAnnotFill" class="annot-mini-btn" title="پس‌زمینه ملایم برای کادر مستطیلی، بیضی، یادداشت و دیالوگ">پرکردن</button>
-
-      <span class="annot-sep"></span>
-
-      <button id="btnAnnotEditSel" class="annot-mini-btn" style="display:none;" title="ویرایش متن یادداشت انتخاب‌شده">✎ ویرایش</button>
-      <button id="btnAnnotDelSel" class="annot-mini-btn btn-danger" style="display:none;" title="حذف شکل انتخاب‌شده (Delete)">حذف شکل</button>
-      <button id="btnAnnotClearPage" class="annot-mini-btn btn-danger" title="پاک کردن تمام ترسیم‌های صفحات باز فعلی">پاک صفحه</button>
-    </div>
   </div>
 
   <!-- کادر شناور وارد کردن یا ویرایش متن یادداشت و دیالوگ -->
@@ -6755,7 +6772,7 @@
         { key: 'pageNum', label: 'شماره صفحات', desc: 'رنگ شماره‌ها و دکمه‌های ناوبری کنار صفحه' },
         { key: 'accent', label: 'رنگ اصلی و دکمه‌های فعال', desc: 'دکمه‌های برگزیده، تب‌ها و نشانگرها' },
         { key: 'textMain', label: 'متن منوها و نام سوره‌ها', desc: 'نوشته‌های اصلی رابط کاربری' },
-        { key: 'textMuted', label: 'متن فرعی (جزء، حزب، راهنما)', desc: 'اطلاعات کمکی در حاشیه و پنل‌ها' }
+        { key: 'textMuted', label: 'متن فرعی (جزء، راهنما)', desc: 'اطلاعات کمکی در حاشیه و پنل‌ها' }
       ],
       muta: [
         { key: 'mutaText', label: 'متشابهات لفظی و متشابهات من', desc: 'رنگ متن عبارات و آیات مشابه (پیش‌فرض سبز)' },
@@ -7107,14 +7124,18 @@
         || window.innerHeight
         || document.documentElement.clientHeight;
 
+      const annotBarEl = document.getElementById('annotBar');
+      const annotH = (annotMode && annotBarEl) ? (annotBarEl.offsetHeight || 38) : 0;
+
       let availW, availH;
       if (isFullscreen) {
         availW = vpW - 10;
-        availH = vpH - 10;
+        availH = vpH - annotH - 10;
       } else {
         const toolbarH = document.getElementById('mainToolbar')?.offsetHeight || 42;
+        if (annotBarEl) annotBarEl.style.top = toolbarH + 'px';
         availW = vpW - 12;
-        availH = vpH - toolbarH - 14;
+        availH = vpH - toolbarH - annotH - 14;
       }
 
       // اول حداکثر مقیاس ممکن بر اساس ارتفاع صفحه را می‌سنجیم تا متن قرآن تا حد ممکن بزرگ باشد
@@ -7634,14 +7655,6 @@
       refreshCachedPagesCount();
     }
 
-    function getHizbLabel(rubNumber, hizbNumber) {
-      const rem = (rubNumber - 1) % 4;
-      if (rem === 0) return `حزب ${toFaNum(hizbNumber)}`;
-      if (rem === 1) return `ربع حزب ${toFaNum(hizbNumber)}`;
-      if (rem === 2) return `نصف حزب ${toFaNum(hizbNumber)}`;
-      return `سه‌ربع حزب ${toFaNum(hizbNumber)}`;
-    }
-
     // بسم‌الله الرحمن الرحیم با خط اصیل عثمان طه (SVG برداری آفلاین و کاملاً تراز)
     function renderBismillahHtml() {
       return `<div class="bismillah-line" aria-label="بسم الله الرحمن الرحیم"><svg class="bismillah-svg" viewBox="0 0 249.7 35.2" aria-hidden="true"><use href="#bismillahOthmanTaha"/></svg></div>`;
@@ -7705,7 +7718,6 @@
       const surahIdsOnPage = [...new Set(verses.map(v => Number(v.verse_key.split(':')[0])))];
       const surahNames = surahIdsOnPage.map(id => 'سورة ' + (SURAH_MAP.get(id)?.name || id)).join(' — ');
       const juzNum = verses[0].juz_number;
-      const hizbLabel = getHizbLabel(verses[0].rub_el_hizb_number, verses[0].hizb_number);
 
       const linesMap = new Map();
       const surahStartsBeforeLine = new Map();
@@ -7810,7 +7822,6 @@
           <div class="rail-top">
             ${surahBlocks}
             <div class="rail-meta-pill">جزء ${toFaNum(juzNum)}</div>
-            <div class="rail-meta-pill">${hizbLabel}</div>
           </div>
           <div class="rail-mid">
             <div class="rail-page-nav ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rail-w')) < 74 ? 'compact-rail' : ''}">
@@ -11055,7 +11066,8 @@
 
       const mW = 265, mH = 145;
       let left = Math.max(10, Math.min(window.innerWidth - mW - 10, (clientX || window.innerWidth / 2) - mW / 2));
-      let top = Math.max(50, Math.min(window.innerHeight - mH - 120, (clientY || window.innerHeight / 2) - 40));
+      const topSafe = (isFullscreen ? 0 : (document.getElementById('mainToolbar')?.offsetHeight || 42)) + (annotMode ? (document.getElementById('annotBar')?.offsetHeight || 38) : 0) + 10;
+      let top = Math.max(topSafe, Math.min(window.innerHeight - mH - 16, (clientY || window.innerHeight / 2) - 40));
       modal.style.left = left + 'px';
       modal.style.top = top + 'px';
 
@@ -11514,6 +11526,10 @@
         renderAllVisibleAnnotations();
       }
       updateAnnotUI();
+      requestAnimationFrame(() => {
+        fitPagesToViewport();
+        fitMiniSpreadInPopover();
+      });
     }
 
     function toggleAnnotMode() {
