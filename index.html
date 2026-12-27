@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۰ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۱ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -8435,7 +8435,7 @@
       });
       updateQuickCountPill();
       updateQuickToggleLinkButton();
-      syncInlineHighlightDots('qlWordHlRow', wordEl);
+      syncInlineHighlightDots('qlWordHlRow', currentQuickLinkWordEl);
 
       const stage = document.getElementById('qlSpreadStage');
       stage.innerHTML = `<div class="loading-box" style="font-size:12px;">بارگذاری دو صفحه...</div>`;
@@ -8533,6 +8533,7 @@
       document.getElementById('qlBtnJumpActive').style.display = items.length ? 'inline-flex' : 'none';
       document.getElementById('qlBtnReplayGlow').style.display = items.length ? 'inline-flex' : 'none';
       updateQuickToggleLinkButton();
+      syncInlineHighlightDots('qlWordHlRow', wordEl);
 
       pop.classList.add('open');
       positionQuickPopoverSmartly(pop, triggerEl);
