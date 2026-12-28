@@ -1,15 +1,15 @@
-// Service Worker — مصحف حفظ قرآن ۱۴۰۵ (نسخه ۳۸ PWA آفلاین)
-const SHELL_CACHE = 'mushaf-hifz-1405-shell-v38';
+// Service Worker — مصحف حفظ قرآن ۱۴۰۵ (نسخه ۳۹ PWA آفلاین)
+const SHELL_CACHE = 'mushaf-hifz-1405-shell-v39';
 const ASSET_CACHE = 'mushaf-hifz-1405-assets-v1';
 
 const SHELL_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png'
+  './rehal.svg',
+  './rehal-192.png',
+  './rehal-512.png',
+  './rehal-maskable-512.png'
 ];
 
 const CACHEABLE_FONT_HOSTS = [
