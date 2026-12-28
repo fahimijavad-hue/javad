@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۰ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۱ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="مصحف ۱۴۰۵" />
-  <link rel="manifest" href="./manifest.webmanifest?v=40" />
-  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=40" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=40" />
-  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=40" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=40" />
+  <link rel="manifest" href="./manifest.webmanifest?v=41" />
+  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=41" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=41" />
+  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=41" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=41" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -4850,7 +4850,7 @@
       <input id="importFile" type="file" accept=".json" style="display:none;" />
     </div>
     <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۰</b></span>
+      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۱</b></span>
       <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11.5px; padding:4px 10px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()" title="پاکسازی کش کد برنامه و دریافت فوری آخرین نسخه از گیت‌هاب بدون پاک شدن یادداشت‌ها و ۶۰۴ صفحه">🔄 به‌روزرسانی نسخه</button>
     </div>
   </div>
@@ -5464,11 +5464,11 @@
   <div id="smartHlFloatBar" class="shl-float-bar" aria-label="ویرایش سریع ماژیک هوشمند">
     <span style="font-size:11px; font-weight:700; color:var(--accent);">ماژیک هوشمند</span>
     <span class="annot-sep" style="height:16px;"></span>
-    <button class="annot-color-dot" style="background:#eab308;" title="زرد" onclick="setAnnotColor('#eab308')"></button>
-    <button class="annot-color-dot" style="background:#0f8a43;" title="سبز" onclick="setAnnotColor('#0f8a43')"></button>
-    <button class="annot-color-dot" style="background:#2563eb;" title="آبی" onclick="setAnnotColor('#2563eb')"></button>
-    <button class="annot-color-dot" style="background:#dc2626;" title="قرمز" onclick="setAnnotColor('#dc2626')"></button>
-    <button class="annot-color-dot" style="background:#7c3aed;" title="بنفش" onclick="setAnnotColor('#7c3aed')"></button>
+    <button class="annot-color-dot" data-annot-color="#eab308" style="background:#eab308;" title="زرد"></button>
+    <button class="annot-color-dot" data-annot-color="#0f8a43" style="background:#0f8a43;" title="سبز"></button>
+    <button class="annot-color-dot" data-annot-color="#2563eb" style="background:#2563eb;" title="آبی"></button>
+    <button class="annot-color-dot" data-annot-color="#dc2626" style="background:#dc2626;" title="قرمز"></button>
+    <button class="annot-color-dot" data-annot-color="#7c3aed" style="background:#7c3aed;" title="بنفش"></button>
     <input id="shlFloatColorPicker" type="color" dir="ltr" value="#eab308" style="width:22px; height:22px; padding:1px; border-radius:50%;" title="رنگ دلخواه" />
     <span class="annot-sep" style="height:16px;"></span>
     <span style="font-size:10.5px; color:var(--text-muted);">شفافیت <b id="shlFloatOpVal">۳۴٪</b></span>
@@ -9454,13 +9454,9 @@
       spreadEl.className = 'mushaf-spread ' + (dualMode ? 'dual-mode' : 'single-mode');
 
       const pages = getVisiblePages();
-      const pageInputEl = document.getElementById('pageInput');
       const pairLtrText = pages.length === 2
         ? `${toFaNum(pages[1])}-${toFaNum(pages[0])}`
         : `${toFaNum(pages[0])}`;
-      if (pageInputEl && document.activeElement !== pageInputEl) {
-        pageInputEl.value = pairLtrText;
-      }
       const prevDisabled = dualMode ? (pages[0] <= 1) : (currentPage <= 1);
       const nextDisabled = dualMode ? (pages[pages.length - 1] >= MAX_PAGE) : (currentPage >= MAX_PAGE);
       const fsPrevEl = document.getElementById('fsBtnPrev');
@@ -13926,8 +13922,9 @@
         btn.classList.toggle('active', btn.dataset.annotTool === annotTool);
       });
 
-      document.querySelectorAll('.annot-color-dot').forEach(dot => {
-        dot.classList.toggle('active', dot.dataset.annotColor.toLowerCase() === annotColor.toLowerCase());
+      document.querySelectorAll('.annot-color-dot[data-annot-color]').forEach(dot => {
+        const dc = (dot.dataset.annotColor || '').toLowerCase();
+        dot.classList.toggle('active', Boolean(dc) && dc === String(annotColor || '').toLowerCase());
       });
       const picker = document.getElementById('annotColorPicker');
       if (picker && hexToRgb(annotColor)) picker.value = annotColor;
@@ -13983,7 +13980,7 @@
       document.querySelectorAll('.annot-tool-btn[data-annot-tool]').forEach(btn => {
         btn.addEventListener('click', () => setAnnotTool(btn.dataset.annotTool));
       });
-      document.querySelectorAll('.annot-color-dot').forEach(dot => {
+      document.querySelectorAll('.annot-color-dot[data-annot-color]').forEach(dot => {
         dot.addEventListener('click', () => setAnnotColor(dot.dataset.annotColor));
       });
       document.getElementById('annotColorPicker').addEventListener('input', (e) => setAnnotColor(e.target.value));
