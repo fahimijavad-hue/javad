@@ -1,11 +1,10 @@
-// Service Worker — مصحف حفظ قرآن ۱۴۰۵ (نسخه ۳۵ PWA آفلاین)
-const SHELL_CACHE = 'mushaf-hifz-1405-shell-v35';
+// Service Worker — مصحف حفظ قرآن ۱۴۰۵ (نسخه ۳۷ PWA آفلاین)
+const SHELL_CACHE = 'mushaf-hifz-1405-shell-v37';
 const ASSET_CACHE = 'mushaf-hifz-1405-assets-v1';
 
 const SHELL_FILES = [
   './',
   './index.html',
-  './tasmee-worker.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
@@ -17,8 +16,7 @@ const CACHEABLE_FONT_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com',
   'verses.quran.foundation',
-  'static.qurancdn.com',
-  'cdn.jsdelivr.net'
+  'static.qurancdn.com'
 ];
 
 self.addEventListener('install', (event) => {
@@ -75,7 +73,7 @@ self.addEventListener('fetch', (event) => {
   // ۲) فایل‌های استاتیک خود برنامه (آیکون‌ها و مانیفست): اول کش، سپس شبکه
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((res) => {
           if (res && res.status === 200) {
