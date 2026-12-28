@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۳ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۵ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -616,12 +616,33 @@
       flex-shrink: 0;
     }
     .fs-page-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 0 5px;
+      padding: 0 4px;
       color: var(--text-main);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+    .fs-page-input {
+      width: 54px;
+      padding: 2px 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--page-num-color);
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+      border-radius: 999px;
+      cursor: text;
+      direction: ltr;
+    }
+    .fs-page-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
     }
 
     /* ==================== ناحیه اصلی مصحف و حاشیه بیرونی اطلاعات صفحه ==================== */
@@ -768,8 +789,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: clamp(38px, calc(44px * var(--scale)), 56px);
-      padding: 5px 6px;
+      min-width: clamp(40px, calc(48px * var(--scale)), 62px);
+      padding: 4px 5px;
       border-radius: 15px;
       background: color-mix(in srgb, var(--bg-page) 88%, transparent);
       border: 1px solid color-mix(in srgb, var(--page-num-color) 28%, var(--border));
@@ -779,6 +800,28 @@
       font-size: clamp(21px, calc(26px * var(--scale)), 32px);
       line-height: 1.08;
       letter-spacing: -0.5px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .rail-page-num:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+    .rail-page-input {
+      width: 100%;
+      min-width: 2.3ch;
+      max-width: 3.6ch;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      padding: 0 !important;
+      margin: 0;
+      text-align: center;
+      color: inherit;
+      font: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      cursor: text;
+      direction: ltr;
     }
 
     .rail-page-num small {
@@ -820,21 +863,28 @@
     }
 
     .page-bm-btn {
-      background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
-      border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
-      padding: 4px 6px;
-      font-size: clamp(12px, calc(13px * var(--scale)), 14px);
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 4px;
+      font-size: 13px;
       color: var(--text-muted);
-      border-radius: 999px;
+      opacity: 0.36;
       cursor: pointer;
-      width: 100%;
-      line-height: 1.3;
+      width: auto;
+      line-height: 1;
+      transition: opacity 0.15s, transform 0.15s, color 0.15s;
     }
-    .page-bm-btn:hover { border-color: var(--accent); background: var(--bg-page); }
+    .page-bm-btn:hover {
+      opacity: 0.92;
+      color: var(--accent);
+      transform: scale(1.15);
+      background: transparent !important;
+      border: none !important;
+    }
     .page-bm-btn.is-bm {
-      color: #b45309;
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.45);
+      color: #d97706;
+      opacity: 0.95;
       font-weight: 700;
     }
     body[data-theme="dark"] .page-bm-btn.is-bm { color: #fbbf24; }
@@ -3050,9 +3100,246 @@
       color: var(--accent);
     }
 
+
+    /* ==================== تسمیع هوشمند (بررسی زنده صحت محفوظات — آنلاین + هوش مصنوعی آفلاین) ==================== */
+    button.tasmee-on {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    button.tasmee-live {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+
+    .tasmee-bar {
+      position: sticky;
+      top: 40px;
+      z-index: 38;
+      width: 100%;
+      max-width: 100%;
+      background: color-mix(in srgb, var(--bg-toolbar) 97%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      padding: 4px 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .tasmee-bar.open { display: flex; }
+    body.is-fullscreen .tasmee-bar {
+      top: 0;
+      padding-left: 48px;
+    }
+
+    .tasmee-row {
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      flex-wrap: nowrap;
+      gap: 5px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      width: 100%;
+    }
+    .tasmee-row::-webkit-scrollbar { display: none; }
+    .tasmee-row > * { flex-shrink: 0; white-space: nowrap; }
+
+    .tasmee-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-top: 2px;
+      border-top: 1px dashed color-mix(in srgb, var(--border) 60%, transparent);
+    }
+    .tasmee-sub-row::-webkit-scrollbar { display: none; }
+    .tasmee-sub-row > * { flex-shrink: 0; white-space: nowrap; }
+
+    .tasmee-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.45;
+    }
+    .tasmee-dot.listening {
+      background: #dc2626;
+      opacity: 1;
+      animation: recPulse 1s infinite;
+    }
+    .tasmee-dot.loading {
+      background: #d97706;
+      opacity: 1;
+      animation: recPulse 0.8s infinite;
+    }
+    .tasmee-dot.ready {
+      background: #16a34a;
+      opacity: 1;
+    }
+
+    .tasmee-meter {
+      width: 42px;
+      height: 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--border) 65%, transparent);
+      overflow: hidden;
+    }
+    .tasmee-meter-fill {
+      height: 100%;
+      width: 4%;
+      background: #16a34a;
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .tasmee-btn-sm {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tasmee-select {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      max-width: 175px;
+    }
+
+    .tasmee-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      color: var(--text-main);
+    }
+    .tasmee-stat-ok { color: #15803d; }
+    .tasmee-stat-err { color: #dc2626; }
+    body[data-theme="dark"] .tasmee-stat-ok { color: #4ade80; }
+    body[data-theme="dark"] .tasmee-stat-err { color: #f87171; }
+
+    .tasmee-heard-pill {
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: rtl;
+      font-size: 11px;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-radius: 999px;
+      padding: 1.5px 9px;
+    }
+    .tasmee-alert-pill {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: #b91c1c;
+    }
+    .tasmee-alert-pill.show { display: inline-flex; align-items: center; gap: 3px; }
+    body[data-theme="dark"] .tasmee-alert-pill { color: #fca5a5; }
+
+    .tasmee-prog-wrap {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .tasmee-prog-wrap.show { display: inline-flex; }
+    .tasmee-prog-track {
+      width: 82px;
+      height: 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--border) 70%, transparent);
+      overflow: hidden;
+    }
+    .tasmee-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.15s ease;
+    }
+
+    /* وضعیت‌های بصری کلمات قرآن در حالت تسمیع هوشمند */
+    .q-word.tasmee-hidden {
+      color: transparent !important;
+      text-shadow: none !important;
+      background: color-mix(in srgb, var(--border) 34%, transparent);
+      border-radius: 4px;
+    }
+    .q-word.tasmee-hidden:hover {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .q-word.tasmee-current {
+      box-shadow: inset 0 -2.5px 0 var(--accent);
+      background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+      border-radius: 4px;
+    }
+    .q-word.tasmee-hidden.tasmee-current {
+      background: color-mix(in srgb, var(--accent) 24%, transparent);
+      box-shadow: inset 0 -2.5px 0 var(--accent);
+    }
+    .q-word.tasmee-ok {
+      background: rgba(22, 163, 74, 0.15);
+      border-radius: 4px;
+      animation: tasmeeOkPop 0.45s ease;
+    }
+    body[data-theme="dark"] .q-word.tasmee-ok {
+      background: rgba(74, 222, 128, 0.16);
+    }
+    .q-word.tasmee-missed {
+      background: rgba(245, 158, 11, 0.28);
+      box-shadow: inset 0 -2px 0 #d97706;
+      border-radius: 4px;
+    }
+    .q-word.tasmee-hint {
+      background: rgba(59, 130, 246, 0.22);
+      box-shadow: inset 0 -2px 0 #2563eb;
+      border-radius: 4px;
+    }
+    .q-word.tasmee-wrong {
+      background: rgba(220, 38, 38, 0.28) !important;
+      box-shadow: inset 0 -2.5px 0 #dc2626 !important;
+      animation: tasmeeWrongShake 0.34s ease;
+    }
+    @keyframes tasmeeOkPop {
+      0% { background: rgba(22, 163, 74, 0.42); }
+      100% { background: rgba(22, 163, 74, 0.15); }
+    }
+    @keyframes tasmeeWrongShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    @media (max-width: 980px) {
+      .tasmee-row, .tasmee-sub-row { justify-content: flex-start; }
+    }
+
   </style>
 </head>
-<body data-theme="paper">
+<body data-theme="paper" class="is-fullscreen">
   <!-- نماد برداری بسم‌الله الرحمن الرحیم با خط اصیل عثمان طه (آفلاین و هماهنگ با تمام تم‌ها) -->
   <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;">
     <symbol id="bismillahOthmanTaha" viewBox="0 0 249.7 35.2">
@@ -3064,7 +3351,7 @@
   <header class="toolbar" id="mainToolbar">
     <div class="toolbar-group">
       <button id="btnPrev" title="صفحه قبل (جهت راست)">‹</button>
-      <input id="pageInput" class="page-input" type="text" inputmode="numeric" dir="ltr" value="۲-۱" title="شماره صفحات فعلی (عدد فرد سمت راست؛ برای پرش شماره صفحه را تایپ کنید)" />
+      <input id="pageInput" class="page-input" type="text" inputmode="numeric" enterkeyhint="go" dir="ltr" value="۲-۱" title="شماره صفحات فعلی (برای پرش، شماره صفحه را بنویسید و Enter بزنید)" />
       <button id="btnNext" title="صفحه بعد (جهت چپ)">›</button>
 
       <select id="surahSelect" title="انتخاب سوره"></select>
@@ -3079,6 +3366,7 @@
         <button id="btnMyMuta" class="my-muta-list" title="آرشیو متشابهات من، یادداشت‌ها و هایلایت‌ها">۰</button>
       </div>
       <button id="btnHifzMenu" title="تمرین حفظ (ابتدا، میانه، انتهای آیه)">🎯 حفظ</button>
+      <button id="btnTasmeeToggle" title="تسمیع هوشمند (گوش دادن به قرائت و بررسی زنده صحت محفوظات — آنلاین و آفلاین) — میانبر S">🎧 تسمیع</button>
       <button id="btnRecToggle" title="ضبط و پخش قرائت با کنترل سرعت (R)">🎙️ صدا</button>
       <button id="btnToggleTransQuick" title="نمایش / عدم نمایش ترجمه فارسی تمام آیات (میانبر T)">📖 ترجمه</button>
       <button id="btnAnnotToggle" title="یادداشت روی متن و رسم شکل (خط، ماژیک، زیگزاگ، فلش، کادر و دیالوگ) — میانبر A">✏️ رسم</button>
@@ -3190,6 +3478,57 @@
     </div>
   </div>
 
+  <!-- نوار ابزار تسمیع هوشمند در ردیف دوم بالای صفحه (بررسی زنده قرائت با روش ۱ آنلاین و روش ۲ آفلاین AI) -->
+  <div id="tasmeeBar" class="tasmee-bar" aria-label="تسمیع هوشمند و بررسی زنده صحت محفوظات">
+    <div class="tasmee-row">
+      <span id="tasmeeDot" class="tasmee-dot"></span>
+      <button id="btnTasmeeListen" class="btn-primary tasmee-btn-sm" title="شروع یا توقف گوش دادن به قرائت">▶ شروع تسمیع</button>
+      <div class="tasmee-meter" title="سطح صدای میکروفون"><div id="tasmeeMeterFill" class="tasmee-meter-fill"></div></div>
+
+      <select id="tasmeeEngineSelect" class="tasmee-select" title="انتخاب روش تشخیص گفتار">
+        <option value="webspeech">روش ۱: آنلاین مرورگر (فوری)</option>
+        <option value="whisper">روش ۲: هوش مصنوعی آفلاین (Whisper)</option>
+      </select>
+
+      <button id="btnTasmeeHideMode" class="tasmee-btn-sm active" title="تغییر بین حالت مخفی (حفظ) و متن آشکار (پیگیری)">🙈 مخفی</button>
+      <button id="btnTasmeeHint" class="tasmee-btn-sm" title="آشکار کردن کلمه فعلی در صورت مکث یا فراموشی (میانبر H)">💡 راهنما</button>
+      <button id="btnTasmeeAutoPage" class="tasmee-btn-sm active" title="ورق زدن خودکار پس از پایان صحیح صفحه">⏭ خودکار</button>
+      <button id="btnTasmeeReset" class="tasmee-btn-sm" title="شروع مجدد تسمیع از ابتدای صفحه">↺</button>
+
+      <span class="tasmee-stat-pill" title="آمار زنده قرائت این صفحه">
+        <span class="tasmee-stat-ok">✓ <b id="tasmeeOkCount">۰</b></span>
+        <span>·</span>
+        <span class="tasmee-stat-err">⚠ <b id="tasmeeErrCount">۰</b></span>
+        <span>·</span>
+        <b id="tasmeeAccPct">۱۰۰٪</b>
+      </span>
+
+      <button id="btnTasmeeClose" class="tasmee-btn-sm" title="بستن نوار تسمیع هوشمند">✕</button>
+    </div>
+
+    <div id="tasmeeWhisperRow" class="tasmee-sub-row" style="display:none;">
+      <span>مدل آفلاین:</span>
+      <select id="tasmeeWhisperModel" class="tasmee-select" title="انتخاب اندازه مدل هوش مصنوعی Whisper">
+        <option value="onnx-community/whisper-tiny">سریع و سبک (~۴۰ مگابایت)</option>
+        <option value="onnx-community/whisper-base" selected>متعادل و دقیق‌تر (~۷۵ مگابایت)</option>
+        <option value="onnx-community/whisper-small">دقت بالا (~۱۸۰ مگابایت - لپ‌تاپ)</option>
+      </select>
+      <button id="btnTasmeeLoadModel" class="btn-primary tasmee-btn-sm" title="یک‌بار دانلود و ذخیره آفلاین مدل در حافظه مرورگر">⬇ آماده/دانلود مدل</button>
+      <div id="tasmeeProgWrap" class="tasmee-prog-wrap">
+        <div class="tasmee-prog-track"><div id="tasmeeProgFill" class="tasmee-prog-fill"></div></div>
+        <span id="tasmeeProgText">۰٪</span>
+      </div>
+      <span id="tasmeeModelStatus">آماده دانلود یک‌باره برای اجرای آفلاین</span>
+      <button id="btnTasmeeClearCache" class="tasmee-btn-sm btn-danger" title="پاک کردن مدل‌های دانلودشده از حافظه مرورگر برای آزادسازی فضا">🗑 پاک کش مدل</button>
+    </div>
+
+    <div class="tasmee-sub-row">
+      <span id="tasmeeStatusText">روی هر کلمه‌ای از صفحه کلیک کنید تا شروع از آنجا تنظیم شود، سپس «شروع تسمیع» را بزنید.</span>
+      <span id="tasmeeHeardPill" class="tasmee-heard-pill" style="display:none;"></span>
+      <span id="tasmeeAlertPill" class="tasmee-alert-pill"></span>
+    </div>
+  </div>
+
   <!-- ==================== دکمه ثابت و لمسی نمایش/مخفی کردن نوار تمام‌صفحه ==================== -->
   <button id="fsHudToggleBtn" class="fs-hud-toggle" title="نمایش نوار تنظیمات تمام‌صفحه" aria-label="نمایش یا مخفی کردن نوار تنظیمات تمام‌صفحه" aria-expanded="false">
     <svg class="fs-ico-open" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3205,13 +3544,14 @@
   <!-- ==================== نوار شناور تمام‌صفحه ==================== -->
   <div id="fsHud" class="fs-hud">
     <button id="fsBtnPrev" title="صفحه قبل">‹</button>
-    <span id="fsPageLabel" class="fs-page-label">ص ۱–۲</span>
+    <span id="fsPageLabel" class="fs-page-label"><span>ص</span><input id="fsPageInput" class="fs-page-input" type="text" inputmode="numeric" enterkeyhint="go" dir="ltr" value="۲-۱" title="شماره صفحه دلخواه را بنویسید و Enter بزنید" aria-label="شماره صفحه" /></span>
     <button id="fsBtnNext" title="صفحه بعد">›</button>
     <button id="fsBtnBackJump" style="display:none;" title="بازگشت">↩</button>
     <button id="fsBtnMuta" title="تنظیمات متشابهات">🔗 متشابهات</button>
     <button id="fsBtnMyMutaToggle" title="روشن/خاموش کردن نمایش متشابهات من روی صفحه">📌 من</button>
     <button id="fsBtnMyMuta" title="آرشیو متشابهات من">📋</button>
     <button id="fsBtnHifz" title="تمرین حفظ">🎯</button>
+    <button id="fsBtnTasmee" title="تسمیع هوشمند (بررسی زنده محفوظات)">🎧</button>
     <button id="fsBtnRec" title="ضبط و پخش قرائت">🎙️</button>
     <button id="fsBtnTrans" title="نمایش / عدم نمایش ترجمه فارسی">📖</button>
     <button id="fsBtnAnnot" title="یادداشت و رسم شکل روی صفحه">✏️</button>
@@ -3439,6 +3779,7 @@
         <button class="preset-btn" onclick="applyHifzPreset('hide-all')">مخفی کامل متن</button>
         <button class="preset-btn" onclick="applyHifzPreset('gradual')">نمایش تدریجی</button>
       </div>
+      <button class="btn-primary" style="width:100%; margin-top:7px; font-size:12px;" onclick="closeAllMenus(); setTasmeeOpen(true);">🎧 تسمیع هوشمند زنده (تشخیص صوتی محفوظات)</button>
     </div>
   </div>
 
@@ -4155,7 +4496,7 @@
     let currentPage = clampPage(userData.lastPage || 1);
     let dualMode = userData.dualMode !== undefined ? userData.dualMode : (window.innerWidth > 720);
     let userZoom = userData.zoom || 0;
-    let isFullscreen = false;
+    let isFullscreen = true;
     let jumpHistory = [];
     let pendingFocusVerse = null;
 
@@ -4337,10 +4678,90 @@
       }
     }
 
+    let _persistBoundsTimer = null;
     function persistPageBoundsCache() {
       const obj = {};
       for (const [p, rec] of pageBoundsCache.entries()) obj[p] = rec;
       idbSet('quran_page_bounds_v1', obj);
+    }
+    function schedulePersistPageBounds() {
+      clearTimeout(_persistBoundsTimer);
+      _persistBoundsTimer = setTimeout(persistPageBoundsCache, 900);
+    }
+
+    // بازیابی فوری شماره صفحه هر آیه از کش مرز صفحات (کاملاً آفلاین و بدون نیاز به اینترنت)
+    function resolveVersePageFromBounds(verseKey) {
+      const ord = getVerseOrder(verseKey);
+      if (!ord || !pageBoundsCache.size) return null;
+      for (const [p, rec] of pageBoundsCache.entries()) {
+        if (rec && ord >= rec.firstOrder && ord <= rec.lastOrder) {
+          return p;
+        }
+      }
+      return null;
+    }
+
+    // جستجوی دودویی بسیار سریع (~۳ میلی‌ثانیه) در صفحات کش‌شده IndexedDB در محدوده همان سوره
+    async function findVerseInIndexedDBPages(verseKey) {
+      const parts = String(verseKey || '').split(':');
+      if (parts.length !== 2) return null;
+      const sId = Number(parts[0]);
+      const ord = getVerseOrder(verseKey);
+      const sInfo = SURAH_MAP.get(sId);
+      if (!sInfo || !ord) return null;
+
+      const minP = Math.max(1, (sInfo.page || 1) - 1);
+      const nextInfo = SURAH_MAP.get(sId + 1);
+      const maxP = nextInfo ? Math.min(MAX_PAGE, nextInfo.page + 1) : MAX_PAGE;
+
+      const cachedPages = await idbGetCachedPageNumbers();
+      if (!cachedPages.length) return null;
+
+      // فقط صفحات کش‌شده در بازه این سوره
+      const cands = cachedPages.filter(p => p >= minP && p <= maxP);
+      if (!cands.length) return null;
+
+      let lo = 0, hi = cands.length - 1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const p = cands[mid];
+        let rec = pageBoundsCache.get(p);
+        let verses = pageCache.get(p);
+
+        if (!rec) {
+          if (!verses) {
+            verses = await idbGet(`page_v1_${p}`);
+            if (Array.isArray(verses) && verses.length) {
+              hydrateVerseCacheFromPage(p, verses);
+              rec = pageBoundsCache.get(p);
+              schedulePersistPageBounds();
+            }
+          } else {
+            rec = recordPageBoundsFromVerses(p, verses);
+          }
+        }
+
+        if (!rec) {
+          // اگر این صفحه به هر دلیلی نامعتبر بود، از لیست موقت عبور کن
+          cands.splice(mid, 1);
+          hi--;
+          continue;
+        }
+
+        if (ord < rec.firstOrder) {
+          hi = mid - 1;
+        } else if (ord > rec.lastOrder) {
+          lo = mid + 1;
+        } else {
+          // پیدا شد! مطمئن شو آیات این صفحه در verseTextCache لود شده‌اند
+          if (!pageCache.has(p)) {
+            const pv = await idbGet(`page_v1_${p}`);
+            if (Array.isArray(pv) && pv.length) hydrateVerseCacheFromPage(p, pv);
+          }
+          return p;
+        }
+      }
+      return null;
     }
 
     async function ensurePageBounds(page) {
@@ -4560,6 +4981,10 @@
             recQuality: p.recQualityV13 ? (Number(p.recQuality) || 192000) : 192000,
             recQualityV13: true,
             recNoiseCancel: p.recNoiseCancel !== undefined ? Boolean(p.recNoiseCancel) : true,
+            tasmeeEngine: p.tasmeeEngine === 'whisper' ? 'whisper' : 'webspeech',
+            tasmeeWhisperModel: p.tasmeeWhisperModel || 'onnx-community/whisper-base',
+            tasmeeHideMode: p.tasmeeHideMode !== undefined ? Boolean(p.tasmeeHideMode) : true,
+            tasmeeAutoPage: p.tasmeeAutoPage !== undefined ? Boolean(p.tasmeeAutoPage) : true,
             hifzConfig: p.hifzConfig || { start: true, middle: true, end: true, num: true, edgeWords: 1 }
           };
         }
@@ -4591,6 +5016,10 @@
       userData.recQuality = recQuality;
       userData.recQualityV13 = true;
       userData.recNoiseCancel = recNoiseCancel;
+      userData.tasmeeEngine = tasmeeEngine;
+      userData.tasmeeWhisperModel = tasmeeWhisperModelId;
+      userData.tasmeeHideMode = tasmeeHideMode;
+      userData.tasmeeAutoPage = tasmeeAutoPage;
       userData.hifzConfig = {
         start: hifzConfig.start,
         middle: hifzConfig.middle,
@@ -4631,6 +5060,44 @@
         });
       } catch (e) { return 0; }
     }
+    let _cachedIdbPageNums = null;
+    async function idbGetCachedPageNumbers(forceRefresh = false) {
+      if (!forceRefresh && Array.isArray(_cachedIdbPageNums)) return _cachedIdbPageNums;
+      try {
+        const db = await openCacheDB();
+        const nums = await new Promise((resolve) => {
+          const tx = db.transaction('kv', 'readonly');
+          const req = tx.objectStore('kv').getAllKeys();
+          req.onsuccess = () => {
+            const keys = req.result || [];
+            const out = [];
+            for (const k of keys) {
+              if (typeof k === 'string' && k.startsWith('page_v1_')) {
+                const p = Number(k.slice(8));
+                if (p >= 1 && p <= MAX_PAGE) out.push(p);
+              }
+            }
+            out.sort((a, b) => a - b);
+            resolve(out);
+          };
+          req.onerror = () => resolve([]);
+        });
+        _cachedIdbPageNums = nums;
+        return nums;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function notePageCachedInIdb(page) {
+      const p = Number(page);
+      if (!p || p < 1 || p > MAX_PAGE || !Array.isArray(_cachedIdbPageNums)) return;
+      if (!_cachedIdbPageNums.includes(p)) {
+        _cachedIdbPageNums.push(p);
+        _cachedIdbPageNums.sort((a, b) => a - b);
+      }
+    }
+
     async function idbGet(key) {
       try {
         const db = await openCacheDB();
@@ -7125,17 +7592,21 @@
         || document.documentElement.clientHeight;
 
       const annotBarEl = document.getElementById('annotBar');
+      const tasmeeBarEl = document.getElementById('tasmeeBar');
       const annotH = (annotMode && annotBarEl) ? (annotBarEl.offsetHeight || 38) : 0;
+      const tasmeeH = (tasmeeBarOpen && tasmeeBarEl) ? (tasmeeBarEl.offsetHeight || 64) : 0;
+      const subBarH = annotH + tasmeeH;
 
       let availW, availH;
       if (isFullscreen) {
         availW = vpW - 10;
-        availH = vpH - annotH - 10;
+        availH = vpH - subBarH - 10;
       } else {
         const toolbarH = document.getElementById('mainToolbar')?.offsetHeight || 42;
         if (annotBarEl) annotBarEl.style.top = toolbarH + 'px';
+        if (tasmeeBarEl) tasmeeBarEl.style.top = toolbarH + 'px';
         availW = vpW - 12;
-        availH = vpH - toolbarH - annotH - 14;
+        availH = vpH - toolbarH - subBarH - 14;
       }
 
       // اول حداکثر مقیاس ممکن بر اساس ارتفاع صفحه را می‌سنجیم تا متن قرآن تا حد ممکن بزرگ باشد
@@ -7330,7 +7801,7 @@
       if (!Array.isArray(wordsArr)) return [];
       return wordsArr.map(w => ({
         code_v1: w.code_v1 || '',
-        page: w.page_number || fallbackPage || 1,
+        page: w.page_number || w.v1_page || fallbackPage || 1,
         type: w.char_type_name || 'word',
         text: w.text_uthmani || w.text || '',
         pos: Number(w.position) || 0
@@ -7373,6 +7844,8 @@
         const verses = data.verses || [];
         hydrateVerseCacheFromPage(page, verses);
         idbSet(`page_v1_${page}`, verses);
+        notePageCachedInIdb(page);
+        schedulePersistPageBounds();
         return verses;
       })().finally(() => pageInflight.delete(page));
 
@@ -7478,29 +7951,94 @@
       if (singleVerseInflight.has(verseKey)) return singleVerseInflight.get(verseKey);
 
       const promise = (async () => {
+        // ۱) اولویت اول (آفلاین و فوری): بررسی شماره صفحه در کش حافظه، کش مرز صفحات، یا صفحات کش‌شده IndexedDB
+        let localPage = cached?.page || resolveVersePageFromBounds(verseKey);
+        if (!localPage) {
+          localPage = await findVerseInIndexedDBPages(verseKey);
+        }
+        if (localPage) {
+          try {
+            if (!pageCache.has(localPage)) {
+              const idbVerses = await idbGet(`page_v1_${localPage}`);
+              if (Array.isArray(idbVerses) && idbVerses.length) {
+                hydrateVerseCacheFromPage(localPage, idbVerses);
+              }
+            }
+            const hydrated = verseTextCache.get(verseKey);
+            if (hydrated && hydrated.page) {
+              if (hydrated.wordsComplete && hydrated.words) {
+                const pages = [...new Set(hydrated.words.map(w => w.page).filter(Boolean))];
+                await Promise.all(pages.map(p => ensurePageFont(p)));
+                return hydrated;
+              }
+              // آیه در مرز دو صفحه است؛ صفحه بعدی را هم از کش آفلاین چک کن
+              if (localPage < MAX_PAGE) {
+                const nextIdb = pageCache.get(localPage + 1) || await idbGet(`page_v1_${localPage + 1}`);
+                if (Array.isArray(nextIdb) && nextIdb.length) hydrateVerseCacheFromPage(localPage + 1, nextIdb);
+              }
+              await ensurePageFont(localPage);
+              return {
+                text: hydrated.text || corpusVerses.get(verseKey)?.text || '',
+                page: localPage,
+                words: hydrated.words || null,
+                wordsComplete: Boolean(hydrated.wordsComplete)
+              };
+            }
+            return {
+              text: cached?.text || corpusVerses.get(verseKey)?.text || '',
+              page: localPage,
+              words: cached?.words || null,
+              wordsComplete: Boolean(cached?.wordsComplete)
+            };
+          } catch (eLocal) {}
+        }
+
+        // ۲) اگر صفحه این آیه هنوز در کش آفلاین نبود، دریافت آنلاین از Quran.com با خواندن تمام فیلدهای ممکن شماره صفحه
         try {
-          const res = await fetch(`https://api.quran.com/api/v4/verses/by_key/${verseKey}?words=true&word_fields=code_v1,page_number,text_uthmani,char_type_name,position&fields=text_uthmani,page_number`);
-          if (!res.ok) throw new Error();
+          const res = await fetch(`https://api.quran.com/api/v4/verses/by_key/${verseKey}?words=true&word_fields=code_v1,page_number,v1_page,text_uthmani,char_type_name,position&fields=text_uthmani,page_number,v1_page`);
+          if (!res.ok) throw new Error('quran.com status ' + res.status);
           const data = await res.json();
-          const v = data.verse;
-          const vWords = mapApiWordsToQcf(v.words, v.page_number);
-          const pages = [...new Set(vWords.map(w => w.page).filter(Boolean))];
-          await Promise.all(pages.map(p => ensurePageFont(p)));
+          const v = data.verse || {};
+          const wordPage = Array.isArray(v.words)
+            ? (v.words.find(w => Number(w.page_number || w.v1_page) > 0)?.page_number
+               || v.words.find(w => Number(w.v1_page) > 0)?.v1_page
+               || null)
+            : null;
+          const resolvedPage = Number(v.page_number || v.v1_page || wordPage || localPage || 0) || null;
+          const vWords = mapApiWordsToQcf(v.words, resolvedPage || 1);
+          if (resolvedPage) {
+            const pages = [...new Set(vWords.map(w => w.page).filter(p => p >= 1 && p <= MAX_PAGE))];
+            await Promise.all(pages.map(p => ensurePageFont(p)));
+          }
           const obj = {
-            text: v.text_uthmani,
-            page: v.page_number,
+            text: v.text_uthmani || cached?.text || corpusVerses.get(verseKey)?.text || '',
+            page: resolvedPage,
             words: vWords,
-            wordsComplete: vWords.length > 0
+            wordsComplete: vWords.length > 0 && Boolean(resolvedPage)
           };
-          verseTextCache.set(verseKey, obj);
+          if (resolvedPage) verseTextCache.set(verseKey, obj);
           return obj;
         } catch (e) {
-          return {
+          // ۳) پشتیبان آنلاین دوم (AlQuran.cloud) برای بازیابی دقیق شماره صفحه
+          let fallbackPage = localPage || cached?.page || null;
+          if (!fallbackPage) {
+            try {
+              const r2 = await fetch(`https://api.alquran.cloud/v1/ayah/${verseKey}`);
+              if (r2.ok) {
+                const d2 = await r2.json();
+                const p2 = Number(d2?.data?.page || 0);
+                if (p2 >= 1 && p2 <= MAX_PAGE) fallbackPage = p2;
+              }
+            } catch (e2) {}
+          }
+          const out = {
             text: cached?.text || corpusVerses.get(verseKey)?.text || 'خطا در دریافت متن آیه',
-            page: cached?.page || null,
+            page: fallbackPage,
             words: cached?.words || null,
             wordsComplete: Boolean(cached?.wordsComplete)
           };
+          if (fallbackPage) verseTextCache.set(verseKey, out);
+          return out;
         } finally {
           singleVerseInflight.delete(verseKey);
         }
@@ -7556,7 +8094,10 @@
       document.getElementById('btnLayoutToggle').textContent = dualMode ? '۲ صفحه' : '۱ صفحه';
       document.getElementById('btnLayoutToggle').classList.toggle('active', dualMode);
       document.getElementById('fsBtnLayout').textContent = dualMode ? '۲ ص' : '۱ ص';
-      document.getElementById('fsPageLabel').innerHTML = `ص <bdi dir="ltr">${pairLtrText}</bdi>`;
+      const fsPageInp = document.getElementById('fsPageInput');
+      if (fsPageInp && document.activeElement !== fsPageInp) {
+        fsPageInp.value = pairLtrText;
+      }
 
       const hasJump = jumpHistory.length > 0;
       document.getElementById('btnBackJump').style.display = hasJump ? 'inline-block' : 'none';
@@ -7627,6 +8168,7 @@
       }
       applyMutashabihatToDOM();
       applyHifzVisibility();
+      if (tasmeeBarOpen) tasmeeBuildPageWords(0);
       if (ttPanelOpen) renderTransTafsirDrawer(false);
 
       if (pendingFocusVerse) {
@@ -7828,8 +8370,8 @@
               <button class="rail-nav-ico" onclick="goPrev()" ${document.getElementById('btnPrev')?.disabled ? 'disabled' : ''} title="صفحه قبل" aria-label="صفحه قبل">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
               </button>
-              <div class="rail-page-num" title="صفحه ${toFaNum(page)}">
-                <span>${toFaNum(page)}</span>
+              <div class="rail-page-num" title="برای رفتن به صفحه دلخواه، شماره صفحه را بنویسید و Enter بزنید">
+                <input class="rail-page-input" type="text" inputmode="numeric" enterkeyhint="go" dir="ltr" value="${toFaNum(page)}" data-orig-page="${page}" aria-label="شماره صفحه ${toFaNum(page)}" />
               </div>
               <button class="rail-nav-ico" onclick="goNext()" ${document.getElementById('btnNext')?.disabled ? 'disabled' : ''} title="صفحه بعد" aria-label="صفحه بعد">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>
@@ -7838,10 +8380,12 @@
           </div>
           <div class="rail-bottom">
             <button class="page-bm-btn ${isBookmarked ? 'is-bm' : ''}" onclick="togglePageBookmark(${page})" title="${isBookmarked ? 'برداشتن نشانک صفحه' : 'نشانه‌گذاری این صفحه'}">
-              ${isBookmarked ? '🔖' : '☆'}
+              ${isBookmarked ? '★' : '☆'}
             </button>
           </div>
         `;
+        const railInp = railEl.querySelector('.rail-page-input');
+        if (railInp) bindEditablePageInput(railInp, () => toFaNum(page));
       }
 
       pageEl.querySelectorAll('.q-word').forEach(el => {
@@ -7962,7 +8506,7 @@
         if (!btn) return;
         const isBm = userData.bookmark === p;
         btn.classList.toggle('is-bm', isBm);
-        btn.textContent = isBm ? '🔖' : '☆';
+        btn.textContent = isBm ? '★' : '☆';
         btn.title = isBm ? 'برداشتن نشانک این صفحه' : 'نشانه‌گذاری این صفحه';
       });
     }
@@ -7980,6 +8524,11 @@
 
       const type = el.dataset.type;
       const verseKey = el.dataset.verseKey;
+
+      if (tasmeeBarOpen && type === 'word') {
+        tasmeeJumpCursorToElement(el);
+        return;
+      }
 
       const hasHiddenConfig = hifzConfig.gradual || !hifzConfig.start || !hifzConfig.middle || !hifzConfig.end;
       if (hasHiddenConfig && type === 'word') {
@@ -8541,7 +9090,23 @@
       const vData = await fetchSingleVerse(item.otherKey);
       if (reqId !== quickPreviewReqSeq) return;
 
-      const targetPage = clampPage(vData.page || 1);
+      const resolvedPage = Number(vData?.page || 0);
+      if (!resolvedPage || resolvedPage < 1 || resolvedPage > MAX_PAGE) {
+        const [osIdErr, oaNumErr] = item.otherKey.split(':').map(Number);
+        const osNameErr = SURAH_MAP.get(osIdErr)?.name || osIdErr;
+        const fallbackTxt = vData?.text || corpusVerses.get(item.otherKey)?.text || '';
+        stage.innerHTML = `<div class="loading-box" style="padding:14px; gap:8px; max-width:92%;">
+          <div style="font-size:12px; font-weight:700; color:var(--accent);">سورة ${escapeHtml(osNameErr)} · آیه ${toFaNum(oaNumErr)}</div>
+          ${fallbackTxt ? `<div style="font-family:'UthmanicHafs','Amiri Quran',serif; font-size:17px; line-height:1.85; color:var(--text-quran);">${escapeHtml(fallbackTxt)}</div>` : ''}
+          <div style="font-size:11px; color:var(--text-muted); line-height:1.6;">صفحه این آیه هنوز در حافظه آفلاین ذخیره نشده است.<br/>با اتصال به اینترنت، یک‌بار دکمه <b>⚡ کش</b> را بزنید تا هر ۶۰۴ صفحه برای نمایش آفلاین آماده شوند.</div>
+        </div>`;
+        return;
+      }
+
+      const activeTabPg = document.querySelector(`#qlTabs .ql-tab-btn[data-ql-idx="${idx}"] .ql-tab-pg`);
+      if (activeTabPg) activeTabPg.textContent = `ص ${toFaNum(resolvedPage)}`;
+
+      const targetPage = clampPage(resolvedPage);
       const rightPage = (targetPage % 2 === 1) ? targetPage : targetPage - 1;
       const leftPage = Math.min(MAX_PAGE, rightPage + 1);
       const pair = rightPage === leftPage ? [rightPage] : [rightPage, leftPage];
@@ -8650,7 +9215,7 @@
       tabsEl.innerHTML = items.map((item, idx) => {
         const [osId, oaNum] = item.otherKey.split(':').map(Number);
         const osName = SURAH_MAP.get(osId)?.name || osId;
-        const cachedPage = verseTextCache.get(item.otherKey)?.page;
+        const cachedPage = verseTextCache.get(item.otherKey)?.page || resolveVersePageFromBounds(item.otherKey);
         const pinMark = item.isPersonal ? '📌' : '';
         const tip = item.diff ? `${osName} ${toFaNum(oaNum)} — ${item.diff}` : `${osName} ${toFaNum(oaNum)}`;
         return `
@@ -9836,6 +10401,59 @@
       reader.readAsText(file);
     }
 
+    function bindEditablePageInput(inp, getFallbackTextFn) {
+      if (!inp || inp.dataset.pageBound === '1') return;
+      inp.dataset.pageBound = '1';
+      let skipNextBlur = false;
+
+      const commit = () => {
+        const fallbackText = getFallbackTextFn ? getFallbackTextFn() : '';
+        const raw = String(inp.value || '').trim();
+        if (!raw || raw === fallbackText) {
+          inp.value = fallbackText;
+          return;
+        }
+        const ascii = raw
+          .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+          .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+        const nums = ascii.match(/\d+/g);
+        if (nums && nums.length) {
+          const chosen = nums.length >= 2 ? Number(nums[nums.length - 1]) : Number(nums[0]);
+          const nextP = clampPage(chosen);
+          const vis = getVisiblePages();
+          if (!vis.includes(nextP) || (vis.length === 1 && vis[0] !== nextP)) {
+            currentPage = nextP;
+            renderSpread();
+            return;
+          }
+        }
+        inp.value = getFallbackTextFn ? getFallbackTextFn() : fallbackText;
+      };
+
+      inp.addEventListener('click', (e) => e.stopPropagation());
+      inp.addEventListener('focus', () => {
+        skipNextBlur = false;
+        setTimeout(() => { try { inp.select(); } catch (e) {} }, 0);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          skipNextBlur = true;
+          commit();
+          inp.blur();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          skipNextBlur = true;
+          inp.value = getFallbackTextFn ? getFallbackTextFn() : '';
+          inp.blur();
+        }
+      });
+      inp.addEventListener('blur', () => {
+        if (skipNextBlur) { skipNextBlur = false; return; }
+        commit();
+      });
+    }
+
     function goNext() {
       const pages = getVisiblePages();
       const target = dualMode ? pages[0] + 2 : currentPage + 1;
@@ -10347,6 +10965,7 @@
     function toggleRecBar() {
       recBarOpen = !recBarOpen;
       if (recBarOpen && annotMode) setAnnotMode(false);
+      if (recBarOpen && tasmeeBarOpen) setTasmeeOpen(false);
       updateRecUI();
     }
 
@@ -11513,6 +12132,7 @@
       annotMode = Boolean(on);
       if (annotMode) {
         if (recBarOpen) { recBarOpen = false; updateRecUI(); }
+        if (tasmeeBarOpen) setTasmeeOpen(false);
         closeAllMenus();
         closePopover();
         if (userData.annotVisible === false) {
@@ -11666,6 +12286,1096 @@
       });
     }
 
+    // ==================== موتور تسمیع هوشمند (روش ۱: آنلاین مرورگر + روش ۲: هوش مصنوعی آفلاین Whisper) ====================
+    const TASMEE_WORKER_FALLBACK_SRC = "// Web Worker — موتور هوش مصنوعی آفلاین تشخیص قرائت قرآن (Whisper + Transformers.js)\n// پس از یک‌بار دانلود مدل، فایل‌های مدل در Cache Storage مرورگر ذخیره شده و کاملاً آفلاین اجرا می‌شوند.\n\nlet transformersMod = null;\nlet transcriber = null;\nlet loadedModelId = null;\n\nasync function ensureTransformers() {\n  if (transformersMod) return transformersMod;\n  const urls = [\n    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/dist/transformers.min.js',\n    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/+esm'\n  ];\n  let lastErr = null;\n  for (const url of urls) {\n    try {\n      transformersMod = await import(url);\n      if (transformersMod && transformersMod.pipeline) {\n        if (transformersMod.env) {\n          transformersMod.env.allowLocalModels = false;\n          transformersMod.env.useBrowserCache = true;\n          if (transformersMod.env.backends && transformersMod.env.backends.onnx && transformersMod.env.backends.onnx.wasm) {\n            // اجرای پایدار تک‌نخی بدون نیاز به هدرهای COOP/COEP در GitHub Pages\n            transformersMod.env.backends.onnx.wasm.numThreads = 1;\n          }\n        }\n        return transformersMod;\n      }\n    } catch (e) {\n      lastErr = e;\n    }\n  }\n  throw lastErr || new Error('امکان بارگذاری کتابخانه هوش مصنوعی (Transformers.js) نبود.');\n}\n\nasync function loadModel(modelId) {\n  if (transcriber && loadedModelId === modelId) {\n    self.postMessage({ type: 'ready', modelId });\n    return;\n  }\n\n  self.postMessage({ type: 'status', text: 'در حال آماده‌سازی موتور هوش مصنوعی...' });\n  const { pipeline } = await ensureTransformers();\n\n  const fileProgress = new Map();\n  const progressCallback = (info) => {\n    if (!info) return;\n    if (info.file) {\n      const pct = typeof info.progress === 'number'\n        ? info.progress\n        : (info.status === 'done' ? 100 : (fileProgress.get(info.file) || 0));\n      fileProgress.set(info.file, Math.max(0, Math.min(100, pct)));\n    }\n    let avgPct = 0;\n    if (fileProgress.size > 0) {\n      let sum = 0;\n      for (const v of fileProgress.values()) sum += v;\n      avgPct = Math.round(sum / fileProgress.size);\n    } else if (typeof info.progress === 'number') {\n      avgPct = Math.round(info.progress);\n    }\n    self.postMessage({\n      type: 'progress',\n      progress: avgPct,\n      file: info.file || '',\n      status: info.status || ''\n    });\n  };\n\n  if (transcriber && typeof transcriber.dispose === 'function') {\n    try { await transcriber.dispose(); } catch (e) {}\n  }\n  transcriber = null;\n  loadedModelId = null;\n\n  try {\n    transcriber = await pipeline('automatic-speech-recognition', modelId, {\n      dtype: 'q8',\n      device: 'wasm',\n      progress_callback: progressCallback\n    });\n  } catch (errQ8) {\n    transcriber = await pipeline('automatic-speech-recognition', modelId, {\n      device: 'wasm',\n      progress_callback: progressCallback\n    });\n  }\n\n  loadedModelId = modelId;\n  self.postMessage({ type: 'ready', modelId });\n}\n\nself.addEventListener('message', async (ev) => {\n  const msg = ev.data || {};\n  try {\n    if (msg.type === 'load') {\n      await loadModel(msg.modelId || 'onnx-community/whisper-base');\n    } else if (msg.type === 'transcribe') {\n      if (!transcriber) {\n        self.postMessage({ type: 'error', message: 'مدل آفلاین هنوز بارگذاری نشده است.' });\n        return;\n      }\n      const audio = msg.audio;\n      if (!audio || !audio.length) {\n        self.postMessage({ type: 'result', text: '', seq: msg.seq });\n        return;\n      }\n      const out = await transcriber(audio, {\n        language: 'arabic',\n        task: 'transcribe',\n        return_timestamps: false,\n        chunk_length_s: 15\n      });\n      const text = (out && typeof out.text === 'string') ? out.text.trim() : '';\n      self.postMessage({ type: 'result', text, seq: msg.seq });\n    }\n  } catch (err) {\n    self.postMessage({\n      type: 'error',\n      message: (err && err.message) ? err.message : 'خطا در اجرای مدل هوش مصنوعی آفلاین.'\n    });\n  }\n});\n";
+
+    let tasmeeBarOpen = false;
+    let tasmeeEngine = userData.tasmeeEngine === 'whisper' ? 'whisper' : 'webspeech';
+    let tasmeeWhisperModelId = userData.tasmeeWhisperModel || 'onnx-community/whisper-base';
+    let tasmeeHideMode = userData.tasmeeHideMode !== undefined ? Boolean(userData.tasmeeHideMode) : true;
+    let tasmeeAutoPage = userData.tasmeeAutoPage !== undefined ? Boolean(userData.tasmeeAutoPage) : true;
+
+    let tasmeeListening = false;
+    let tasmeeWords = []; // Array<{ el, vk, raw, norm, forms: Set<string>, state: 'pending'|'ok'|'missed'|'hint' }>
+    let tasmeeCursor = 0;
+    let tasmeeOkCnt = 0;
+    let tasmeeErrCnt = 0;
+    let tasmeeLastHeardNorm = '';
+    let tasmeeLastAdvanceAt = 0;
+    let tasmeeAutoPageTimer = null;
+
+    // Method 1 (Web Speech API) state
+    let tasmeeRecognition = null;
+    let tasmeeRestartTimer = null;
+    let tasmeeInterimConsumedForIdx = new Map(); // resultIndex -> number of tokens already matched in interim
+
+    // Method 2 (Offline Whisper AI) state
+    let tasmeeWorker = null;
+    let tasmeeWorkerBlobUrl = null;
+    let tasmeeWhisperReadyModel = null;
+    let tasmeeWhisperLoading = false;
+    let tasmeeWhisperBusy = false;
+    let tasmeePendingAudio = null;
+    let tasmeeChunkSeq = 0;
+    let tasmeeAudioStream = null;
+    let tasmeeAudioCtx = null;
+    let tasmeeScriptNode = null;
+    let tasmeePcmChunks = [];
+    let tasmeePcmSampleCount = 0;
+    let tasmeeSpeechActive = false;
+    let tasmeeSpeechStartMs = 0;
+    let tasmeeLastVoiceMs = 0;
+    let tasmeePreRollChunks = [];
+
+    // نگاشت‌های خاص رسم‌الخط عثمانی به املای معیار عربی (برای دقت بسیار بالا روی قرائت قرآن)
+    const UTHMANI_SPECIAL_MAP = {
+      'الرحمن': ['الرحمان'],
+      'الرحمان': ['الرحمن'],
+      'الصلوه': ['الصلاه', 'الصلوه'],
+      'الزكوه': ['الزكاه', 'الزكوه'],
+      'الحيوه': ['الحياه', 'الحيوه'],
+      'الغدوه': ['الغداه'],
+      'مشكوه': ['مشكاه'],
+      'النجوه': ['النجاه'],
+      'منوه': ['مناه'],
+      'الربوا': ['الربا', 'الربو'],
+      'ذلك': ['ذالك', 'ذلك'],
+      'ذالك': ['ذلك', 'ذالك'],
+      'هذا': ['هاذا', 'هذا'],
+      'هذه': ['هاذه', 'هذه'],
+      'هولا': ['هولاء', 'هولا', 'هاولا'],
+      'اوليك': ['اولائك', 'اوليك', 'اولك'],
+      'السموات': ['السماوات', 'السموات'],
+      'السماوات': ['السموات', 'السماوات'],
+      'العلمين': ['العالمين', 'العلمين'],
+      'العالمين': ['العلمين', 'العالمين'],
+      'ملك': ['مالك', 'ملك'],
+      'مالك': ['ملك', 'مالك'],
+      'الشيطن': ['الشيطان', 'الشيطن'],
+      'ابراهم': ['ابراهيم', 'ابراهم'],
+      'اسمعيل': ['اسماعيل', 'اسمعيل'],
+      'اسحق': ['اسحاق', 'اسحق'],
+      'سليمن': ['سليمان', 'سليمن'],
+      'هرون': ['هارون', 'هرون'],
+      'قارون': ['قرون', 'قارون'],
+      'داود': ['داوود', 'داود'],
+      'يايها': ['ياايها', 'يايها'],
+      'لكن': ['لاكن', 'لكن'],
+      'الله': ['اللاه', 'الله'],
+      'اله': ['الاه', 'اله'],
+      'صلوتك': ['صلاتك', 'صلواتك'],
+      'صلوتهم': ['صلاتهم', 'صلواتهم'],
+      'بنو': ['بنوا', 'بنو'],
+      'امنوا': ['امنو', 'امنوا'],
+      'قالوا': ['قالو', 'قالوا'],
+      'كانوا': ['كانو', 'كانوا']
+    };
+
+    const WHISPER_HALLUCINATION_RE = /اشترك|القناة|الترجمة|ترجمة|مشاهدة|شكراً لك|شكرا لكم|نهاية|موسيقى|تصفيق|لا تنس|تابعونا|subscrib|thank you/i;
+
+    function normalizeForTasmee(raw) {
+      if (!raw) return '';
+      return String(raw)
+        .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u06DE\u06E9\u0640\u200C\u200D]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/[ىيئ]/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ة/g, 'ه')
+        .replace(/ء/g, '')
+        .replace(/[^\u0621-\u064A]/g, '')
+        .trim();
+    }
+
+    function buildQuranWordForms(rawText) {
+      const forms = new Set();
+      const s = String(rawText || '');
+      if (!s) return forms;
+
+      const base = normalizeForTasmee(s);
+      if (base) forms.add(base);
+
+      // ۱) تبدیل الف خنجری (ٰ) به الف صریح (مثل ذَٰلِكَ -> ذالك، ٱلْعَـٰلَمِينَ -> العالمين)
+      const daggerToAlif = normalizeForTasmee(
+        s.replace(/و\u0670/g, 'ا').replace(/ى\u0670/g, 'ا').replace(/\u0670/g, 'ا')
+      );
+      if (daggerToAlif) forms.add(daggerToAlif);
+
+      // ۲) حذف الف زائده پس از واو جمع (امنوا -> امنو) و تبدیل ى خنجری به ي
+      const daggerToYa = normalizeForTasmee(s.replace(/\u0670/g, 'ي'));
+      if (daggerToYa) forms.add(daggerToYa);
+
+      // ۳) فرم بدون واو/الف ساکن قرآنی (مثل أُو۟لَـٰٓئِكَ)
+      const noSmallCircle = normalizeForTasmee(s.replace(/.\u06DF/g, '').replace(/\u0670/g, 'ا'));
+      if (noSmallCircle) forms.add(noSmallCircle);
+
+      // ۴) افزودن نگاشت‌های خاص عثمانی <-> املایی
+      const snapshot = Array.from(forms);
+      for (const f of snapshot) {
+        if (f.endsWith('وا') && f.length >= 4) forms.add(f.slice(0, -1));
+        if (UTHMANI_SPECIAL_MAP[f]) {
+          for (const alt of UTHMANI_SPECIAL_MAP[f]) forms.add(alt);
+        }
+        // همچنین برای کلمات دارای پیشوند و/ف/ب/ل (مثل وبالاخرة، والصلوة، فذلك)
+        if (f.length >= 4 && 'وفبلك'.includes(f[0])) {
+          const rest = f.slice(1);
+          if (UTHMANI_SPECIAL_MAP[rest]) {
+            for (const alt of UTHMANI_SPECIAL_MAP[rest]) forms.add(f[0] + alt);
+          }
+        }
+      }
+      return forms;
+    }
+
+    function levenshteinDist(a, b) {
+      if (a === b) return 0;
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      let prev = new Array(n + 1);
+      let curr = new Array(n + 1);
+      for (let j = 0; j <= n; j++) prev[j] = j;
+      for (let i = 1; i <= m; i++) {
+        curr[0] = i;
+        const ca = a.charCodeAt(i - 1);
+        for (let j = 1; j <= n; j++) {
+          const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        }
+        const tmp = prev; prev = curr; curr = tmp;
+      }
+      return prev[n];
+    }
+
+    function quranWordSimilarity(spokenNorm, wordObj) {
+      if (!spokenNorm || !wordObj || !wordObj.forms.size) return 0;
+      if (wordObj.forms.has(spokenNorm)) return 1.0;
+
+      // مقایسه با فرم بدون «وا» پایانی
+      const spAlt = (spokenNorm.endsWith('وا') && spokenNorm.length >= 4) ? spokenNorm.slice(0, -1) : null;
+      if (spAlt && wordObj.forms.has(spAlt)) return 0.98;
+
+      let best = 0;
+      for (const f of wordObj.forms) {
+        const maxL = Math.max(spokenNorm.length, f.length);
+        if (!maxL) continue;
+        // اگر اختلاف طول خیلی زیاد است، بهینه رد کن
+        if (Math.abs(spokenNorm.length - f.length) > Math.max(2, Math.floor(maxL * 0.45))) continue;
+        const dist = levenshteinDist(spokenNorm, f);
+        let sim = 1 - (dist / maxL);
+
+        // تخفیف جزئی برای تک‌حرف اضافه/کم (مثل و/ف/ال در شروع یا ه/ا در پایان)
+        if (dist === 1 && maxL >= 3) sim = Math.max(sim, 0.80);
+        if (sim > best) best = sim;
+      }
+      return best;
+    }
+
+    function isStrongMatch(spokenNorm, wordObj) {
+      const sim = quranWordSimilarity(spokenNorm, wordObj);
+      const len = Math.max(spokenNorm.length, wordObj.norm.length);
+      if (len <= 2) return sim >= 0.85;
+      if (len === 3) return sim >= 0.66;
+      return sim >= 0.68;
+    }
+
+    function tokenizeSpokenArabic(text) {
+      const cleaned = String(text || '').replace(/[0-9۰-۹.,،؛:!؟?()\[\]«»"'-]/g, ' ');
+      return cleaned.split(/\s+/).map(normalizeForTasmee).filter(Boolean);
+    }
+
+    function tasmeeBuildPageWords(startIndex = 0) {
+      tasmeeClearWordClasses();
+      const els = Array.from(document.querySelectorAll('#spread .q-word[data-type="word"]'));
+      tasmeeWords = els.map(el => {
+        const raw = el.dataset.text || '';
+        return {
+          el,
+          vk: el.dataset.verseKey || '',
+          raw,
+          norm: normalizeForTasmee(raw),
+          forms: buildQuranWordForms(raw),
+          state: 'pending'
+        };
+      });
+      tasmeeCursor = Math.max(0, Math.min(tasmeeWords.length, startIndex));
+      tasmeeOkCnt = 0;
+      tasmeeErrCnt = 0;
+      tasmeeLastHeardNorm = '';
+      for (let i = 0; i < tasmeeCursor; i++) {
+        tasmeeWords[i].state = 'ok';
+      }
+      tasmeeRefreshWordsVisual();
+      tasmeeUpdateStatsUI();
+    }
+
+    function tasmeeClearWordClasses() {
+      document.querySelectorAll('#spread .q-word').forEach(el => {
+        el.classList.remove('tasmee-hidden', 'tasmee-current', 'tasmee-ok', 'tasmee-missed', 'tasmee-wrong', 'tasmee-hint');
+      });
+    }
+
+    function tasmeeRefreshWordsVisual() {
+      if (!tasmeeBarOpen) return;
+      for (let i = 0; i < tasmeeWords.length; i++) {
+        const w = tasmeeWords[i];
+        const el = w.el;
+        el.classList.remove('tasmee-hidden', 'tasmee-current', 'tasmee-ok', 'tasmee-missed', 'tasmee-hint');
+        if (w.state === 'ok') {
+          el.classList.add('tasmee-ok');
+        } else if (w.state === 'missed') {
+          el.classList.add('tasmee-missed');
+        } else if (w.state === 'hint') {
+          el.classList.add('tasmee-hint');
+        } else if (tasmeeHideMode && i >= tasmeeCursor) {
+          el.classList.add('tasmee-hidden');
+        }
+        if (i === tasmeeCursor) {
+          el.classList.add('tasmee-current');
+        }
+      }
+    }
+
+    function tasmeeJumpCursorToElement(wordEl) {
+      const idx = tasmeeWords.findIndex(w => w.el === wordEl);
+      if (idx === -1) return;
+      tasmeeCursor = idx;
+      for (let i = 0; i < tasmeeWords.length; i++) {
+        tasmeeWords[i].state = (i < idx) ? 'ok' : 'pending';
+      }
+      tasmeeHideAlert();
+      tasmeeRefreshWordsVisual();
+      tasmeeSetStatus(`نقطه شروع روی کلمه «${wordEl.dataset.text || ''}» تنظیم شد — آماده شنیدن قرائت.`);
+    }
+
+    function tasmeeSetStatus(msg) {
+      const el = document.getElementById('tasmeeStatusText');
+      if (el) el.textContent = msg;
+    }
+
+    function tasmeeShowHeard(text) {
+      const pill = document.getElementById('tasmeeHeardPill');
+      if (!pill) return;
+      const clean = String(text || '').trim();
+      if (!clean) {
+        pill.style.display = 'none';
+        return;
+      }
+      pill.style.display = 'inline-block';
+      pill.textContent = `شنیده شد: «${clean}»`;
+    }
+
+    function tasmeeShowAlert(msg) {
+      const pill = document.getElementById('tasmeeAlertPill');
+      if (!pill) return;
+      pill.textContent = msg;
+      pill.classList.add('show');
+      clearTimeout(pill._t);
+      pill._t = setTimeout(() => pill.classList.remove('show'), 4200);
+    }
+
+    function tasmeeHideAlert() {
+      const pill = document.getElementById('tasmeeAlertPill');
+      if (pill) pill.classList.remove('show');
+    }
+
+    function tasmeeUpdateStatsUI() {
+      const okEl = document.getElementById('tasmeeOkCount');
+      const errEl = document.getElementById('tasmeeErrCount');
+      const accEl = document.getElementById('tasmeeAccPct');
+      if (okEl) okEl.textContent = toFaNum(tasmeeOkCnt);
+      if (errEl) errEl.textContent = toFaNum(tasmeeErrCnt);
+      const total = tasmeeOkCnt + tasmeeErrCnt;
+      const pct = total > 0 ? Math.round((tasmeeOkCnt / total) * 100) : 100;
+      if (accEl) accEl.textContent = `${toFaNum(pct)}٪`;
+    }
+
+    function tasmeeFlashWrongAtCursor(spokenWord) {
+      const cur = tasmeeWords[tasmeeCursor];
+      if (!cur) return;
+      cur.el.classList.remove('tasmee-wrong');
+      void cur.el.offsetWidth;
+      cur.el.classList.add('tasmee-wrong');
+      setTimeout(() => cur.el.classList.remove('tasmee-wrong'), 850);
+
+      // بررسی تداخل با متشابهات لفظی همین آیه (در صورت لود بودن بانک کل قرآن)
+      let mutaWarning = '';
+      if (corpusLoaded && cur.vk && spokenWord.length >= 2) {
+        try {
+          const { spans } = getVerbalMutashabihat(cur.vk, Math.min(75, similarityPct));
+          for (const sp of spans) {
+            for (const m of sp.matches) {
+              const oInfo = corpusVerses.get(m.vk);
+              if (oInfo && oInfo.normTokens.some(t => t === spokenWord)) {
+                const [osId, oaNum] = m.vk.split(':').map(Number);
+                const osName = SURAH_MAP.get(osId)?.name || osId;
+                mutaWarning = `⚠️ تداخل متشابه (${osName} ${toFaNum(oaNum)})`;
+                break;
+              }
+            }
+            if (mutaWarning) break;
+          }
+        } catch (e) {}
+      }
+      tasmeeShowAlert(mutaWarning || `⚠️ عدم تطابق (شنیده شد: «${spokenWord}»)`);
+    }
+
+    function tasmeeCheckPageComplete() {
+      if (!tasmeeWords.length || tasmeeCursor < tasmeeWords.length) return;
+      tasmeeSetStatus('آفرین! قرائت این صفحه کامل شد.');
+      if (tasmeeAutoPage && tasmeeListening) {
+        clearTimeout(tasmeeAutoPageTimer);
+        tasmeeAutoPageTimer = setTimeout(() => {
+          if (!tasmeeBarOpen || !tasmeeListening) return;
+          const pages = getVisiblePages();
+          const lastP = pages[pages.length - 1] || currentPage;
+          if (lastP < MAX_PAGE) {
+            goNext();
+          } else {
+            tasmeeStopListening();
+            showToast('ختم مصحف مبارک باد!');
+          }
+        }, 1100);
+      }
+    }
+
+    // موتور تطبیق هوشمند کلمات گفته‌شده با متن قرآن (مشترک برای هر دو روش آنلاین و آفلاین)
+    function tasmeeProcessTokens(tokens, isFinal) {
+      if (!tasmeeBarOpen || !tasmeeWords.length || !tokens.length) return;
+
+      let i = 0;
+      let matchedAny = false;
+      let mismatchCount = 0;
+      let lastMismatchTok = '';
+
+      while (i < tokens.length && tasmeeCursor < tasmeeWords.length) {
+        const tok = tokens[i];
+        if (!tok) { i++; continue; }
+
+        const cur = tasmeeWords[tasmeeCursor];
+
+        // ۱) تطابق مستقیم روی کلمه فعلی
+        if (isStrongMatch(tok, cur)) {
+          cur.state = 'ok';
+          tasmeeCursor++;
+          tasmeeOkCnt++;
+          tasmeeLastHeardNorm = tok;
+          tasmeeLastAdvanceAt = Date.now();
+          matchedAny = true;
+          tasmeeHideAlert();
+          i++;
+          continue;
+        }
+
+        // ۲) تطابق ۲ کلمه گفته‌شده با ۱ کلمه عثمانی (مثل «يا أيها» <-> «يأيها» یا «ان لا» <-> «ألا»)
+        if (i + 1 < tokens.length) {
+          const merged2 = tok + tokens[i + 1];
+          if (isStrongMatch(merged2, cur)) {
+            cur.state = 'ok';
+            tasmeeCursor++;
+            tasmeeOkCnt++;
+            tasmeeLastHeardNorm = merged2;
+            tasmeeLastAdvanceAt = Date.now();
+            matchedAny = true;
+            tasmeeHideAlert();
+            i += 2;
+            continue;
+          }
+        }
+
+        // ۳) تطابق ۱ کلمه گفته‌شده با ۲ کلمه عثمانی (مثل «مما» <-> «من ما» یا «بما» <-> «ب ما»)
+        if (tasmeeCursor + 1 < tasmeeWords.length) {
+          const nextW = tasmeeWords[tasmeeCursor + 1];
+          const combObj = {
+            norm: cur.norm + nextW.norm,
+            forms: new Set([cur.norm + nextW.norm])
+          };
+          if (quranWordSimilarity(tok, combObj) >= 0.80) {
+            cur.state = 'ok';
+            nextW.state = 'ok';
+            tasmeeCursor += 2;
+            tasmeeOkCnt += 2;
+            tasmeeLastHeardNorm = tok;
+            tasmeeLastAdvanceAt = Date.now();
+            matchedAny = true;
+            tasmeeHideAlert();
+            i++;
+            continue;
+          }
+        }
+
+        // ۴) نادیده گرفتن تکرار تصادفی کلمه قبلی توسط ASR هنگام ادامه جمله یا ری‌استارت
+        if (tasmeeCursor > 0 && isStrongMatch(tok, tasmeeWords[tasmeeCursor - 1])) {
+          i++;
+          continue;
+        }
+
+        // ۵) تشخیص جاانداختن کلمه (پنجره نگاه به جلو تا ۴ کلمه بعدی)
+        let skippedTo = -1;
+        const maxLook = Math.min(tasmeeWords.length - 1, tasmeeCursor + 4);
+        for (let k = tasmeeCursor + 1; k <= maxLook; k++) {
+          const simK = quranWordSimilarity(tok, tasmeeWords[k]);
+          const confirmedByNext = (i + 1 < tokens.length && k + 1 < tasmeeWords.length)
+            ? isStrongMatch(tokens[i + 1], tasmeeWords[k + 1])
+            : false;
+          // در حالت نهایی یا با تأیید کلمه بعدی، جهش با دقت بالا تشخیص داده می‌شود
+          if ((confirmedByNext && simK >= 0.68) || (isFinal && simK >= 0.84 && (k - tasmeeCursor <= 2))) {
+            skippedTo = k;
+            break;
+          }
+        }
+
+        if (skippedTo !== -1) {
+          const skippedWordsText = [];
+          for (let s = tasmeeCursor; s < skippedTo; s++) {
+            tasmeeWords[s].state = 'missed';
+            tasmeeErrCnt++;
+            skippedWordsText.push(tasmeeWords[s].raw);
+          }
+          tasmeeWords[skippedTo].state = 'ok';
+          tasmeeOkCnt++;
+          tasmeeCursor = skippedTo + 1;
+          tasmeeLastHeardNorm = tok;
+          tasmeeLastAdvanceAt = Date.now();
+          matchedAny = true;
+          tasmeeShowAlert(`⚠ کلمه جاافتاده: «${skippedWordsText.join(' ')}»`);
+          i++;
+          continue;
+        }
+
+        // ۶) در حالت نهایی، عدم تطابق را ثبت کن
+        if (isFinal) {
+          mismatchCount++;
+          lastMismatchTok = tok;
+        }
+        i++;
+      }
+
+      if (matchedAny) {
+        tasmeeRefreshWordsVisual();
+        tasmeeUpdateStatsUI();
+        tasmeeCheckPageComplete();
+      } else if (isFinal && mismatchCount > 0 && lastMismatchTok.length >= 2) {
+        // فقط اگر در کل جمله نهایی هیچ کلمه‌ای تطابق نداشت، هشدار خطا بده (جلوگیری از خطای کاذب)
+        tasmeeErrCnt++;
+        tasmeeUpdateStatsUI();
+        tasmeeFlashWrongAtCursor(lastMismatchTok);
+      }
+    }
+
+    function tasmeeRevealHintWord() {
+      if (!tasmeeBarOpen || tasmeeCursor >= tasmeeWords.length) return;
+      const w = tasmeeWords[tasmeeCursor];
+      w.state = 'hint';
+      tasmeeCursor++;
+      tasmeeHideAlert();
+      tasmeeRefreshWordsVisual();
+      tasmeeSetStatus(`راهنما: «${w.raw}»`);
+      tasmeeCheckPageComplete();
+    }
+
+    // ---------- روش ۱: موتور آنلاین داخلی مرورگر (Web Speech API) ----------
+    function tasmeeStartWebSpeech() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        tasmeeSetStatus('این مرورگر از روش ۱ (Web Speech API) پشتیبانی نمی‌کند؛ لطفاً «روش ۲: هوش مصنوعی آفلاین» را انتخاب کنید.');
+        showToast('مرورگر شما Web Speech API ندارد — روش ۲ (آفلاین) را امتحان کنید.');
+        tasmeeListening = false;
+        updateTasmeeUI();
+        return;
+      }
+
+      if (!navigator.onLine) {
+        tasmeeSetStatus('اینترنت قطع است! برای تسمیع آفلاین، موتور را روی «روش ۲: هوش مصنوعی آفلاین (Whisper)» بگذارید.');
+        showToast('روش ۱ به اینترنت نیاز دارد؛ برای حالت آفلاین روش ۲ را انتخاب کنید.');
+        tasmeeListening = false;
+        updateTasmeeUI();
+        return;
+      }
+
+      tasmeeInterimConsumedForIdx.clear();
+      const rec = new SpeechRec();
+      rec.lang = 'ar-SA';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+
+      rec.onstart = () => {
+        tasmeeSetStatus('در حال گوش دادن زنده (روش ۱ - آنلاین مرورگر)... قرائت کنید.');
+        updateTasmeeUI();
+      };
+
+      rec.onresult = (event) => {
+        if (!tasmeeListening || !tasmeeBarOpen) return;
+        for (let r = event.resultIndex; r < event.results.length; r++) {
+          const res = event.results[r];
+          if (!res || !res.length) continue;
+
+          // انتخاب بهترین آلترناتیو از میان ۳ پیشنهاد مرورگر (افزایش چشمگیر دقت در کلمات قرآنی)
+          let bestTranscript = res[0].transcript || '';
+          let bestToks = tokenizeSpokenArabic(bestTranscript);
+          const alreadyConsumed = tasmeeInterimConsumedForIdx.get(r) || 0;
+
+          if (res.length > 1 && tasmeeCursor < tasmeeWords.length) {
+            let bestAltScore = -1;
+            for (let a = 0; a < res.length; a++) {
+              const altTxt = res[a]?.transcript || '';
+              const altToks = tokenizeSpokenArabic(altTxt);
+              const slice = altToks.slice(alreadyConsumed);
+              if (!slice.length) continue;
+              const sc = quranWordSimilarity(slice[0], tasmeeWords[tasmeeCursor]);
+              if (sc > bestAltScore) {
+                bestAltScore = sc;
+                bestTranscript = altTxt;
+                bestToks = altToks;
+              }
+            }
+          }
+
+          tasmeeShowHeard(bestTranscript);
+          const newTokens = bestToks.slice(alreadyConsumed);
+
+          if (res.isFinal) {
+            tasmeeInterimConsumedForIdx.delete(r);
+            if (newTokens.length) {
+              tasmeeProcessTokens(newTokens, true);
+            }
+          } else if (newTokens.length) {
+            const beforeCursor = tasmeeCursor;
+            tasmeeProcessTokens(newTokens, false);
+            const advanced = tasmeeCursor - beforeCursor;
+            if (advanced > 0) {
+              tasmeeInterimConsumedForIdx.set(r, alreadyConsumed + Math.min(newTokens.length, advanced));
+            }
+          }
+        }
+      };
+
+      rec.onerror = (ev) => {
+        const err = ev?.error || '';
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          tasmeeSetStatus('دسترسی میکروفون رد شد. لطفاً در تنظیمات مرورگر اجازه میکروفون را فعال کنید.');
+          tasmeeListening = false;
+          updateTasmeeUI();
+        } else if (err === 'network') {
+          tasmeeSetStatus('خطای شبکه در روش ۱ — اینترنت را بررسی کنید یا «روش ۲: هوش مصنوعی آفلاین» را انتخاب نمایید.');
+          tasmeeListening = false;
+          updateTasmeeUI();
+        } else if (err === 'no-speech' || err === 'aborted') {
+          // سکوت کوتاه طبیعی؛ در onend خودکار ادامه می‌یابد
+        } else {
+          tasmeeSetStatus(`خطا در تشخیص گفتار (${err})`);
+        }
+      };
+
+      rec.onend = () => {
+        tasmeeRecognition = null;
+        if (tasmeeListening && tasmeeBarOpen && tasmeeEngine === 'webspeech') {
+          clearTimeout(tasmeeRestartTimer);
+          tasmeeRestartTimer = setTimeout(() => {
+            if (tasmeeListening && tasmeeBarOpen && tasmeeEngine === 'webspeech') {
+              tasmeeStartWebSpeech();
+            }
+          }, 180);
+        } else {
+          updateTasmeeUI();
+        }
+      };
+
+      tasmeeRecognition = rec;
+      try {
+        rec.start();
+      } catch (e) {
+        tasmeeListening = false;
+        updateTasmeeUI();
+      }
+    }
+
+    function tasmeeStopWebSpeech() {
+      clearTimeout(tasmeeRestartTimer);
+      tasmeeRestartTimer = null;
+      tasmeeInterimConsumedForIdx.clear();
+      if (tasmeeRecognition) {
+        try { tasmeeRecognition.onend = null; tasmeeRecognition.stop(); } catch (e) {}
+        tasmeeRecognition = null;
+      }
+    }
+
+    // ---------- روش ۲: هوش مصنوعی آفلاین داخل مرورگر (Whisper ONNX در Web Worker) ----------
+    function ensureTasmeeWorker() {
+      if (tasmeeWorker) return tasmeeWorker;
+
+      const wireWorker = (w) => {
+        w.onmessage = (ev) => {
+          const msg = ev.data || {};
+          if (msg.type === 'status') {
+            const st = document.getElementById('tasmeeModelStatus');
+            if (st) st.textContent = msg.text || '';
+          } else if (msg.type === 'progress') {
+            const pw = document.getElementById('tasmeeProgWrap');
+            const pf = document.getElementById('tasmeeProgFill');
+            const pt = document.getElementById('tasmeeProgText');
+            const st = document.getElementById('tasmeeModelStatus');
+            if (pw) pw.classList.add('show');
+            if (pf) pf.style.width = `${msg.progress || 0}%`;
+            if (pt) pt.textContent = `${toFaNum(msg.progress || 0)}٪`;
+            if (st) st.textContent = msg.file ? `دریافت ${msg.file.split('/').pop()}...` : 'در حال بارگذاری مدل...';
+          } else if (msg.type === 'ready') {
+            tasmeeWhisperLoading = false;
+            tasmeeWhisperReadyModel = msg.modelId;
+            const pw = document.getElementById('tasmeeProgWrap');
+            const st = document.getElementById('tasmeeModelStatus');
+            if (pw) pw.classList.remove('show');
+            if (st) st.textContent = 'مدل آفلاین آماده است ✓ (بدون نیاز به اینترنت)';
+            updateTasmeeUI();
+            if (tasmeeListening && tasmeeEngine === 'whisper' && !tasmeeAudioCtx) {
+              tasmeeStartWhisperAudioCapture();
+            } else {
+              tasmeeSetStatus('مدل هوش مصنوعی آفلاین آماده شد — دکمه «▶ شروع تسمیع» را بزنید.');
+              showToast('مدل هوش مصنوعی آفلاین آماده شد و در حافظه ذخیره گردید.');
+            }
+          } else if (msg.type === 'result') {
+            tasmeeWhisperBusy = false;
+            const txt = (msg.text || '').trim();
+            if (txt && !WHISPER_HALLUCINATION_RE.test(txt)) {
+              tasmeeShowHeard(txt);
+              const toks = tokenizeSpokenArabic(txt);
+              if (toks.length) tasmeeProcessTokens(toks, true);
+            }
+            if (tasmeePendingAudio && tasmeeListening && tasmeeEngine === 'whisper') {
+              const nextBuf = tasmeePendingAudio;
+              tasmeePendingAudio = null;
+              tasmeeDispatchWhisperChunk(nextBuf);
+            }
+          } else if (msg.type === 'error') {
+            tasmeeWhisperLoading = false;
+            tasmeeWhisperBusy = false;
+            const pw = document.getElementById('tasmeeProgWrap');
+            const st = document.getElementById('tasmeeModelStatus');
+            if (pw) pw.classList.remove('show');
+            if (st) st.textContent = 'خطا در بارگذاری مدل';
+            tasmeeSetStatus(`خطا در روش ۲: ${msg.message || 'اتصال اینترنت را برای دانلود اولیه بررسی کنید.'}`);
+            if (tasmeeListening) tasmeeStopListening();
+            updateTasmeeUI();
+          }
+        };
+        w.onerror = () => {
+          // اگر فایل tasmee-worker.js در هاست آپلود نشده بود، به‌طور خودکار از Blob Worker داخلی استفاده کن
+          if (!tasmeeWorkerBlobUrl) {
+            try { w.terminate(); } catch (e) {}
+            tasmeeWorker = null;
+            tasmeeWorkerBlobUrl = URL.createObjectURL(new Blob([TASMEE_WORKER_FALLBACK_SRC], { type: 'application/javascript' }));
+            const fallbackW = new Worker(tasmeeWorkerBlobUrl, { type: 'module' });
+            wireWorker(fallbackW);
+            tasmeeWorker = fallbackW;
+            if (tasmeeWhisperLoading) {
+              tasmeeWorker.postMessage({ type: 'load', modelId: tasmeeWhisperModelId });
+            }
+          }
+        };
+      };
+
+      try {
+        const w = new Worker('./tasmee-worker.js', { type: 'module' });
+        wireWorker(w);
+        tasmeeWorker = w;
+      } catch (e) {
+        tasmeeWorkerBlobUrl = URL.createObjectURL(new Blob([TASMEE_WORKER_FALLBACK_SRC], { type: 'application/javascript' }));
+        const w = new Worker(tasmeeWorkerBlobUrl, { type: 'module' });
+        wireWorker(w);
+        tasmeeWorker = w;
+      }
+      return tasmeeWorker;
+    }
+
+    function tasmeeLoadWhisperModel() {
+      if (tasmeeWhisperLoading) return;
+      if (tasmeeWhisperReadyModel === tasmeeWhisperModelId) {
+        showToast('این مدل هم‌اکنون بارگذاری و آماده است.');
+        return;
+      }
+      tasmeeWhisperLoading = true;
+      updateTasmeeUI();
+      const pw = document.getElementById('tasmeeProgWrap');
+      const pf = document.getElementById('tasmeeProgFill');
+      const pt = document.getElementById('tasmeeProgText');
+      if (pw) pw.classList.add('show');
+      if (pf) pf.style.width = '4%';
+      if (pt) pt.textContent = '۰٪';
+      tasmeeSetStatus('در حال بارگذاری مدل هوش مصنوعی آفلاین (بار اول دانلود و برای همیشه کش می‌شود)...');
+      const w = ensureTasmeeWorker();
+      w.postMessage({ type: 'load', modelId: tasmeeWhisperModelId });
+    }
+
+    function resampleFloat32To16k(input, srcRate) {
+      if (srcRate === 16000) return input;
+      const ratio = srcRate / 16000;
+      const outLen = Math.max(1, Math.round(input.length / ratio));
+      const out = new Float32Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const pos = i * ratio;
+        const idx = Math.floor(pos);
+        const frac = pos - idx;
+        const s0 = input[idx] || 0;
+        const s1 = input[Math.min(input.length - 1, idx + 1)] || s0;
+        out[i] = s0 + (s1 - s0) * frac;
+      }
+      return out;
+    }
+
+    function concatFloat32Arrays(arrays, totalLen) {
+      const out = new Float32Array(totalLen);
+      let off = 0;
+      for (const a of arrays) {
+        out.set(a, off);
+        off += a.length;
+      }
+      return out;
+    }
+
+    function tasmeeDispatchWhisperChunk(pcm16k) {
+      if (!tasmeeWorker || tasmeeWhisperReadyModel !== tasmeeWhisperModelId) return;
+      if (tasmeeWhisperBusy) {
+        tasmeePendingAudio = pcm16k;
+        return;
+      }
+      tasmeeWhisperBusy = true;
+      const seq = ++tasmeeChunkSeq;
+      tasmeeWorker.postMessage({ type: 'transcribe', audio: pcm16k, seq }, [pcm16k.buffer]);
+    }
+
+    async function tasmeeStartWhisperAudioCapture() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        tasmeeSetStatus('دسترسی به میکروفون در این محیط فعال نیست.');
+        tasmeeListening = false;
+        updateTasmeeUI();
+        return;
+      }
+      try {
+        tasmeeAudioStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            channelCount: 1
+          }
+        });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        tasmeeAudioCtx = new AudioCtx();
+        const src = tasmeeAudioCtx.createMediaStreamSource(tasmeeAudioStream);
+        tasmeeScriptNode = tasmeeAudioCtx.createScriptProcessor(4096, 1, 1);
+
+        tasmeePcmChunks = [];
+        tasmeePcmSampleCount = 0;
+        tasmeePreRollChunks = [];
+        tasmeeSpeechActive = false;
+        tasmeeSpeechStartMs = 0;
+        tasmeeLastVoiceMs = 0;
+
+        const srcRate = tasmeeAudioCtx.sampleRate || 48000;
+        const meterFill = document.getElementById('tasmeeMeterFill');
+
+        tasmeeScriptNode.onaudioprocess = (ev) => {
+          if (!tasmeeListening || tasmeeEngine !== 'whisper') return;
+          const ch0 = ev.inputBuffer.getChannelData(0);
+          let sumSq = 0;
+          for (let i = 0; i < ch0.length; i++) sumSq += ch0[i] * ch0[i];
+          const rms = Math.sqrt(sumSq / ch0.length);
+          const meterPct = Math.min(100, Math.max(4, Math.round(rms * 420)));
+          if (meterFill) meterFill.style.width = meterPct + '%';
+
+          const chunk16k = resampleFloat32To16k(ch0, srcRate);
+          const now = Date.now();
+          const isVoice = rms > 0.014;
+
+          if (!tasmeeSpeechActive) {
+            tasmeePreRollChunks.push(chunk16k);
+            if (tasmeePreRollChunks.length > 3) tasmeePreRollChunks.shift();
+            if (isVoice) {
+              tasmeeSpeechActive = true;
+              tasmeeSpeechStartMs = now;
+              tasmeeLastVoiceMs = now;
+              tasmeePcmChunks = [...tasmeePreRollChunks];
+              tasmeePcmSampleCount = tasmeePcmChunks.reduce((s, c) => s + c.length, 0);
+            }
+            return;
+          }
+
+          tasmeePcmChunks.push(chunk16k);
+          tasmeePcmSampleCount += chunk16k.length;
+          if (isVoice) tasmeeLastVoiceMs = now;
+
+          const speechDurMs = now - tasmeeSpeechStartMs;
+          const silenceDurMs = now - tasmeeLastVoiceMs;
+
+          // ارسال به مدل آفلاین پس از مکث کوتاه (~۶۸۰ms) یا پس از ۳.۴ ثانیه قرائت پیوسته
+          if ((silenceDurMs >= 680 && speechDurMs >= 420) || speechDurMs >= 3400) {
+            const combined = concatFloat32Arrays(tasmeePcmChunks, tasmeePcmSampleCount);
+            if (combined.length >= 4800) {
+              tasmeeDispatchWhisperChunk(combined);
+            }
+            // حفظ اندکی همپوشانی (۰.۲ ثانیه) در قرائت پیوسته تا کلمات وسط بریده نشوند
+            if (silenceDurMs < 680) {
+              const tailKeep = Math.min(3200, combined.length);
+              const tail = combined.slice(combined.length - tailKeep);
+              tasmeePcmChunks = [tail];
+              tasmeePcmSampleCount = tail.length;
+              tasmeeSpeechStartMs = now;
+            } else {
+              tasmeePcmChunks = [];
+              tasmeePcmSampleCount = 0;
+              tasmeeSpeechActive = false;
+              tasmeePreRollChunks = [];
+            }
+          }
+        };
+
+        src.connect(tasmeeScriptNode);
+        tasmeeScriptNode.connect(tasmeeAudioCtx.destination);
+        tasmeeSetStatus('در حال گوش دادن آفلاین (روش ۲ - Whisper AI)... قرائت کنید.');
+        updateTasmeeUI();
+      } catch (err) {
+        tasmeeSetStatus('دسترسی میکروفون داده نشد یا میکروفون در دسترس نیست.');
+        tasmeeListening = false;
+        updateTasmeeUI();
+      }
+    }
+
+    function tasmeeStopWhisperAudioCapture() {
+      tasmeePendingAudio = null;
+      tasmeePcmChunks = [];
+      tasmeePcmSampleCount = 0;
+      tasmeeSpeechActive = false;
+      if (tasmeeScriptNode) {
+        try { tasmeeScriptNode.disconnect(); } catch (e) {}
+        tasmeeScriptNode.onaudioprocess = null;
+        tasmeeScriptNode = null;
+      }
+      if (tasmeeAudioCtx) {
+        try { tasmeeAudioCtx.close(); } catch (e) {}
+        tasmeeAudioCtx = null;
+      }
+      if (tasmeeAudioStream) {
+        tasmeeAudioStream.getTracks().forEach(t => t.stop());
+        tasmeeAudioStream = null;
+      }
+      const meterFill = document.getElementById('tasmeeMeterFill');
+      if (meterFill) meterFill.style.width = '4%';
+    }
+
+    async function tasmeeClearOfflineModelCache() {
+      if (!confirm('فایل‌های کش‌شده مدل هوش مصنوعی آفلاین از حافظه مرورگر پاک شوند؟ (در استفاده بعدی دوباره دانلود می‌شوند)')) return;
+      tasmeeStopListening();
+      if (tasmeeWorker) {
+        try { tasmeeWorker.terminate(); } catch (e) {}
+        tasmeeWorker = null;
+      }
+      tasmeeWhisperReadyModel = null;
+      tasmeeWhisperLoading = false;
+      try {
+        const keys = await caches.keys();
+        for (const k of keys) {
+          if (k.includes('transformers')) await caches.delete(k);
+        }
+      } catch (e) {}
+      const st = document.getElementById('tasmeeModelStatus');
+      if (st) st.textContent = 'کش مدل پاک شد — آماده دانلود مجدد';
+      updateTasmeeUI();
+      showToast('کش مدل هوش مصنوعی آفلاین پاک شد.');
+    }
+
+    // ---------- کنترل یکپارچه شروع / توقف / رابط کاربری تسمیع ----------
+    function tasmeeStartListening() {
+      if (tasmeeListening) return;
+      if (!tasmeeWords.length) tasmeeBuildPageWords(0);
+      if (recState !== 'idle') stopRecording();
+
+      tasmeeListening = true;
+      tasmeeHideAlert();
+
+      if (tasmeeEngine === 'webspeech') {
+        tasmeeStartWebSpeech();
+      } else {
+        if (tasmeeWhisperReadyModel !== tasmeeWhisperModelId) {
+          tasmeeLoadWhisperModel();
+        } else {
+          tasmeeStartWhisperAudioCapture();
+        }
+      }
+      updateTasmeeUI();
+    }
+
+    function tasmeeStopListening() {
+      tasmeeListening = false;
+      clearTimeout(tasmeeAutoPageTimer);
+      tasmeeStopWebSpeech();
+      tasmeeStopWhisperAudioCapture();
+      updateTasmeeUI();
+    }
+
+    function updateTasmeeUI() {
+      const bar = document.getElementById('tasmeeBar');
+      const tbBtn = document.getElementById('btnTasmeeToggle');
+      const fsBtn = document.getElementById('fsBtnTasmee');
+      const listenBtn = document.getElementById('btnTasmeeListen');
+      const dot = document.getElementById('tasmeeDot');
+      const engSel = document.getElementById('tasmeeEngineSelect');
+      const wRow = document.getElementById('tasmeeWhisperRow');
+      const wModelSel = document.getElementById('tasmeeWhisperModel');
+      const btnLoad = document.getElementById('btnTasmeeLoadModel');
+      const btnHide = document.getElementById('btnTasmeeHideMode');
+      const btnAuto = document.getElementById('btnTasmeeAutoPage');
+
+      if (bar) bar.classList.toggle('open', tasmeeBarOpen);
+      if (tbBtn) {
+        tbBtn.classList.toggle('tasmee-on', tasmeeBarOpen && !tasmeeListening);
+        tbBtn.classList.toggle('tasmee-live', tasmeeListening);
+        tbBtn.textContent = tasmeeListening ? '🔴 در حال تسمیع' : '🎧 تسمیع';
+      }
+      if (fsBtn) {
+        fsBtn.classList.toggle('tasmee-on', tasmeeBarOpen && !tasmeeListening);
+        fsBtn.classList.toggle('tasmee-live', tasmeeListening);
+        fsBtn.textContent = tasmeeListening ? '🔴' : '🎧';
+      }
+
+      if (engSel) engSel.value = tasmeeEngine;
+      if (wModelSel) wModelSel.value = tasmeeWhisperModelId;
+      if (wRow) wRow.style.display = (tasmeeBarOpen && tasmeeEngine === 'whisper') ? 'flex' : 'none';
+
+      if (dot) {
+        dot.className = 'tasmee-dot';
+        if (tasmeeWhisperLoading) dot.classList.add('loading');
+        else if (tasmeeListening) dot.classList.add('listening');
+        else if (tasmeeEngine === 'whisper' && tasmeeWhisperReadyModel === tasmeeWhisperModelId) dot.classList.add('ready');
+      }
+
+      if (listenBtn) {
+        if (tasmeeListening) {
+          listenBtn.textContent = '⏹ توقف تسمیع';
+          listenBtn.className = 'tasmee-btn-sm tasmee-live';
+        } else {
+          listenBtn.textContent = '▶ شروع تسمیع';
+          listenBtn.className = 'btn-primary tasmee-btn-sm';
+        }
+      }
+
+      if (btnLoad) {
+        if (tasmeeWhisperLoading) {
+          btnLoad.disabled = true;
+          btnLoad.textContent = '⏳ در حال بارگذاری...';
+        } else if (tasmeeWhisperReadyModel === tasmeeWhisperModelId) {
+          btnLoad.disabled = false;
+          btnLoad.textContent = '✓ مدل آماده است';
+        } else {
+          btnLoad.disabled = false;
+          btnLoad.textContent = '⬇ آماده/دانلود مدل';
+        }
+      }
+
+      if (btnHide) {
+        btnHide.classList.toggle('active', tasmeeHideMode);
+        btnHide.textContent = tasmeeHideMode ? '🙈 مخفی' : '👁 آشکار';
+      }
+      if (btnAuto) {
+        btnAuto.classList.toggle('active', tasmeeAutoPage);
+      }
+    }
+
+    window.setTasmeeOpen = function(open) {
+      tasmeeBarOpen = Boolean(open);
+      if (tasmeeBarOpen) {
+        if (annotMode) setAnnotMode(false);
+        if (recBarOpen) { recBarOpen = false; updateRecUI(); }
+        closeAllMenus();
+        closePopover();
+        tasmeeBuildPageWords(0);
+        tasmeeSetStatus('روی هر کلمه کلیک کنید تا نقطه شروع شود، سپس «▶ شروع تسمیع» را بزنید.');
+      } else {
+        tasmeeStopListening();
+        tasmeeClearWordClasses();
+        tasmeeWords = [];
+        tasmeeShowHeard('');
+        tasmeeHideAlert();
+        applyHifzVisibility();
+      }
+      updateTasmeeUI();
+      requestAnimationFrame(() => {
+        fitPagesToViewport();
+        fitMiniSpreadInPopover();
+      });
+    };
+
+    function toggleTasmeeBar() {
+      setTasmeeOpen(!tasmeeBarOpen);
+    }
+
+    function initTasmeeControls() {
+      updateTasmeeUI();
+
+      document.getElementById('btnTasmeeToggle').addEventListener('click', toggleTasmeeBar);
+      document.getElementById('fsBtnTasmee').addEventListener('click', () => { toggleTasmeeBar(); wakeFsHud(); });
+      document.getElementById('btnTasmeeClose').addEventListener('click', () => setTasmeeOpen(false));
+
+      document.getElementById('btnTasmeeListen').addEventListener('click', () => {
+        if (tasmeeListening) tasmeeStopListening();
+        else tasmeeStartListening();
+      });
+
+      document.getElementById('tasmeeEngineSelect').addEventListener('change', (e) => {
+        const wasListening = tasmeeListening;
+        if (wasListening) tasmeeStopListening();
+        tasmeeEngine = e.target.value === 'whisper' ? 'whisper' : 'webspeech';
+        saveUserData();
+        updateTasmeeUI();
+        requestAnimationFrame(() => { fitPagesToViewport(); fitMiniSpreadInPopover(); });
+        if (tasmeeEngine === 'whisper' && tasmeeWhisperReadyModel !== tasmeeWhisperModelId) {
+          tasmeeSetStatus('دکمه «⬇ آماده/دانلود مدل» یا «▶ شروع تسمیع» را بزنید تا مدل آفلاین بارگذاری شود.');
+        } else {
+          tasmeeSetStatus(tasmeeEngine === 'webspeech'
+            ? 'روش ۱ (آنلاین مرورگر) انتخاب شد — سریع و لحظه‌ای.'
+            : 'روش ۲ (هوش مصنوعی آفلاین Whisper) انتخاب شد.');
+        }
+      });
+
+      document.getElementById('tasmeeWhisperModel').addEventListener('change', (e) => {
+        if (tasmeeListening) tasmeeStopListening();
+        tasmeeWhisperModelId = e.target.value;
+        saveUserData();
+        const st = document.getElementById('tasmeeModelStatus');
+        if (st) {
+          st.textContent = (tasmeeWhisperReadyModel === tasmeeWhisperModelId)
+            ? 'مدل آفلاین آماده است ✓'
+            : 'مدل تغییر کرد — برای بارگذاری دکمه دانلود/آماده‌سازی را بزنید';
+        }
+        updateTasmeeUI();
+      });
+
+      document.getElementById('btnTasmeeLoadModel').addEventListener('click', tasmeeLoadWhisperModel);
+      document.getElementById('btnTasmeeClearCache').addEventListener('click', tasmeeClearOfflineModelCache);
+
+      document.getElementById('btnTasmeeHideMode').addEventListener('click', () => {
+        tasmeeHideMode = !tasmeeHideMode;
+        saveUserData();
+        tasmeeRefreshWordsVisual();
+        updateTasmeeUI();
+      });
+
+      document.getElementById('btnTasmeeHint').addEventListener('click', tasmeeRevealHintWord);
+
+      document.getElementById('btnTasmeeAutoPage').addEventListener('click', () => {
+        tasmeeAutoPage = !tasmeeAutoPage;
+        saveUserData();
+        updateTasmeeUI();
+        showToast(tasmeeAutoPage ? 'ورق زدن خودکار پس از پایان صفحه روشن شد.' : 'ورق زدن خودکار خاموش شد.');
+      });
+
+      document.getElementById('btnTasmeeReset').addEventListener('click', () => {
+        tasmeeBuildPageWords(0);
+        tasmeeShowHeard('');
+        tasmeeHideAlert();
+        tasmeeSetStatus('از ابتدای صفحه آماده شنیدن قرائت هستید.');
+      });
+    }
+
     // ==================== پشتیبانی کامل PWA آفلاین (نصب روی گوشی/تبلت + میکروفون امن + حافظه پایدار) ====================
     let deferredPwaPrompt = null;
 
@@ -11743,8 +13453,11 @@
       updateMyMutaBadge();
       initRecorderControls();
       initAnnotationControls();
+      initTasmeeControls();
       initPwaSupport();
       updateTransTafsirIconsUI();
+      document.body.classList.toggle('is-fullscreen', isFullscreen);
+      setFsHudOpen(false);
 
       // آیکون مستقل نمایش/عدم نمایش ترجمه فارسی (نوار ابزار + تمام‌صفحه + پنل اختصاصی)
       document.getElementById('btnToggleTransQuick').addEventListener('click', toggleTransLayer);
@@ -11766,43 +13479,12 @@
       document.getElementById('fsBtnNext').addEventListener('click', () => { goNext(); wakeFsHud(); });
       document.getElementById('fsBtnPrev').addEventListener('click', () => { goPrev(); wakeFsHud(); });
 
-      const commitPageInput = () => {
-        const inp = document.getElementById('pageInput');
-        if (!inp) return;
-        const ascii = String(inp.value || '')
-          .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-          .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-        const nums = ascii.match(/\d+/g);
-        if (nums && nums.length) {
-          // اگر دو عدد مثل ۲۰-۱۹ وارد یا حفظ شد، عدد سمت راست (فرد) یا تک‌عدد تایپ‌شده را مبنا قرار بده
-          const chosen = nums.length >= 2 ? Number(nums[nums.length - 1]) : Number(nums[0]);
-          const nextP = clampPage(chosen);
-          const vis = getVisiblePages();
-          if (!vis.includes(nextP) || (vis.length === 1 && vis[0] !== nextP)) {
-            currentPage = nextP;
-            renderSpread();
-            return;
-          }
-        }
+      const getPairDisplayText = () => {
         const visNow = getVisiblePages();
-        inp.value = visNow.length === 2 ? `${toFaNum(visNow[1])}-${toFaNum(visNow[0])}` : `${toFaNum(visNow[0])}`;
+        return visNow.length === 2 ? `${toFaNum(visNow[1])}-${toFaNum(visNow[0])}` : `${toFaNum(visNow[0])}`;
       };
-      const pageInpEl = document.getElementById('pageInput');
-      pageInpEl.addEventListener('focus', () => {
-        pageInpEl.select();
-      });
-      pageInpEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          commitPageInput();
-          pageInpEl.blur();
-        } else if (e.key === 'Escape') {
-          const visNow = getVisiblePages();
-          pageInpEl.value = visNow.length === 2 ? `${toFaNum(visNow[1])}-${toFaNum(visNow[0])}` : `${toFaNum(visNow[0])}`;
-          pageInpEl.blur();
-        }
-      });
-      pageInpEl.addEventListener('blur', commitPageInput);
+      bindEditablePageInput(document.getElementById('pageInput'), getPairDisplayText);
+      bindEditablePageInput(document.getElementById('fsPageInput'), getPairDisplayText);
 
       document.getElementById('surahSelect').addEventListener('change', (e) => {
         const sInfo = SURAH_MAP.get(Number(e.target.value));
@@ -12155,6 +13837,7 @@
           if (document.getElementById('annotTextModal')?.classList.contains('open')) closeAnnotTextModal();
           else if (annotMode && annotSelected) { annotSelected = null; renderAllVisibleAnnotations(); updateAnnotUI(); }
           else if (annotMode) setAnnotMode(false);
+          else if (tasmeeBarOpen) setTasmeeOpen(false);
           else if (document.querySelector('.side-drawer.open')) closeAllDrawers();
           else if (document.getElementById('myLinkPopover')?.classList.contains('open')) closeMyLinkPopover();
           else if (document.querySelector('.menu-popover.open')) closeAllMenus();
@@ -12184,6 +13867,10 @@
           toggleAnnotMode();
         } else if (e.key === 't' || e.key === 'T') {
           toggleTransLayer();
+        } else if (e.key === 's' || e.key === 'S') {
+          toggleTasmeeBar();
+        } else if ((e.key === 'h' || e.key === 'H') && tasmeeBarOpen) {
+          tasmeeRevealHintWord();
         } else if (e.key === ' ' && hifzConfig.gradual) {
           e.preventDefault();
           stepGradual(1);
@@ -12200,7 +13887,7 @@
         // اگر هر پنل کشویی باز است یا نشانگر داخل کادرهای قابل اسکرول است، اسکرول معمولی آن بخش حفظ شود
         if (document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open')) return;
         if (annotDragState) return;
-        if (e.target.closest('#transTafsirDrawer, #myLinkPopover, .menu-popover, #wordPopover, #recBar, #annotBar, #annotTextModal, select, textarea, input')) return;
+        if (e.target.closest('#transTafsirDrawer, #myLinkPopover, .menu-popover, #wordPopover, #recBar, #annotBar, #tasmeeBar, #annotTextModal, select, textarea, input')) return;
 
         const dy = e.deltaY;
         if (Math.abs(dy) < 8) return;
