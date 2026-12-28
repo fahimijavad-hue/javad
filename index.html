@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۷ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۳۸ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -152,66 +152,150 @@
       color: var(--text-main);
       width: 100%;
       max-width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100vh;
+      height: 100dvh;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: stretch;
       transition: background 0.2s, color 0.2s;
-      overflow-x: hidden;
-      overflow-x: clip;
+      overflow: hidden;
     }
 
-    /* ==================== نوار ابزار بالا (تک‌ردیفه، مینیمال و گوشه‌های گرد) ==================== */
+    /* ==================== نوار ابزار عمودی سمت راست (صفحات قرآن تمام ارتفاع نمایشگر را پر می‌کنند) ==================== */
     .toolbar {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 40;
-      background: color-mix(in srgb, var(--bg-toolbar) 94%, transparent);
+      width: 74px;
+      height: 100dvh;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--bg-toolbar) 96%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-      padding: 5px 8px;
+      border-left: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+      padding: 6px 4px;
       display: flex;
+      flex-direction: column;
       flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      overflow-x: auto;
-      overflow-y: hidden;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 6px;
+      overflow-y: auto;
+      overflow-x: hidden;
       scrollbar-width: none;
-      min-height: 40px;
     }
     .toolbar::-webkit-scrollbar { display: none; }
 
     .toolbar-group {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 3.5px;
       flex-shrink: 0;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed color-mix(in srgb, var(--border) 68%, transparent);
+    }
+    .toolbar-group:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .tb-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5px;
+      width: 100%;
+    }
+    .tb-mini-row > button {
+      flex: 1;
+      min-width: 0;
+      padding: 3.5px 2px !important;
+      justify-content: center;
     }
 
     .toolbar button, .toolbar select, .toolbar input {
       white-space: nowrap;
       flex-shrink: 0;
+      width: 100%;
+      font-size: 10.5px;
+      padding: 4px 3px;
+      border-radius: 9px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .toolbar { width: 100%; max-width: 100%; }
-    #surahSelect { max-width: 122px; }
-    #juzSelect { max-width: 94px; }
+    .toolbar .page-input {
+      width: 100%;
+      padding: 3.5px 2px;
+      font-size: 11px;
+    }
 
-    /* فشرده‌سازی هوشمند نوار ابزار روی تبلت و صفحه‌نمایش‌های متوسط تا همه آیکون‌ها در یک ردیف بدون بریدگی جا بگیرند */
-    @media (max-width: 1260px) {
-      .toolbar { padding: 4px 6px; gap: 3px; min-height: 36px; }
-      .toolbar-group { gap: 2.5px; }
-      .toolbar button, .toolbar select, .toolbar input { font-size: 11px; padding: 3px 5.5px; border-radius: 9px; }
-      .toolbar .page-input { width: 54px; padding: 3px 4px; }
+    .toolbar .my-muta-wrap,
+    .toolbar .bm-wrap {
+      width: 100%;
+      display: flex;
+    }
+    .toolbar .my-muta-main,
+    .toolbar .bm-main {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 2px;
+    }
+    .toolbar .my-muta-list,
+    .toolbar .bm-clear {
+      width: auto;
+      flex: 0 0 auto;
+      padding: 4px 5px;
+    }
+
+    #surahSelect, #juzSelect, #themeSelect {
+      width: 100%;
+      max-width: 100%;
+      padding: 3.5px 2px;
+      font-size: 10px;
+    }
+
+    /* در گوشی عمودی باریک، نوار ابزار به بالای صفحه منتقل می‌شود تا عرض تک‌صفحه حفظ شود */
+    @media (max-width: 620px) and (orientation: portrait) {
+      body {
+        flex-direction: column;
+      }
+      .toolbar {
+        width: 100%;
+        height: auto;
+        min-height: 38px;
+        flex-direction: row;
+        align-items: center;
+        border-left: none;
+        border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+        padding: 4px 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 4px;
+      }
+      .toolbar-group {
+        flex-direction: row;
+        align-items: center;
+        border-bottom: none;
+        padding-bottom: 0;
+        gap: 3px;
+      }
+      .tb-mini-row {
+        width: auto;
+        gap: 3px;
+      }
+      .toolbar button, .toolbar select, .toolbar input {
+        width: auto;
+        font-size: 11px;
+        padding: 3.5px 6px;
+      }
+      .toolbar .page-input { width: 52px; }
+      .toolbar .my-muta-wrap, .toolbar .bm-wrap { width: auto; }
       #surahSelect { max-width: 96px; }
       #juzSelect { max-width: 72px; }
-    }
-    @media (max-width: 900px) {
-      .toolbar { justify-content: flex-start; gap: 4px; }
-      .toolbar button, .toolbar select, .toolbar input { font-size: 11.5px; padding: 3.5px 6px; }
+      #themeSelect { max-width: 66px; }
     }
 
     button, select, input {
@@ -657,13 +741,14 @@
     /* ==================== ناحیه اصلی مصحف و حاشیه بیرونی اطلاعات صفحه ==================== */
     .stage {
       flex: 1;
-      width: 100%;
-      max-width: 100%;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 4px 5px;
       overflow: hidden;
       position: relative;
       touch-action: pan-y;
@@ -2767,50 +2852,69 @@
       cursor: grabbing;
     }
 
-    /* نوار ابزار رسم در ردیف دوم بالای صفحه (زیر نوار ابزار اصلی، بدون پوشش روی صفحات قرآن) */
+    /* نوار ابزار رسم به صورت ستون عمودی باریک کنار نوار سمت راست (بدون کم کردن ارتفاع قرآن) */
     .annot-bar {
-      position: sticky;
-      top: 40px;
+      position: relative;
       z-index: 38;
-      width: 100%;
-      max-width: 100%;
-      background: color-mix(in srgb, var(--bg-toolbar) 96%, transparent);
+      width: 72px;
+      height: 100dvh;
+      background: color-mix(in srgb, var(--bg-toolbar) 97%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      padding: 4px 8px;
+      border-left: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+      box-shadow: -2px 0 12px rgba(0, 0, 0, 0.06);
+      padding: 6px 4px;
       display: none;
-      flex-direction: row;
+      flex-direction: column;
       flex-wrap: nowrap;
       align-items: center;
-      justify-content: safe center;
-      gap: 6px;
-      overflow-x: auto;
-      overflow-y: hidden;
+      justify-content: flex-start;
+      gap: 5px;
+      overflow-y: auto;
+      overflow-x: hidden;
       scrollbar-width: none;
       flex-shrink: 0;
     }
     .annot-bar::-webkit-scrollbar { display: none; }
     .annot-bar.open { display: flex; }
-    body.is-fullscreen .annot-bar {
-      top: 0;
-      padding-left: 48px;
-    }
 
     .annot-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       gap: 3.5px;
+      width: 100%;
       flex-shrink: 0;
     }
+    .annot-bar .annot-sep {
+      width: 82%;
+      height: 1px;
+      margin: 2px 0;
+    }
+    .annot-bar .annot-width-wrap {
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+    .annot-bar .annot-width-wrap input[type="range"] {
+      width: 58px;
+    }
 
-    @media (max-width: 1080px) {
-      .annot-bar { justify-content: flex-start; padding: 4px 6px; gap: 4px; }
-      .annot-tool-btn { width: 28px; height: 26px; border-radius: 8px; }
-      .annot-width-wrap input[type="range"] { width: 54px; }
+    @media (max-width: 620px) and (orientation: portrait) {
+      .annot-bar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        border-left: none;
+        border-bottom: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+        padding: 4px 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .annot-row { width: auto; flex-wrap: nowrap; }
+      .annot-bar .annot-sep { width: 1px; height: 20px; margin: 0 2px; }
+      .annot-bar .annot-width-wrap { flex-direction: row; width: auto; }
     }
 
     .annot-sep {
@@ -3122,42 +3226,421 @@
       border-color: #dc2626 !important;
     }
 
-    .tasmee-bar {
-      position: sticky;
-      top: 40px;
+    .tasmee-bar,
+    .qari-bar {
+      position: relative;
       z-index: 38;
-      width: 100%;
-      max-width: 100%;
+      width: 102px;
+      height: 100dvh;
       background: color-mix(in srgb, var(--bg-toolbar) 97%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      padding: 4px 8px;
+      border-left: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+      box-shadow: -2px 0 12px rgba(0, 0, 0, 0.06);
+      padding: 7px 5px;
       display: none;
       flex-direction: column;
-      gap: 4px;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 6px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
       flex-shrink: 0;
     }
-    .tasmee-bar.open { display: flex; }
-    body.is-fullscreen .tasmee-bar {
-      top: 0;
-      padding-left: 48px;
-    }
+    .tasmee-bar::-webkit-scrollbar,
+    .qari-bar::-webkit-scrollbar { display: none; }
+    .tasmee-bar.open,
+    .qari-bar.open { display: flex; }
 
-    .tasmee-row {
+    .tasmee-row,
+    .qari-col {
       display: flex;
-      align-items: center;
-      justify-content: safe center;
-      flex-wrap: nowrap;
+      flex-direction: column;
+      align-items: stretch;
       gap: 5px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none;
       width: 100%;
     }
-    .tasmee-row::-webkit-scrollbar { display: none; }
-    .tasmee-row > * { flex-shrink: 0; white-space: nowrap; }
+    .tasmee-bar .tasmee-btn-sm,
+    .qari-bar .qari-btn {
+      width: 100%;
+      justify-content: center;
+      font-size: 10.5px;
+      padding: 4.5px 4px;
+      border-radius: 10px;
+    }
+    .tasmee-bar .tasmee-strict-wrap {
+      flex-direction: column;
+      border-radius: 12px;
+      padding: 5px 4px;
+      gap: 3px;
+    }
+    .tasmee-bar .tasmee-strict-wrap input[type="range"] { width: 82px; }
+    .tasmee-bar .tasmee-stat-pill {
+      justify-content: center;
+      padding: 3px 4px;
+      font-size: 10px;
+      flex-wrap: wrap;
+    }
+    .tasmee-bar .tasmee-alert-pill {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.45;
+      border-radius: 10px;
+      padding: 4px 5px;
+    }
+
+    @media (max-width: 620px) and (orientation: portrait) {
+      .tasmee-bar,
+      .qari-bar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        border-left: none;
+        border-bottom: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+        padding: 4px 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      .tasmee-row, .qari-col {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+      }
+      .tasmee-bar .tasmee-btn-sm,
+      .qari-bar .qari-btn { width: auto; padding: 3.5px 7px; }
+      .tasmee-bar .tasmee-strict-wrap { flex-direction: row; padding: 2px 6px; }
+      .tasmee-bar .tasmee-alert-pill { white-space: nowrap; }
+    }
+
+    /* ==================== پخش صوت استاد پرهیزکار ==================== */
+    button.qari-on {
+      background: #0369a1;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+    button.qari-playing-btn {
+      background: #0f766e !important;
+      color: #ffffff !important;
+      border-color: #0f766e !important;
+    }
+    .qari-title-box {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      padding: 3px 4px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      line-height: 1.35;
+    }
+    .qari-ayah-now {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.35;
+    }
+    .qari-mini-row {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+    }
+    .qari-mini-row > button {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 2px !important;
+    }
+    .qari-spd-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 4px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+      font-size: 10px;
+    }
+    .qari-spd-box input[type="range"] {
+      width: 82px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      accent-color: var(--accent);
+      direction: ltr;
+    }
+    .qari-spd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5px;
+      width: 100%;
+    }
+    .qari-spd-pill {
+      font-size: 9.5px !important;
+      padding: 2.5px 2px !important;
+      border-radius: 7px !important;
+      direction: ltr;
+    }
+    .qari-spd-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .q-word.qari-playing {
+      background: rgba(14, 165, 233, 0.24) !important;
+      box-shadow: inset 0 -2px 0 #0284c7;
+      border-radius: 4px;
+    }
+    body[data-theme="dark"] .q-word.qari-playing {
+      background: rgba(56, 189, 248, 0.24) !important;
+      box-shadow: inset 0 -2px 0 #38bdf8;
+    }
+
+    /* ==================== لایه موضوعات و کادرکشی هوشمند (۳ شکل نمایش) ==================== */
+    .page-lines {
+      position: relative;
+      z-index: 2;
+    }
+    .page-topics-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    body.topics-hidden .page-topics-svg,
+    body.topics-hidden .topic-margin-layer {
+      display: none !important;
+    }
+    .topic-margin-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      overflow: visible;
+    }
+    .topic-margin-ribbon {
+      position: absolute;
+      width: 5px;
+      border-radius: 999px;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .topic-margin-ribbon:hover { transform: scaleX(1.5); }
+    .topic-margin-tag {
+      position: absolute;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 14;
+    }
+
+    body.topic-pick-mode .q-word[data-type="word"] {
+      cursor: crosshair !important;
+    }
+    .q-word.topic-pick-anchor {
+      background: rgba(15, 118, 110, 0.28) !important;
+      box-shadow: 0 0 0 1.5px var(--accent);
+      border-radius: 4px;
+    }
+    .topic-pick-banner {
+      display: none;
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 98;
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      align-items: center;
+      gap: 10px;
+    }
+    .topic-pick-banner.open { display: flex; }
+    .topic-pick-banner button {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .topic-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .topic-check-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+    .topic-check-grid label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .topic-slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .topic-slider-row input[type="range"] {
+      flex: 1;
+      padding: 0;
+      border: none;
+      background: transparent;
+      accent-color: var(--accent);
+      direction: ltr;
+    }
+    .topic-preview-box {
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-page);
+      position: relative;
+      overflow: hidden;
+    }
+    .topic-swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .topic-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.16);
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* ==================== دکمه شمارنده مرور در حاشیه + فیلتر ابتدا/انتها + مودال ادغام ==================== */
+    .rail-review-btn {
+      background: transparent;
+      border: 1px dashed color-mix(in srgb, var(--border) 78%, transparent);
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1.3;
+      transition: all 0.15s;
+    }
+    .rail-review-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .rail-review-btn.reviewed {
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent-soft) 65%, transparent);
+      font-weight: 700;
+    }
+
+    .pos-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5px;
+      margin-top: 4px;
+    }
+    .pos-filter-btn {
+      font-size: 10px;
+      padding: 4px 2px;
+      border-radius: 7px;
+      text-align: center;
+    }
+    .pos-filter-btn.active {
+      background: #15803d;
+      color: #fff;
+      border-color: #15803d;
+      font-weight: 700;
+    }
+
+    .review-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .review-kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 5px;
+      text-align: center;
+    }
+    .review-kpi strong {
+      display: block;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .review-kpi span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .search-hit-mark {
+      background: rgba(234, 179, 8, 0.36);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    .center-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.42);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .center-modal-backdrop.open { display: flex; }
+    .center-modal-card {
+      width: min(360px, 94vw);
+      background: var(--bg-toolbar);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
     .tasmee-sub-row {
       display: flex;
@@ -3323,7 +3806,7 @@
 
   </style>
 </head>
-<body data-theme="paper" class="is-fullscreen">
+<body data-theme="paper">
   <!-- نماد برداری بسم‌الله الرحمن الرحیم با خط اصیل عثمان طه (آفلاین و هماهنگ با تمام تم‌ها) -->
   <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;">
     <symbol id="bismillahOthmanTaha" viewBox="0 0 249.7 35.2">
@@ -3332,15 +3815,17 @@
   </svg>
 
   <!-- ==================== نوار ابزار اصلی (مینیمال) ==================== -->
-  <header class="toolbar" id="mainToolbar">
+  <header class="toolbar" id="mainToolbar" aria-label="نوار ابزار مصحف">
     <div class="toolbar-group">
-      <button id="btnPrev" title="صفحه قبل (جهت راست)">‹</button>
+      <div class="tb-mini-row">
+        <button id="btnPrev" title="صفحه قبل (جهت راست)">‹</button>
+        <button id="btnNext" title="صفحه بعد (جهت چپ)">›</button>
+      </div>
       <input id="pageInput" class="page-input" type="text" inputmode="numeric" enterkeyhint="go" dir="ltr" value="۲-۱" title="شماره صفحات فعلی (برای پرش، شماره صفحه را بنویسید و Enter بزنید)" />
-      <button id="btnNext" title="صفحه بعد (جهت چپ)">›</button>
-
       <select id="surahSelect" title="انتخاب سوره"></select>
       <select id="juzSelect" title="انتخاب جزء"></select>
-      <button id="btnBackJump" style="display:none;" title="بازگشت به صفحه قبلی">↩</button>
+      <button id="btnBackJump" style="display:none;" title="بازگشت به صفحه قبلی">↩ بازگشت</button>
+      <button id="btnSearchOpen" title="جستجوی فوری و آفلاین در کل قرآن (عربی و فارسی) — میانبر /">🔍 جستجو</button>
     </div>
 
     <div class="toolbar-group">
@@ -3349,35 +3834,43 @@
         <button id="btnMyMutaToggle" class="my-muta-main" title="روشن/خاموش کردن متشابهات من">📌 من</button>
         <button id="btnMyMuta" class="my-muta-list" title="آرشیو متشابهات من، یادداشت‌ها و هایلایت‌ها">۰</button>
       </div>
+      <button id="btnTopicsOpen" title="دسته‌بندی موضوعی آیات و صفحات (کادر هوشمند، قاب صفحه و نوار حاشیه)">🗂 موضوع</button>
+      <button id="btnReviewOpen" title="آمار مرور، شمارنده تکرار و صفحات نیازمند مرور">📊 مرور</button>
       <button id="btnHifzMenu" title="تمرین حفظ (ابتدا، میانه، انتهای آیه)">🎯 حفظ</button>
       <button id="btnTasmeeToggle" title="تسمیع هوشمند (تطبیق زنده و زمینه‌آگاه قرائت با آیات صفحه و دقت قابل تنظیم) — میانبر S">🎧 تسمیع</button>
-      <button id="btnRecToggle" title="ضبط و پخش قرائت با کنترل سرعت (R)">🎙️ صدا</button>
+      <button id="btnQariToggle" title="پخش تلاوت استاد پرهیزکار (آیه‌به‌آیه و صفحه‌به‌صفحه با سرعت ۱ تا ۳ برابر) — میانبر Q">🔊 قاری</button>
+      <button id="btnRecToggle" title="ضبط و پخش قرائت خودتان با کنترل سرعت (R)">🎙️ صدا</button>
       <button id="btnToggleTransQuick" title="نمایش / عدم نمایش ترجمه فارسی تمام آیات (میانبر T)">📖 ترجمه</button>
-      <button id="btnAnnotToggle" title="یادداشت روی متن و رسم شکل (خط، ماژیک، زیگزاگ، فلش، کادر و دیالوگ) — میانبر A">✏️ رسم</button>
-      <button id="btnLayoutToggle" title="تغییر بین نمای دوصفحه‌ای و تک‌صفحه‌ای">۲ صفحه</button>
-      <button id="btnFullscreen" title="تمام‌صفحه (F)">⛶</button>
+      <button id="btnAnnotToggle" title="یادداشت روی متن و رسم شکل (ماژیک هوشمند، خط، فلش و...) — میانبر A">✏️ رسم</button>
+    </div>
 
+    <div class="toolbar-group">
+      <div class="tb-mini-row">
+        <button id="btnLayoutToggle" title="تغییر بین نمای دوصفحه‌ای و تک‌صفحه‌ای">۲ ص</button>
+        <button id="btnFullscreen" title="تمام‌صفحه (F)">⛶</button>
+      </div>
       <div id="bmWrap" class="bm-wrap">
         <button id="btnBookmark" class="bm-main" title="ثبت / رفتن به نشانک">🔖</button>
         <button id="btnBookmarkClear" class="bm-clear" title="برداشتن نشانک">✕</button>
       </div>
-    </div>
-
-    <div class="toolbar-group">
       <select id="themeSelect" title="تم مطالعه">
         <option value="paper">کاغذی</option>
         <option value="white">سفید</option>
         <option value="dark">شب</option>
       </select>
       <button id="btnPaperColor" title="تنظیمات رنگ اجزای مصحف"><span id="paperDotPreview" class="color-dot-preview"></span>رنگ</button>
-      <button id="btnZoomOut" title="کوچک‌نمایی">−</button>
-      <button id="btnZoomReset" title="تناسب خودکار">خودکار</button>
-      <button id="btnZoomIn" title="بزرگ‌نمایی">+</button>
-      <button id="btnExport" title="دانلود پشتیبان JSON">↓</button>
-      <button id="btnImport" title="بازیابی پشتیبان JSON">↑</button>
+      <div class="tb-mini-row">
+        <button id="btnZoomOut" title="کوچک‌نمایی">−</button>
+        <button id="btnZoomReset" title="تناسب خودکار">خودکار</button>
+        <button id="btnZoomIn" title="بزرگ‌نمایی">+</button>
+      </div>
+      <div class="tb-mini-row">
+        <button id="btnExport" title="دانلود پشتیبان JSON">↓</button>
+        <button id="btnImport" title="بازیابی یا ادغام پشتیبان JSON">↑</button>
+      </div>
       <input id="importFile" type="file" accept=".json" style="display:none;" />
-      <button id="btnInstallPwa" class="badge-status clickable" style="display:none; background:var(--accent); color:#fff; border-color:var(--accent);" title="نصب مصحف به عنوان اپلیکیشن آفلاین روی صفحه اصلی گوشی یا کامپیوتر">📲 نصب</button>
-      <button id="btnOfflineCache" class="badge-status clickable" title="کش دائمی صفحات و دانلود آفلاین سریع">⚡ کش</button>
+      <button id="btnInstallPwa" class="badge-status clickable" style="display:none; background:var(--accent); color:#fff; border-color:var(--accent);" title="نصب مصحف به عنوان اپلیکیشن آفلاین">📲 نصب</button>
+      <button id="btnOfflineCache" class="badge-status clickable" title="کش دائمی ۶۰۴ صفحه و بررسی به‌روزرسانی نسخه">⚡ کش</button>
       <span id="fontBadge" class="badge-status" style="display:none;">۱۴۰۵</span>
     </div>
   </header>
@@ -3462,22 +3955,26 @@
     </div>
   </div>
 
-  <!-- نوار ابزار تسمیع هوشمند در ردیف دوم بالای صفحه (تطبیق زمینه‌آگاه با آیات صفحه + دقت قابل تنظیم) -->
+  <!-- نوار عمودی تسمیع هوشمند (بدون خط وضعیت و بدون نمایش متن شنیده‌شده) -->
   <div id="tasmeeBar" class="tasmee-bar" aria-label="تسمیع هوشمند و بررسی زنده صحت محفوظات">
     <div class="tasmee-row">
-      <span id="tasmeeDot" class="tasmee-dot"></span>
-      <button id="btnTasmeeListen" class="btn-primary tasmee-btn-sm" title="شروع یا توقف گوش دادن به قرائت">▶ شروع تسمیع</button>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+        <span style="display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; color:var(--accent);"><span id="tasmeeDot" class="tasmee-dot"></span>تسمیع</span>
+        <button id="btnTasmeeClose" class="tasmee-btn-sm" style="width:auto; padding:2px 6px;" title="بستن نوار تسمیع">✕</button>
+      </div>
 
-      <div class="tasmee-strict-wrap" title="تنظیم میزان سخت‌گیری در تطبیق کلمات گفته‌شده با آیات همین صفحه (عدد کمتر = انعطاف‌پذیرتر)">
-        <span>دقت:</span>
+      <button id="btnTasmeeListen" class="btn-primary tasmee-btn-sm" title="شروع یا توقف گوش دادن به قرائت">▶ شروع</button>
+
+      <div class="tasmee-strict-wrap" title="تنظیم میزان سخت‌گیری در تطبیق کلمات گفته‌شده با آیات همین صفحه">
+        <span>دقت تطبیق</span>
         <input id="tasmeeStrictSlider" type="range" min="35" max="85" step="5" value="50" />
         <span id="tasmeeStrictLabel" class="tasmee-strict-val">آسان (۵۰٪)</span>
       </div>
 
-      <button id="btnTasmeeHideMode" class="tasmee-btn-sm active" title="تغییر بین حالت مخفی (حفظ) و متن آشکار (پیگیری)">🙈 مخفی</button>
-      <button id="btnTasmeeHint" class="tasmee-btn-sm" title="آشکار کردن کلمه فعلی در صورت مکث یا فراموشی (میانبر H)">💡 راهنما</button>
+      <button id="btnTasmeeHideMode" class="tasmee-btn-sm active" title="تغییر بین حالت مخفی (حفظ) و متن آشکار">🙈 مخفی</button>
+      <button id="btnTasmeeHint" class="tasmee-btn-sm" title="آشکار کردن کلمه فعلی در صورت مکث (میانبر H)">💡 راهنما</button>
       <button id="btnTasmeeAutoPage" class="tasmee-btn-sm active" title="ورق زدن خودکار پس از پایان صحیح صفحه">⏭ خودکار</button>
-      <button id="btnTasmeeReset" class="tasmee-btn-sm" title="شروع مجدد تسمیع از ابتدای صفحه">↺</button>
+      <button id="btnTasmeeReset" class="tasmee-btn-sm" title="شروع مجدد تسمیع از ابتدای صفحه">↺ از نو</button>
 
       <span class="tasmee-stat-pill" title="آمار زنده قرائت این صفحه">
         <span class="tasmee-stat-ok">✓ <b id="tasmeeOkCount">۰</b></span>
@@ -3487,13 +3984,54 @@
         <b id="tasmeeAccPct">۱۰۰٪</b>
       </span>
 
-      <button id="btnTasmeeClose" class="tasmee-btn-sm" title="بستن نوار تسمیع هوشمند">✕</button>
-    </div>
-
-    <div class="tasmee-sub-row">
-      <span id="tasmeeStatusText">روی هر کلمه‌ای از صفحه کلیک کنید تا شروع از آنجا تنظیم شود، سپس «▶ شروع تسمیع» را بزنید.</span>
-      <span id="tasmeeHeardPill" class="tasmee-heard-pill" style="display:none;"></span>
       <span id="tasmeeAlertPill" class="tasmee-alert-pill"></span>
+    </div>
+  </div>
+
+  <!-- نوار عمودی پخش صوت استاد پرهیزکار (سرعت ۱.۰ تا ۳.۰ با گام ۰.۲) -->
+  <div id="qariBar" class="qari-bar" aria-label="پخش تلاوت استاد پرهیزکار">
+    <div class="qari-col">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+        <span class="qari-title-box" style="flex:1;">استاد پرهیزکار</span>
+        <button id="btnQariClose" class="qari-btn" style="width:auto; padding:2px 6px;" title="بستن پخش‌کننده">✕</button>
+      </div>
+      <div id="qariAyahLabel" class="qari-ayah-now">آماده پخش صفحه</div>
+
+      <button id="btnQariPlayPause" class="btn-primary qari-btn" title="پخش یا توقف تلاوت">▶ پخش</button>
+      <div class="qari-mini-row">
+        <button id="btnQariPrev" class="qari-btn" title="آیه قبل">‹ قبل</button>
+        <button id="btnQariNext" class="qari-btn" title="آیه بعد">بعد ›</button>
+      </div>
+
+      <button id="btnQariScope" class="qari-btn active" title="تغییر بین پخش پیوسته صفحه و تک‌آیه">📄 پیوسته</button>
+      <button id="btnQariRepeat" class="qari-btn" title="تکرار هر آیه (۱×، ۲×، ۳×، بی‌نهایت)">🔁 تکرار ۱×</button>
+
+      <div class="qari-spd-box" title="تنظیم سرعت پخش صوت استاد پرهیزکار از ۱.۰ تا ۳.۰ برابر با گام ۰.۲">
+        <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+          <span style="color:var(--text-muted);">سرعت</span>
+          <strong id="qariSpeedBadge" style="color:var(--accent); direction:ltr;">1.0×</strong>
+        </div>
+        <input id="qariSpeedSlider" type="range" min="1.0" max="3.0" step="0.2" value="1.0" />
+        <div class="qari-mini-row">
+          <button id="btnQariSpeedDown" class="qari-btn" title="کاهش ۰.۲">−۰.۲</button>
+          <button id="btnQariSpeedUp" class="qari-btn" title="افزایش ۰.۲">+۰.۲</button>
+        </div>
+        <div class="qari-spd-grid">
+          <button class="qari-spd-pill active" data-qspd="1.0">1.0×</button>
+          <button class="qari-spd-pill" data-qspd="1.2">1.2×</button>
+          <button class="qari-spd-pill" data-qspd="1.4">1.4×</button>
+          <button class="qari-spd-pill" data-qspd="1.6">1.6×</button>
+          <button class="qari-spd-pill" data-qspd="1.8">1.8×</button>
+          <button class="qari-spd-pill" data-qspd="2.0">2.0×</button>
+          <button class="qari-spd-pill" data-qspd="2.2">2.2×</button>
+          <button class="qari-spd-pill" data-qspd="2.4">2.4×</button>
+          <button class="qari-spd-pill" data-qspd="2.6">2.6×</button>
+          <button class="qari-spd-pill" data-qspd="2.8">2.8×</button>
+          <button class="qari-spd-pill" data-qspd="3.0" style="grid-column:span 2;">3.0×</button>
+        </div>
+      </div>
+
+      <audio id="qariAudioEl" preload="auto" style="display:none;"></audio>
     </div>
   </div>
 
@@ -3519,7 +4057,10 @@
     <button id="fsBtnMyMutaToggle" title="روشن/خاموش کردن نمایش متشابهات من روی صفحه">📌 من</button>
     <button id="fsBtnMyMuta" title="آرشیو متشابهات من">📋</button>
     <button id="fsBtnHifz" title="تمرین حفظ">🎯</button>
+    <button id="fsBtnSearch" title="جستجوی کل قرآن">🔍</button>
+    <button id="fsBtnTopics" title="موضوعات و کادرکشی هوشمند">🗂</button>
     <button id="fsBtnTasmee" title="تسمیع هوشمند (بررسی زنده محفوظات)">🎧</button>
+    <button id="fsBtnQari" title="پخش تلاوت استاد پرهیزکار">🔊</button>
     <button id="fsBtnRec" title="ضبط و پخش قرائت">🎙️</button>
     <button id="fsBtnTrans" title="نمایش / عدم نمایش ترجمه فارسی">📖</button>
     <button id="fsBtnAnnot" title="یادداشت و رسم شکل روی صفحه">✏️</button>
@@ -3587,6 +4128,15 @@
         <button class="pct-btn" data-pct="100" title="۱۱+ کلمه یا تطابق کامل کل آیه">۱۰۰٪<br/><small>کامل</small></button>
       </div>
       <div id="pctTierDesc" style="font-size:11px; color:var(--text-muted); margin-top:5px; line-height:1.6;"></div>
+      <div style="margin-top:8px;">
+        <div style="font-size:11px; color:var(--text-muted); margin-bottom:3px;">جایگاه متشابه در آیه:</div>
+        <div class="pos-filter-grid">
+          <button class="pos-filter-btn active" data-pos-filter="all" onclick="setVerbalPosFilter('all')">همه</button>
+          <button class="pos-filter-btn" data-pos-filter="start" onclick="setVerbalPosFilter('start')">ابتدای آیه</button>
+          <button class="pos-filter-btn" data-pos-filter="end" onclick="setVerbalPosFilter('end')">انتهای آیه</button>
+          <button class="pos-filter-btn" data-pos-filter="edges" onclick="setVerbalPosFilter('edges')">ابتدا و انتها</button>
+        </div>
+      </div>
     </div>
 
     <div style="border-top:1px dashed var(--border); padding-top:8px;">
@@ -3788,6 +4338,10 @@
       <button id="btnStartBatchCache" class="btn-primary" style="flex:1;" onclick="startBatchPageCache()">دانلود و ذخیره این بازه</button>
       <button id="btnStopBatchCache" class="btn-danger" style="display:none;" onclick="stopBatchPageCache()">توقف</button>
     </div>
+    <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۳۸</b></span>
+      <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11.5px; padding:4px 10px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()" title="پاکسازی کش کد برنامه و دریافت فوری آخرین نسخه از گیت‌هاب بدون پاک شدن یادداشت‌ها و ۶۰۴ صفحه">🔄 به‌روزرسانی نسخه</button>
+    </div>
   </div>
 
   <!-- ==================== فضای اصلی مصحف ==================== -->
@@ -3902,6 +4456,7 @@
       <button class="color-btn c-green" title="سبز: نکته تجوید / وقف" onclick="applyHighlight('green')"></button>
       <button class="color-btn c-clear" title="پاک کردن رنگ" onclick="applyHighlight(null)">✕</button>
     </div>
+    <button id="btnPopoverPlayQari" style="width:100%; font-size:12px; color:#0369a1; border-color:rgba(3,105,161,0.45);">🔊 تلاوت این آیه (استاد پرهیزکار)</button>
     <button id="btnPopoverOpenTransTafsir" style="width:100%; font-size:12px; color:#0f766e; border-color:rgba(15,118,110,0.45);">📖 ترجمه این آیه</button>
     <button id="btnPopoverOpenMuta" style="width:100%; font-size:12px; display:none; color:var(--muta-text); border-color:var(--muta-border);">مشاهده متشابهات لفظی این عبارت</button>
     <button id="btnPopoverOpenSem" style="width:100%; font-size:12px; color:var(--sem-text); border-color:var(--sem-border);">مشاهده متشابهات معنایی این آیه</button>
@@ -4217,6 +4772,183 @@
     </div>
   </aside>
 
+  <!-- بنر انتخاب بصری دو آیه برای ایجاد موضوع جدید -->
+  <div id="topicPickBanner" class="topic-pick-banner">
+    <span id="topicPickText">آیه اولِ موضوع را روی مصحف لمس کنید...</span>
+    <button onclick="cancelTopicVisualPick()">انصراف</button>
+  </div>
+
+  <!-- مودال انتخاب ادغام یا جایگزینی هنگام بازیابی پشتیبان JSON (#2) -->
+  <div id="importChoiceModal" class="center-modal-backdrop" role="dialog" aria-label="نحوه بازیابی پشتیبان">
+    <div class="center-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13.5px; color:var(--accent);">↑ بازیابی فایل پشتیبان</strong>
+        <button class="drawer-ico-btn" onclick="closeImportChoiceModal()">✕</button>
+      </div>
+      <div id="importChoiceSummary" style="font-size:12px; color:var(--text-main); line-height:1.7; background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:8px 10px;"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <button id="btnImportMerge" class="btn-primary" style="width:100%; padding:8px; font-size:12px;">🔀 ادغام هوشمند با اطلاعات فعلی (پیشنهادی)</button>
+        <button id="btnImportReplace" class="btn-danger" style="width:100%; padding:7px; font-size:12px;">♻️ جایگزینی کامل (پاک کردن داده‌های فعلی)</button>
+        <button onclick="closeImportChoiceModal()" style="width:100%; padding:6px; font-size:11.5px;">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== پنل جستجوی فوری و آفلاین کل قرآن (#6) ==================== -->
+  <aside id="searchDrawer" class="side-drawer" aria-label="جستجو در کل قرآن">
+    <div class="drawer-header">
+      <strong>🔍 جستجو در کل قرآن</strong>
+      <button class="drawer-ico-btn" onclick="closeAllDrawers()" title="بستن">✕</button>
+    </div>
+    <div class="drawer-body" style="gap:8px;">
+      <input id="quranSearchInput" type="text" placeholder="عبارت عربی (بدون اعراب) یا فارسی را بنویسید..." style="width:100%; cursor:text; padding:7px 10px; font-size:12.5px;" />
+      <div class="tt-seg" style="width:100%;">
+        <button id="searchScopeAr" class="active" style="flex:1;" onclick="setSearchMode('ar')">متن قرآن</button>
+        <button id="searchScopeFa" style="flex:1;" onclick="setSearchMode('fa')">ترجمه فارسی</button>
+        <button id="searchScopeBoth" style="flex:1;" onclick="setSearchMode('both')">هردو</button>
+      </div>
+      <div id="quranSearchMeta" style="font-size:11px; color:var(--text-muted);">حداقل ۲ حرف تایپ کنید (آفلاین و فوری در ۶۲۳۶ آیه).</div>
+      <div id="quranSearchResults" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== پنل موضوعات و کادرکشی هوشمند آیات و صفحات (۳ شکل نمایش + تنظیمات کامل) ==================== -->
+  <aside id="topicsDrawer" class="side-drawer" aria-label="دسته‌بندی موضوعی آیات و صفحات">
+    <div class="drawer-header">
+      <strong>🗂 موضوعات و کادرکشی</strong>
+      <div class="drawer-head-actions">
+        <button id="btnTopicsEyeToggle" class="drawer-ico-btn" onclick="toggleTopicsVisibility()" title="نمایش / مخفی کردن کادرهای موضوعی روی مصحف">👁</button>
+        <button class="drawer-ico-btn" onclick="closeAllDrawers()" title="بستن">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" style="gap:10px;">
+      <div style="display:flex; gap:5px;">
+        <button class="btn-primary" style="flex:1; font-size:11.5px; padding:6px;" onclick="startTopicVisualPick()">🎯 انتخاب آیات روی صفحه (۲ لمس)</button>
+        <button style="font-size:11.5px; padding:6px 8px;" onclick="prefillTopicCurrentSpread()" title="ساخت گروه موضوعی برای همین دو صفحه فعلی">📄 این ۲ صفحه</button>
+      </div>
+
+      <div class="topic-form-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong id="topicFormHeading" style="font-size:12px; color:var(--accent);">+ ثبت گروه موضوعی جدید</strong>
+          <button id="btnTopicCancelEdit" style="display:none; font-size:10.5px; padding:2px 7px;" onclick="resetTopicForm()">انصراف ویرایش</button>
+        </div>
+
+        <input id="topicTitleInput" type="text" placeholder="عنوان موضوع (مثلاً: داستان طالوت، احکام روزه)..." style="width:100%; cursor:text;" />
+
+        <div class="tt-seg" style="width:100%;">
+          <button id="topicKindAyahs" class="active" style="flex:1;" onclick="setTopicFormKind('ayahs')">محدوده آیات</button>
+          <button id="topicKindPages" style="flex:1;" onclick="setTopicFormKind('pages')">محدوده صفحات</button>
+        </div>
+
+        <div id="topicRangeAyahsBox" style="display:flex; flex-direction:column; gap:5px;">
+          <div class="link-form-row">
+            <select id="topicFromSurah" title="سوره شروع"></select>
+            <input id="topicFromAyah" type="number" min="1" value="1" placeholder="از آیه" />
+          </div>
+          <div class="link-form-row">
+            <select id="topicToSurah" title="سوره پایان"></select>
+            <input id="topicToAyah" type="number" min="1" value="5" placeholder="تا آیه" />
+          </div>
+        </div>
+
+        <div id="topicRangePagesBox" style="display:none; gap:5px; align-items:center;" class="scope-row">
+          <label for="topicFromPage">از ص</label>
+          <input id="topicFromPage" type="number" min="1" max="604" value="1" />
+          <label for="topicToPage">تا ص</label>
+          <input id="topicToPage" type="number" min="1" max="604" value="2" />
+        </div>
+
+        <div style="border-top:1px dashed var(--border); padding-top:6px;">
+          <div style="font-size:11px; font-weight:700; color:var(--text-main); margin-bottom:4px;">شکل‌های نمایش روی مصحف (قابل ترکیب):</div>
+          <div class="topic-check-grid">
+            <label><input id="topicModeAyahFrame" type="checkbox" checked /> ۱. کادر هوشمند منطبق با دقیقِ آیات</label>
+            <label><input id="topicModePageFrame" type="checkbox" /> ۲. قاب رنگی دور کل صفحه</label>
+            <label><input id="topicModeMarginBar" type="checkbox" checked /> ۳. نوار رنگی در حاشیه + برچسب عنوان</label>
+          </div>
+        </div>
+
+        <div style="border-top:1px dashed var(--border); padding-top:6px; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:11px; font-weight:700; color:var(--text-main);">تنظیمات رنگ، ضخامت و شفافیت کادر:</div>
+
+          <div class="topic-swatch-row" title="رنگ‌های سریع هماهنگ برای کادر و داخل کادر">
+            <span style="font-size:10.5px; color:var(--text-muted);">پیشنهادی:</span>
+            <button class="topic-swatch" style="background:#0f766e;" onclick="applyTopicPresetColor('#0f766e')"></button>
+            <button class="topic-swatch" style="background:#2563eb;" onclick="applyTopicPresetColor('#2563eb')"></button>
+            <button class="topic-swatch" style="background:#b45309;" onclick="applyTopicPresetColor('#b45309')"></button>
+            <button class="topic-swatch" style="background:#9333ea;" onclick="applyTopicPresetColor('#9333ea')"></button>
+            <button class="topic-swatch" style="background:#dc2626;" onclick="applyTopicPresetColor('#dc2626')"></button>
+            <button class="topic-swatch" style="background:#059669;" onclick="applyTopicPresetColor('#059669')"></button>
+          </div>
+
+          <div class="topic-slider-row">
+            <span>رنگ کادر:</span>
+            <input id="topicBorderColor" type="color" value="#0f766e" style="width:32px; height:24px; padding:1px;" />
+            <span>ضخامت:</span>
+            <input id="topicBorderWidth" type="range" min="0" max="8" step="0.5" value="2" />
+            <strong id="topicBorderWidthVal" style="min-width:28px; text-align:center;">۲px</strong>
+          </div>
+
+          <div class="topic-slider-row">
+            <span>شفافیت کادر:</span>
+            <input id="topicBorderOpacity" type="range" min="0" max="100" step="5" value="75" />
+            <strong id="topicBorderOpacityVal" style="min-width:34px; text-align:center;">۷۵٪</strong>
+          </div>
+
+          <div class="topic-slider-row">
+            <span>رنگ داخل:</span>
+            <input id="topicFillColor" type="color" value="#0f766e" style="width:32px; height:24px; padding:1px;" />
+            <span>شفافیت داخل:</span>
+            <input id="topicFillOpacity" type="range" min="0" max="60" step="2" value="10" />
+            <strong id="topicFillOpacityVal" style="min-width:34px; text-align:center;">۱۰٪</strong>
+          </div>
+
+          <div id="topicLivePreview" class="topic-preview-box">پیش‌نمایش زنده کادر موضوعی</div>
+        </div>
+
+        <button id="btnTopicSave" class="btn-primary" style="width:100%; padding:7px;" onclick="saveTopicFromForm()">✓ ذخیره موضوع</button>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-bottom:5px;">
+          <span>فهرست موضوعات ثبت‌شده</span>
+          <strong id="topicsCountLabel" style="color:var(--accent);">۰ موضوع</strong>
+        </div>
+        <div id="topicsListContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== پنل آمار مرور و صفحات نیازمند مرور (#3) ==================== -->
+  <aside id="reviewDrawer" class="side-drawer" aria-label="آمار مرور و تکرار صفحات">
+    <div class="drawer-header">
+      <strong>📊 شمارنده تکرار و مرور</strong>
+      <button class="drawer-ico-btn" onclick="closeAllDrawers()" title="بستن">✕</button>
+    </div>
+    <div class="drawer-body" style="gap:10px;">
+      <div class="review-kpi-grid">
+        <div class="review-kpi"><strong id="revKpiPages">۰</strong><span>صفحه مرور شده</span></div>
+        <div class="review-kpi"><strong id="revKpiTotal">۰</strong><span>مجموع تکرارها</span></div>
+        <div class="review-kpi"><strong id="revKpiToday">۰</strong><span>مرور امروز</span></div>
+      </div>
+
+      <button class="btn-primary" style="width:100%; padding:7px; font-size:12px;" onclick="recordCurrentSpreadReview()">✓ ثبت یک بار مرور برای صفحات باز فعلی</button>
+
+      <div>
+        <div class="section-title" style="margin-bottom:5px;">
+          <span>🔔 صفحات نیازمند مرور (اولویت‌بندی‌شده)</span>
+        </div>
+        <div id="reviewNeedsList" style="display:flex; flex-direction:column; gap:5px;"></div>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-bottom:5px;">
+          <span>🗓 سابقه مرور صفحات</span>
+        </div>
+        <div id="reviewHistoryList" style="display:flex; flex-direction:column; gap:5px;"></div>
+      </div>
+    </div>
+  </aside>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -4469,7 +5201,7 @@
     let currentPage = clampPage(userData.lastPage || 1);
     let dualMode = userData.dualMode !== undefined ? userData.dualMode : (window.innerWidth > 720);
     let userZoom = userData.zoom || 0;
-    let isFullscreen = true;
+    let isFullscreen = false;
     let jumpHistory = [];
     let pendingFocusVerse = null;
 
@@ -4479,6 +5211,7 @@
     let semanticMutaOn = Boolean(userData.semanticMutaOn);
     let hoverPreviewOn = userData.hoverPreviewOn !== undefined ? Boolean(userData.hoverPreviewOn) : true;
     let similarityPct = Math.max(10, Math.min(100, Math.round((Number(userData.similarityPct) || 20) / 10) * 10));
+    let verbalPosFilter = userData.verbalPosFilter || 'all';
     let semanticPct = Number(userData.semanticPct) || 65;
     let faTranslator = userData.faTranslator || 'makarem';
     let ttViewMode = userData.ttViewMode === 'single' ? 'single' : 'page';
@@ -4960,6 +5693,13 @@
             tasmeeStrictness: p.tasmeeStrictness !== undefined ? Math.max(35, Math.min(85, Number(p.tasmeeStrictness))) : 50,
             tasmeeHideMode: p.tasmeeHideMode !== undefined ? Boolean(p.tasmeeHideMode) : true,
             tasmeeAutoPage: p.tasmeeAutoPage !== undefined ? Boolean(p.tasmeeAutoPage) : true,
+            verbalPosFilter: ['all','start','end','edges'].includes(p.verbalPosFilter) ? p.verbalPosFilter : 'all',
+            topics: Array.isArray(p.topics) ? p.topics : [],
+            topicsVisible: p.topicsVisible !== undefined ? Boolean(p.topicsVisible) : true,
+            reviewStats: (p.reviewStats && typeof p.reviewStats === 'object') ? p.reviewStats : {},
+            qariSpeed: p.qariSpeed !== undefined ? Math.max(1.0, Math.min(3.0, Math.round(Number(p.qariSpeed) * 5) / 5)) : 1.0,
+            qariRepeat: p.qariRepeat !== undefined ? Number(p.qariRepeat) : 1,
+            qariContinuous: p.qariContinuous !== undefined ? Boolean(p.qariContinuous) : true,
             hifzConfig: p.hifzConfig || { start: true, middle: true, end: true, num: true, edgeWords: 1 }
           };
         }
@@ -4968,6 +5708,7 @@
         highlights: {}, notes: {}, links: [], drawings: {}, annotVisible: true, hiddenMuta: {},
         bookmark: null, lastPage: 1, theme: 'paper', paperWarmth: 38, paperCustomHex: '', customColors: { paper: {}, white: {}, dark: {} }, popupBorderWidth: 3, dualMode: undefined,
         zoom: 0, myMutaOn: true, verbalMutaOn: false, semanticMutaOn: false, hoverPreviewOn: true, similarityPct: 20, verbalScaleV36: true, semanticPct: 65, faTranslator: 'makarem', ttViewMode: 'page', semShowFa: true, semShowFaV22: true, mutaScope: null, recSpeed: 1.0, recQuality: 192000, recQualityV13: true, recNoiseCancel: true,
+        verbalPosFilter: 'all', topics: [], topicsVisible: true, reviewStats: {}, qariSpeed: 1.0, qariRepeat: 1, qariContinuous: true,
         hifzConfig: { start: true, middle: true, end: true, num: true, edgeWords: 1 }
       };
     }
@@ -4995,6 +5736,10 @@
       userData.tasmeeStrictness = tasmeeStrictness;
       userData.tasmeeHideMode = tasmeeHideMode;
       userData.tasmeeAutoPage = tasmeeAutoPage;
+      userData.verbalPosFilter = verbalPosFilter;
+      userData.qariSpeed = qariSpeed;
+      userData.qariRepeat = qariRepeat;
+      userData.qariContinuous = qariContinuous;
       userData.hifzConfig = {
         start: hifzConfig.start,
         middle: hifzConfig.middle,
@@ -5390,7 +6135,7 @@
     function getVerbalMutashabihat(verseKey, minPct = similarityPct) {
       if (!corpusLoaded) return { spans: [] };
       const cleanMinPct = Math.max(10, Math.min(100, Math.round((Number(minPct) || 20) / 10) * 10));
-      const cacheKey = `${activeScopeBounds.key}:${cleanMinPct}:${verseKey}`;
+      const cacheKey = `${activeScopeBounds.key}:${verbalPosFilter}:${cleanMinPct}:${verseKey}`;
       if (verbalCache.has(cacheKey)) return verbalCache.get(cacheKey);
 
       const info = corpusVerses.get(verseKey);
@@ -5502,7 +6247,14 @@
         }
       }
 
-      const finalSpans = selected
+      const posFiltered = selected.filter(s => {
+        if (verbalPosFilter === 'start') return s.start === 0;
+        if (verbalPosFilter === 'end') return s.end === L - 1;
+        if (verbalPosFilter === 'edges') return s.start === 0 || s.end === L - 1;
+        return true;
+      });
+
+      const finalSpans = posFiltered
         .sort((a, b) => a.start - b.start)
         .map(s => {
           const matches = Array.from(s.mergedMatches.entries())
@@ -6635,22 +7387,22 @@
         : '';
 
       if (both) {
-        btn.textContent = `🔗 هردو ${toFaNum(similarityPct)}٪${scopeSuffix}`;
+        btn.textContent = `🔗 ${toFaNum(similarityPct)}٪+`;
         btn.classList.add('both-muta-on');
         fsBtn.textContent = `🔗 ${toFaNum(similarityPct)}٪${scopeSuffix}`;
         fsBtn.classList.add('both-muta-on');
       } else if (verbalMutaOn) {
-        btn.textContent = `🔗 لفظی ${toFaNum(similarityPct)}٪${scopeSuffix}`;
+        btn.textContent = `🔗 ${toFaNum(similarityPct)}٪`;
         btn.classList.add('muta-on');
         fsBtn.textContent = `🔗 ${toFaNum(similarityPct)}٪${scopeSuffix}`;
         fsBtn.classList.add('muta-on');
       } else if (semanticMutaOn) {
-        btn.textContent = `🔗 معنایی ${toFaNum(semanticPct)}٪${scopeSuffix}`;
+        btn.textContent = `🔗 م ${toFaNum(semanticPct)}٪`;
         btn.classList.add('sem-only-on');
         fsBtn.textContent = `🔗 معنایی ${toFaNum(semanticPct)}٪${scopeSuffix}`;
         fsBtn.classList.add('sem-only-on');
       } else {
-        btn.textContent = scopeSuffix ? `🔗 خودکار${scopeSuffix}` : '🔗 خودکار';
+        btn.textContent = '🔗 خودکار';
         fsBtn.textContent = '🔗';
       }
       updateScopeUI();
@@ -6678,6 +7430,9 @@
       document.getElementById('pctTierDesc').innerHTML = getTierDescription(similarityPct);
       document.querySelectorAll('.pct-btn').forEach(b => {
         b.classList.toggle('active', Number(b.dataset.pct) === similarityPct);
+      });
+      document.querySelectorAll('.pos-filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.posFilter === verbalPosFilter);
       });
       const semDisp = document.getElementById('semPctDisplay');
       const semSl = document.getElementById('semPctSlider');
@@ -7280,23 +8035,29 @@
         || window.innerHeight
         || document.documentElement.clientHeight;
 
+      const tbEl = document.getElementById('mainToolbar');
       const annotBarEl = document.getElementById('annotBar');
       const tasmeeBarEl = document.getElementById('tasmeeBar');
-      const annotH = (annotMode && annotBarEl) ? (annotBarEl.offsetHeight || 38) : 0;
-      const tasmeeH = (tasmeeBarOpen && tasmeeBarEl) ? (tasmeeBarEl.offsetHeight || 64) : 0;
-      const subBarH = annotH + tasmeeH;
+      const qariBarEl = document.getElementById('qariBar');
+      const isPortraitPhoneBar = window.matchMedia?.('(max-width: 620px) and (orientation: portrait)')?.matches;
 
-      let availW, availH;
-      if (isFullscreen) {
-        availW = vpW - 10;
-        availH = vpH - subBarH - 10;
+      let sideBarsW = 0;
+      let topBarsH = 0;
+
+      if (isPortraitPhoneBar) {
+        if (!isFullscreen && tbEl) topBarsH += (tbEl.offsetHeight || 38);
+        if (annotMode && annotBarEl) topBarsH += (annotBarEl.offsetHeight || 38);
+        if (tasmeeBarOpen && tasmeeBarEl) topBarsH += (tasmeeBarEl.offsetHeight || 44);
+        if (qariBarOpen && qariBarEl) topBarsH += (qariBarEl.offsetHeight || 44);
       } else {
-        const toolbarH = document.getElementById('mainToolbar')?.offsetHeight || 42;
-        if (annotBarEl) annotBarEl.style.top = toolbarH + 'px';
-        if (tasmeeBarEl) tasmeeBarEl.style.top = toolbarH + 'px';
-        availW = vpW - 12;
-        availH = vpH - toolbarH - subBarH - 14;
+        if (!isFullscreen && tbEl) sideBarsW += (tbEl.offsetWidth || 74);
+        if (annotMode && annotBarEl) sideBarsW += (annotBarEl.offsetWidth || 72);
+        if (tasmeeBarOpen && tasmeeBarEl) sideBarsW += (tasmeeBarEl.offsetWidth || 102);
+        if (qariBarOpen && qariBarEl) sideBarsW += (qariBarEl.offsetWidth || 102);
       }
+
+      const availW = Math.max(240, vpW - sideBarsW - 10);
+      const availH = Math.max(260, vpH - topBarsH - 8);
 
       // اول حداکثر مقیاس ممکن بر اساس ارتفاع صفحه را می‌سنجیم تا متن قرآن تا حد ممکن بزرگ باشد
       const scaleByH = availH / totalBaseH;
@@ -7460,27 +8221,14 @@
     function handleNativeFsChange() {
       syncNativeFsButton();
       if (!isNativeFullscreen() && isFullscreen) {
-        // خروج از تمام‌صفحه سیستم (مثلاً با Esc یا سوایپ) بدون از بین بردن پایداری ابعاد
-        fitPagesToViewport();
-      } else {
-        fitPagesToViewport();
+        isFullscreen = false;
+        setFsHudOpen(false);
+        document.body.classList.remove('is-fullscreen');
       }
+      fitPagesToViewport();
     }
     document.addEventListener('fullscreenchange', handleNativeFsChange);
     document.addEventListener('webkitfullscreenchange', handleNativeFsChange);
-
-    // فعال‌سازی خودکار تمام‌صفحه واقعی سیستم در اولین لمس/کلیک پس از باز شدن برنامه (به‌خاطر محدودیت امنیتی مرورگرها در لود اولیه)
-    function setupStartupNativeFullscreenHook() {
-      const isAlreadyStandaloneFs = window.matchMedia?.('(display-mode: fullscreen)')?.matches;
-      if (isAlreadyStandaloneFs) return;
-      requestNativeFullscreenSilently();
-      const onFirstInteract = (ev) => {
-        if (!isFullscreen || userExitedFullscreen || isNativeFullscreen()) return;
-        if (ev.target && ev.target.closest && ev.target.closest('#fsBtnExit, #fsHudToggleBtn, input, select, textarea')) return;
-        requestNativeFullscreenSilently().then(() => fitPagesToViewport());
-      };
-      document.addEventListener('pointerdown', onFirstInteract, { once: true, capture: true });
-    }
 
     // ==================== فونت QCF V1 و داده‌های صفحه (با کش دائمی IndexedDB برای سرعت فوری) ====================
     const fontInflight = new Map();
@@ -7910,6 +8658,7 @@
       applyMutashabihatToDOM();
       applyHifzVisibility();
       if (tasmeeBarOpen) tasmeeBuildPageWords(0);
+      requestAnimationFrame(() => renderAllVisibleTopics());
       if (ttPanelOpen) renderTransTafsirDrawer(false);
 
       if (pendingFocusVerse) {
@@ -7990,7 +8739,7 @@
             <path d="M102,19 C109,9.5 121,8.8 138,8.8 L262,8.8 C279,8.8 291,9.5 298,19 C291,28.5 279,29.2 262,29.2 L138,29.2 C121,29.2 109,28.5 102,19 Z"
                   fill="none" stroke="var(--accent)" stroke-opacity="0.32" stroke-width="0.75"/>
           </svg>
-          <span class="surah-header-title">سُورَةُ ${sName}</span>
+          <span class="surah-header-title" style="font-family:'UthmanicHafs','Amiri Quran',serif !important;">سُورَةُ ${sName}</span>
         </div>
       `;
     }
@@ -8049,7 +8798,10 @@
 
         const wordsInLine = linesMap.get(ln);
         const shouldCenter = isOpeningPage || wordsInLine.length <= 3;
-        const fontStyle = useQcf ? `style="font-family: 'QCF_P${page}', 'Amiri Quran', serif;"` : '';
+        const wordFontDecl = useQcf
+          ? `font-family: 'QCF_P${page}', 'UthmanicHafs', 'Amiri Quran', serif !important;`
+          : `font-family: 'UthmanicHafs', 'Amiri Quran', serif !important;`;
+        const fontStyle = `style="${wordFontDecl}"`;
         const lineClass = `mushaf-line ${useQcf ? 'qcf-active' : 'unicode-fallback'} ${shouldCenter ? 'centered-line' : ''}`;
 
         const wordsHtml = wordsInLine.map(item => {
@@ -8068,6 +8820,7 @@
           const sajdahMark = (item.charType === 'end' && item.sajdah) ? `<span class="hizb-tag" title="آیه سجده">۩</span>` : '';
 
           return `<span class="${classes.join(' ')}"
+            style="${wordFontDecl}"
             data-word-id="${item.wordId}"
             data-verse-key="${item.verseKey}"
             data-pos="${item.position}"
@@ -8090,9 +8843,11 @@
             : `${-ANNOT_MARGIN_EXT} 0 ${BASE_PAGE_W + ANNOT_MARGIN_EXT * 2} ${BASE_PAGE_H}`);
 
       pageEl.innerHTML = `
+        <svg class="page-topics-svg" data-topics-page="${page}" viewBox="0 0 ${BASE_PAGE_W} ${BASE_PAGE_H}" preserveAspectRatio="none"></svg>
         <div class="page-lines ${isOpeningPage ? 'opening-page' : ''} ${surahHeaderCount >= 2 ? 'multi-surah' : ''}">
           ${linesHtml}
         </div>
+        <div class="topic-margin-layer" data-topic-margin-page="${page}"></div>
         <svg class="page-annot-svg" data-annot-page="${page}" viewBox="${annotVb}" preserveAspectRatio="none"></svg>
       `;
       bindPageAnnotSvg(pageEl.querySelector('.page-annot-svg'), page);
@@ -8100,7 +8855,7 @@
       // انتقال تمام اطلاعات صفحه و شماره صفحه به کادر بیرونی و خالی کنار همان صفحه
       const railEl = document.querySelector(`.page-outer-rail[data-rail-page="${page}"]`);
       if (railEl) {
-        const surahBlocks = surahIdsOnPage.map(id => `<div class="rail-surah">سورة ${SURAH_MAP.get(id)?.name || id}</div>`).join('');
+        const surahBlocks = surahIdsOnPage.map(id => `<div class="rail-surah" style="font-family:'UthmanicHafs','Amiri Quran',serif !important;">سورة ${SURAH_MAP.get(id)?.name || id}</div>`).join('');
         railEl.innerHTML = `
           <div class="rail-top">
             ${surahBlocks}
@@ -8120,6 +8875,7 @@
             </div>
           </div>
           <div class="rail-bottom">
+            <button class="rail-review-btn ${getPageReviewCount(page) > 0 ? 'reviewed' : ''}" data-rev-page="${page}" onclick="incrementPageReview(${page})" title="${getPageReviewTooltip(page)}">${getPageReviewCount(page) > 0 ? '✓ ' + toFaNum(getPageReviewCount(page)) : '+ مرور'}</button>
             <button class="page-bm-btn ${isBookmarked ? 'is-bm' : ''}" onclick="togglePageBookmark(${page})" title="${isBookmarked ? 'برداشتن نشانک صفحه' : 'نشانه‌گذاری این صفحه'}">
               ${isBookmarked ? '★' : '☆'}
             </button>
@@ -8265,6 +9021,11 @@
 
       const type = el.dataset.type;
       const verseKey = el.dataset.verseKey;
+
+      if (topicPickState.active && verseKey) {
+        handleTopicVisualPickVerse(verseKey);
+        return;
+      }
 
       if (tasmeeBarOpen && type === 'word') {
         tasmeeJumpCursorToElement(el);
@@ -8422,12 +9183,22 @@
 
       target.classList.add('open');
       const rect = anchorEl.getBoundingClientRect();
-      const mW = target.offsetWidth || 330;
+      const mW = target.offsetWidth || 335;
       const mH = target.offsetHeight || 320;
-      let left = rect.left + (rect.width / 2) - (mW / 2);
-      let top = rect.bottom + 8;
+      const inRightSidebar = Boolean(anchorEl.closest('#mainToolbar'))
+        && !(window.matchMedia?.('(max-width: 620px) and (orientation: portrait)')?.matches);
+
+      let left, top;
+      if (inRightSidebar) {
+        left = rect.left - mW - 10;
+        top = rect.top - 8;
+      } else {
+        left = rect.left + (rect.width / 2) - (mW / 2);
+        top = rect.bottom + 8;
+      }
       if (left < 10) left = 10;
       if (left + mW > window.innerWidth - 10) left = window.innerWidth - mW - 10;
+      if (top < 10) top = 10;
       if (top + mH > window.innerHeight - 10) top = Math.max(10, window.innerHeight - mH - 10);
       target.style.left = left + 'px';
       target.style.top = top + 'px';
@@ -8760,12 +9531,16 @@
 
         const wordsInLine = linesMap.get(ln);
         const shouldCenter = isOpeningPage || wordsInLine.length <= 3;
-        const fontStyle = useQcf ? `style="font-family: 'QCF_P${page}', 'UthmanicHafs', serif;"` : '';
+        const wordFontDecl = useQcf
+          ? `font-family: 'QCF_P${page}', 'UthmanicHafs', 'Amiri Quran', serif !important;`
+          : `font-family: 'UthmanicHafs', 'Amiri Quran', serif !important;`;
+        const fontStyle = `style="${wordFontDecl}"`;
         const lineClass = `mushaf-line ${useQcf ? 'qcf-active' : 'unicode-fallback'} ${shouldCenter ? 'centered-line' : ''}`;
 
         const wordsHtml = wordsInLine.map(item => {
           const displayText = useQcf ? item.codeV1 : (item.charType === 'end' ? `﴿${toFaNum(item.ayahNum)}﴾` : item.textUthmani);
           return `<span class="mini-word"
+            style="${wordFontDecl}"
             data-verse-key="${item.verseKey}"
             data-pos="${item.position}"
             data-type="${item.charType}"
@@ -9097,6 +9872,9 @@
       document.getElementById('ayahDrawer').classList.remove('open');
       document.getElementById('myMutaDrawer').classList.remove('open');
       document.getElementById('colorSettingsDrawer')?.classList.remove('open');
+      document.getElementById('searchDrawer')?.classList.remove('open');
+      document.getElementById('topicsDrawer')?.classList.remove('open');
+      document.getElementById('reviewDrawer')?.classList.remove('open');
       currentDrawerVerseKey = null;
       currentDrawerWordEl = null;
     }
@@ -10073,73 +10851,168 @@
       showToast('فایل پشتیبان JSON دانلود شد.');
     }
 
+    let pendingImportPayload = null;
+
+    function closeImportChoiceModal() {
+      document.getElementById('importChoiceModal')?.classList.remove('open');
+      pendingImportPayload = null;
+    }
+
+    function applyParsedBackup(parsed, mode) {
+      if (!parsed || typeof parsed !== 'object') return;
+      const isMerge = (mode === 'merge');
+
+      if (isMerge) {
+        // ادغام هوشمند بدون حذف اطلاعات فعلی دستگاه
+        const mergedHighlights = { ...(userData.highlights || {}), ...(parsed.highlights || {}) };
+        const mergedNotes = { ...(userData.notes || {}) };
+        for (const [vk, txt] of Object.entries(parsed.notes || {})) {
+          const cur = (mergedNotes[vk] || '').trim();
+          const inc = String(txt || '').trim();
+          if (!inc) continue;
+          if (!cur) mergedNotes[vk] = inc;
+          else if (!cur.includes(inc)) mergedNotes[vk] = cur + '\n---\n' + inc;
+        }
+
+        const mergedLinks = Array.isArray(userData.links) ? [...userData.links] : [];
+        const hasLink = (a, b) => mergedLinks.some(l => (l.a === a && l.b === b) || (l.a === b && l.b === a));
+        for (const lnk of (Array.isArray(parsed.links) ? parsed.links : [])) {
+          if (lnk && lnk.a && lnk.b && !hasLink(lnk.a, lnk.b)) mergedLinks.push(lnk);
+        }
+
+        const mergedDrawings = { ...(userData.drawings || {}) };
+        for (const [pg, arr] of Object.entries(parsed.drawings || {})) {
+          if (!Array.isArray(arr)) continue;
+          const existing = Array.isArray(mergedDrawings[pg]) ? [...mergedDrawings[pg]] : [];
+          const ids = new Set(existing.map(it => it.id));
+          for (const it of arr) {
+            if (it && (!it.id || !ids.has(it.id))) existing.push(it);
+          }
+          mergedDrawings[pg] = existing;
+        }
+
+        const mergedTopics = Array.isArray(userData.topics) ? [...userData.topics] : [];
+        const topicIds = new Set(mergedTopics.map(t => t.id));
+        for (const t of (Array.isArray(parsed.topics) ? parsed.topics : [])) {
+          if (t && (!t.id || !topicIds.has(t.id))) mergedTopics.push(t);
+        }
+
+        const mergedRev = { ...(userData.reviewStats || {}) };
+        for (const [pg, st] of Object.entries(parsed.reviewStats || {})) {
+          if (!st || typeof st !== 'object') continue;
+          const cur = mergedRev[pg];
+          if (!cur) {
+            mergedRev[pg] = { count: Number(st.count) || 0, lastTs: Number(st.lastTs) || 0, tasmeeErrs: Number(st.tasmeeErrs) || 0 };
+          } else {
+            mergedRev[pg] = {
+              count: Math.max(Number(cur.count) || 0, Number(st.count) || 0),
+              lastTs: Math.max(Number(cur.lastTs) || 0, Number(st.lastTs) || 0),
+              tasmeeErrs: Math.max(Number(cur.tasmeeErrs) || 0, Number(st.tasmeeErrs) || 0)
+            };
+          }
+        }
+
+        userData.highlights = mergedHighlights;
+        userData.notes = mergedNotes;
+        userData.links = mergedLinks;
+        userData.drawings = mergedDrawings;
+        userData.topics = mergedTopics;
+        userData.reviewStats = mergedRev;
+        if (!userData.bookmark && parsed.bookmark) userData.bookmark = parsed.bookmark;
+      } else {
+        userData = {
+          ...userData,
+          highlights: parsed.highlights || {},
+          notes: parsed.notes || {},
+          links: Array.isArray(parsed.links) ? parsed.links : [],
+          drawings: (parsed.drawings && typeof parsed.drawings === 'object') ? parsed.drawings : {},
+          topics: Array.isArray(parsed.topics) ? parsed.topics : [],
+          topicsVisible: parsed.topicsVisible !== undefined ? Boolean(parsed.topicsVisible) : true,
+          reviewStats: (parsed.reviewStats && typeof parsed.reviewStats === 'object') ? parsed.reviewStats : {},
+          annotVisible: parsed.annotVisible !== undefined ? Boolean(parsed.annotVisible) : true,
+          hiddenMuta: {},
+          bookmark: parsed.bookmark || null,
+          theme: parsed.theme || userData.theme,
+          paperWarmth: parsed.paperWarmth !== undefined ? Number(parsed.paperWarmth) : userData.paperWarmth,
+          paperCustomHex: typeof parsed.paperCustomHex === 'string' ? parsed.paperCustomHex : userData.paperCustomHex,
+          customColors: (parsed.customColors && typeof parsed.customColors === 'object') ? parsed.customColors : userData.customColors,
+          popupBorderWidth: parsed.popupBorderWidth !== undefined ? Math.max(0, Math.min(12, Number(parsed.popupBorderWidth))) : userData.popupBorderWidth,
+          mutaScope: parsed.mutaScope ? normalizeMutaScope(parsed.mutaScope) : userData.mutaScope,
+          myMutaOn: parsed.myMutaOn !== undefined ? Boolean(parsed.myMutaOn) : userData.myMutaOn,
+          verbalMutaOn: parsed.verbalMutaOn !== undefined ? Boolean(parsed.verbalMutaOn) : userData.verbalMutaOn,
+          semanticMutaOn: parsed.semanticMutaOn !== undefined ? Boolean(parsed.semanticMutaOn) : userData.semanticMutaOn,
+          hoverPreviewOn: parsed.hoverPreviewOn !== undefined ? Boolean(parsed.hoverPreviewOn) : userData.hoverPreviewOn,
+          verbalPosFilter: ['all','start','end','edges'].includes(parsed.verbalPosFilter) ? parsed.verbalPosFilter : userData.verbalPosFilter,
+          similarityPct: parsed.similarityPct !== undefined
+            ? (parsed.verbalScaleV36
+                ? Math.max(10, Math.min(100, Math.round(Number(parsed.similarityPct) / 10) * 10))
+                : (Number(parsed.similarityPct) >= 95 ? 40 : (Number(parsed.similarityPct) >= 85 ? 30 : 20)))
+            : userData.similarityPct,
+          verbalScaleV36: true,
+          semanticPct: parsed.semanticPct !== undefined ? Math.max(40, Math.min(100, Number(parsed.semanticPct))) : userData.semanticPct,
+          faTranslator: parsed.faTranslator || userData.faTranslator || 'makarem',
+          ttViewMode: parsed.ttViewMode || userData.ttViewMode || 'page',
+          semShowFa: parsed.semShowFa !== undefined ? Boolean(parsed.semShowFa) : userData.semShowFa,
+          semShowFaV22: true,
+          recSpeed: parsed.recSpeed !== undefined ? Number(parsed.recSpeed) : userData.recSpeed,
+          recQuality: parsed.recQuality !== undefined ? Number(parsed.recQuality) : userData.recQuality,
+          recNoiseCancel: parsed.recNoiseCancel !== undefined ? Boolean(parsed.recNoiseCancel) : userData.recNoiseCancel,
+          qariSpeed: parsed.qariSpeed !== undefined ? Number(parsed.qariSpeed) : userData.qariSpeed,
+          hifzConfig: parsed.hifzConfig || userData.hifzConfig
+        };
+        mutaScope = normalizeMutaScope(userData.mutaScope);
+        myMutaOn = Boolean(userData.myMutaOn);
+        verbalMutaOn = Boolean(userData.verbalMutaOn);
+        semanticMutaOn = Boolean(userData.semanticMutaOn);
+        hoverPreviewOn = Boolean(userData.hoverPreviewOn);
+        verbalPosFilter = userData.verbalPosFilter || 'all';
+        similarityPct = Number(userData.similarityPct) || 20;
+        semanticPct = Number(userData.semanticPct) || 65;
+        faTranslator = userData.faTranslator || 'makarem';
+        semShowFa = Boolean(userData.semShowFa);
+        if (userData.hifzConfig) hifzConfig = { ...hifzConfig, ...userData.hifzConfig, gradual: false };
+        setRecSpeed(userData.recSpeed || 1.0, false);
+        setQariSpeed(userData.qariSpeed || 1.0, false);
+        recQuality = Number(userData.recQuality) || 192000;
+        recNoiseCancel = Boolean(userData.recNoiseCancel);
+        if (document.getElementById('recQualitySelect')) document.getElementById('recQualitySelect').value = String(recQuality);
+        if (document.getElementById('recNoiseToggle')) document.getElementById('recNoiseToggle').checked = recNoiseCancel;
+        document.getElementById('themeSelect').value = userData.theme || 'paper';
+      }
+
+      saveUserData();
+      verbalCache.clear();
+      semanticCache.clear();
+      applyThemeAndPaperColor();
+      updateHifzMenuUI();
+      updateRecStorageInfo();
+      updateAnnotUI();
+      updateTopicsVisibilityUI();
+      resolveMutaScopeBounds(true);
+      renderSpread();
+      closeImportChoiceModal();
+      showToast(isMerge ? 'اطلاعات فایل پشتیبان با داده‌های فعلی ادغام شد.' : 'پشتیبان به‌طور کامل جایگزین و بازیابی شد.');
+    }
+
     function importBackup(file) {
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
           if (typeof parsed !== 'object' || !parsed) throw new Error();
-          userData = {
-            ...userData,
-            highlights: parsed.highlights || {},
-            notes: parsed.notes || {},
-            links: Array.isArray(parsed.links) ? parsed.links : [],
-            drawings: (parsed.drawings && typeof parsed.drawings === 'object') ? parsed.drawings : (userData.drawings || {}),
-            annotVisible: parsed.annotVisible !== undefined ? Boolean(parsed.annotVisible) : (userData.annotVisible !== false),
-            hiddenMuta: {},
-            bookmark: parsed.bookmark || null,
-            theme: parsed.theme || userData.theme,
-            paperWarmth: parsed.paperWarmth !== undefined ? Number(parsed.paperWarmth) : userData.paperWarmth,
-            paperCustomHex: typeof parsed.paperCustomHex === 'string' ? parsed.paperCustomHex : userData.paperCustomHex,
-            customColors: (parsed.customColors && typeof parsed.customColors === 'object') ? parsed.customColors : userData.customColors,
-            popupBorderWidth: parsed.popupBorderWidth !== undefined ? Math.max(0, Math.min(12, Number(parsed.popupBorderWidth))) : userData.popupBorderWidth,
-            mutaScope: parsed.mutaScope ? normalizeMutaScope(parsed.mutaScope) : userData.mutaScope,
-            myMutaOn: parsed.myMutaOn !== undefined ? Boolean(parsed.myMutaOn) : userData.myMutaOn,
-            verbalMutaOn: parsed.verbalMutaOn !== undefined ? Boolean(parsed.verbalMutaOn) : userData.verbalMutaOn,
-            semanticMutaOn: parsed.semanticMutaOn !== undefined ? Boolean(parsed.semanticMutaOn) : userData.semanticMutaOn,
-            hoverPreviewOn: parsed.hoverPreviewOn !== undefined ? Boolean(parsed.hoverPreviewOn) : userData.hoverPreviewOn,
-            similarityPct: parsed.similarityPct !== undefined
-              ? (parsed.verbalScaleV36
-                  ? Math.max(10, Math.min(100, Math.round(Number(parsed.similarityPct) / 10) * 10))
-                  : (Number(parsed.similarityPct) >= 95 ? 40 : (Number(parsed.similarityPct) >= 85 ? 30 : 20)))
-              : userData.similarityPct,
-            verbalScaleV36: true,
-            semanticPct: parsed.semanticPct !== undefined ? Math.max(40, Math.min(100, Number(parsed.semanticPct))) : userData.semanticPct,
-            faTranslator: parsed.faTranslator || userData.faTranslator || 'makarem',
-            ttViewMode: parsed.ttViewMode || userData.ttViewMode || 'page',
-            semShowFa: parsed.semShowFa !== undefined ? Boolean(parsed.semShowFa) : userData.semShowFa,
-            semShowFaV22: true,
-            recSpeed: parsed.recSpeed !== undefined ? Number(parsed.recSpeed) : userData.recSpeed,
-            recQuality: parsed.recQuality !== undefined ? Number(parsed.recQuality) : userData.recQuality,
-            recNoiseCancel: parsed.recNoiseCancel !== undefined ? Boolean(parsed.recNoiseCancel) : userData.recNoiseCancel,
-            hifzConfig: parsed.hifzConfig || userData.hifzConfig
-          };
-          mutaScope = normalizeMutaScope(userData.mutaScope);
-          myMutaOn = Boolean(userData.myMutaOn);
-          verbalMutaOn = Boolean(userData.verbalMutaOn);
-          semanticMutaOn = Boolean(userData.semanticMutaOn);
-          hoverPreviewOn = Boolean(userData.hoverPreviewOn);
-          similarityPct = Number(userData.similarityPct) || 80;
-          semanticPct = Number(userData.semanticPct) || 65;
-          faTranslator = userData.faTranslator || 'makarem';
-          semShowFa = Boolean(userData.semShowFa);
-          if (userData.hifzConfig) hifzConfig = { ...hifzConfig, ...userData.hifzConfig, gradual: false };
-          setRecSpeed(userData.recSpeed || 1.0, false);
-          recQuality = Number(userData.recQuality) || 192000;
-          recNoiseCancel = Boolean(userData.recNoiseCancel);
-          if (document.getElementById('recQualitySelect')) document.getElementById('recQualitySelect').value = String(recQuality);
-          if (document.getElementById('recNoiseToggle')) document.getElementById('recNoiseToggle').checked = recNoiseCancel;
-          document.getElementById('themeSelect').value = userData.theme || 'paper';
-          saveUserData();
-          verbalCache.clear();
-          semanticCache.clear();
-          applyThemeAndPaperColor();
-          updateHifzMenuUI();
-          updateRecStorageInfo();
-          updateAnnotUI();
-          resolveMutaScopeBounds(true);
-          renderSpread();
-          showToast('پشتیبان با موفقیت بازیابی شد.');
+          pendingImportPayload = parsed;
+          const hlCnt = Object.keys(parsed.highlights || {}).length;
+          const noteCnt = Object.keys(parsed.notes || {}).length;
+          const linkCnt = Array.isArray(parsed.links) ? parsed.links.length : 0;
+          const drawCnt = Object.values(parsed.drawings || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+          const topicCnt = Array.isArray(parsed.topics) ? parsed.topics.length : 0;
+          const revCnt = Object.keys(parsed.reviewStats || {}).length;
+
+          const sumEl = document.getElementById('importChoiceSummary');
+          if (sumEl) {
+            sumEl.innerHTML = `محتویات فایل انتخابی:<br/>• هایلایت: <b>${toFaNum(hlCnt)}</b> · یادداشت: <b>${toFaNum(noteCnt)}</b> · لینک: <b>${toFaNum(linkCnt)}</b><br/>• ترسیم: <b>${toFaNum(drawCnt)}</b> · موضوع: <b>${toFaNum(topicCnt)}</b> · صفحات مرور: <b>${toFaNum(revCnt)}</b>`;
+          }
+          document.getElementById('importChoiceModal')?.classList.add('open');
         } catch (e) {
           showToast('فایل انتخاب‌شده معتبر نیست.');
         }
@@ -10796,6 +11669,8 @@
     let annotWidth = 3;
     let annotFill = false;
     let annotSelected = null; // { page, id }
+    let smartHlLastTap = { page: 0, verseKey: '', time: 0 };
+    let smartHlLastTapId = '';
     let annotDragState = null; // active drawing / moving / dragging tip / erasing
     let annotTextPending = null; // { mode: 'new'|'edit', page, item }
     const annotUndoStacks = new Map(); // page -> Array<JSONString>
@@ -11003,6 +11878,7 @@
           const entry = {
             idx: words.length,
             lineIdx,
+            verseKey: wEl.dataset.verseKey || '',
             x1: Math.round(x1 * 10) / 10,
             x2: Math.round(x2 * 10) / 10,
             y1: Math.round(y1 * 10) / 10,
@@ -11632,6 +12508,45 @@
           const pageEl = svgEl.closest('.mushaf-page');
           const smartCache = collectPageSmartWords(pageEl, svgEl);
           const anchorIdx = findSmartWordAtPoint(pt, smartCache, false);
+
+          // دوبار لمس / دوبار کلیک روی هر کلمه با ماژیک هوشمند => هایلایت یکدست کل همان آیه (#9)
+          const nowMs = Date.now();
+          const hitWord = anchorIdx >= 0 ? smartCache.words[anchorIdx] : null;
+          if (hitWord && hitWord.verseKey
+              && smartHlLastTap.page === page
+              && smartHlLastTap.verseKey === hitWord.verseKey
+              && (nowMs - smartHlLastTap.time) <= 380) {
+            smartHlLastTap = { page: 0, verseKey: '', time: 0, lastId: '' };
+            const ayahWords = smartCache.words.filter(w => w.verseKey === hitWord.verseKey);
+            if (ayahWords.length) {
+              const firstIdx = ayahWords[0].idx;
+              const lastIdx = ayahWords[ayahWords.length - 1].idx;
+              const fullRects = buildSmartHighlightRects(smartCache, firstIdx, lastIdx);
+              if (fullRects.length) {
+                const list = getPageDrawings(page);
+                // اگر لمس اول یک هایلایت تک‌کلمه‌ای روی همین آیه ساخته بود، همان را جایگزین کل آیه کن
+                if (smartHlLastTapId) {
+                  const prevIdx = list.findIndex(it => it.id === smartHlLastTapId);
+                  if (prevIdx !== -1) list.splice(prevIdx, 1);
+                }
+                pushAnnotUndo(page);
+                list.push({
+                  id: makeAnnotId(),
+                  type: 'smart_hl',
+                  rects: fullRects,
+                  color: annotColor,
+                  opacity: 0.34
+                });
+                smartHlLastTapId = '';
+                saveUserData();
+                renderPageAnnotations(page);
+                updateAnnotUI();
+                showToast('کل آیه با ماژیک هوشمند هایلایت شد.');
+                return;
+              }
+            }
+          }
+
           draft = {
             id: makeAnnotId(),
             type: 'smart_hl',
@@ -11639,6 +12554,13 @@
             color: annotColor,
             opacity: 0.34
           };
+          if (hitWord && hitWord.verseKey) {
+            smartHlLastTap = { page, verseKey: hitWord.verseKey, time: nowMs };
+            smartHlLastTapId = draft.id;
+          } else {
+            smartHlLastTap = { page: 0, verseKey: '', time: 0 };
+            smartHlLastTapId = '';
+          }
           annotSelected = null;
           annotDragState = {
             mode: 'draw',
@@ -11879,6 +12801,7 @@
       if (annotMode) {
         if (recBarOpen) { recBarOpen = false; updateRecUI(); }
         if (tasmeeBarOpen) setTasmeeOpen(false);
+        if (qariBarOpen) setQariBarOpen(false);
         closeAllMenus();
         closePopover();
         if (userData.annotVisible === false) {
@@ -12321,21 +13244,12 @@
       tasmeeSetStatus(`نقطه شروع روی کلمه «${wordEl.dataset.text || ''}» تنظیم شد — آماده شنیدن قرائت.`);
     }
 
-    function tasmeeSetStatus(msg) {
-      const el = document.getElementById('tasmeeStatusText');
-      if (el) el.textContent = msg;
+    function tasmeeSetStatus(msg, isError = false) {
+      if (isError && msg) showToast(msg);
     }
 
     function tasmeeShowHeard(text) {
-      const pill = document.getElementById('tasmeeHeardPill');
-      if (!pill) return;
-      const clean = String(text || '').trim();
-      if (!clean) {
-        pill.style.display = 'none';
-        return;
-      }
-      pill.style.display = 'inline-block';
-      pill.textContent = `شنیده شد: «${clean}»`;
+      // به درخواست کاربر، عبارات شنیده‌شده نمایش داده نمی‌شوند
     }
 
     function tasmeeShowAlert(msg) {
@@ -12394,7 +13308,10 @@
 
     function tasmeeCheckPageComplete() {
       if (!tasmeeWords.length || tasmeeCursor < tasmeeWords.length) return;
-      tasmeeSetStatus('آفرین! قرائت این صفحه کامل شد.');
+      for (const p of getVisiblePages()) {
+        incrementPageReview(p, true, tasmeeErrCnt);
+      }
+      showToast('آفرین! قرائت این صفحه کامل شد و در آمار مرور ثبت گردید.');
       if (tasmeeAutoPage && tasmeeListening) {
         clearTimeout(tasmeeAutoPageTimer);
         tasmeeAutoPageTimer = setTimeout(() => {
@@ -12781,6 +13698,7 @@
       if (tasmeeBarOpen) {
         if (annotMode) setAnnotMode(false);
         if (recBarOpen) { recBarOpen = false; updateRecUI(); }
+        if (qariBarOpen) setQariBarOpen(false);
         closeAllMenus();
         closePopover();
         tasmeeBuildPageWords(0);
@@ -12844,6 +13762,1216 @@
         tasmeeHideAlert();
         tasmeeSetStatus('از ابتدای صفحه آماده شنیدن قرائت هستید.');
       });
+    }
+
+    // ==================== فیلتر جایگاه متشابه در آیه (#7: ابتدا / انتها) ====================
+    window.setVerbalPosFilter = function(mode) {
+      if (!['all', 'start', 'end', 'edges'].includes(mode)) return;
+      verbalPosFilter = mode;
+      saveUserData();
+      verbalCache.clear();
+      updateMutaUI();
+      if (corpusLoaded && verbalMutaOn) applyMutashabihatToDOM();
+      if (currentDrawerVerseKey && document.getElementById('ayahDrawer')?.classList.contains('open')) {
+        renderVerbalTab(currentDrawerVerseKey, null);
+      }
+    };
+
+    // ==================== به‌روزرسانی یک‌کلیکی نسخه برنامه (#10) ====================
+    window.forceUpdateAppVersion = async function() {
+      if (!navigator.onLine) {
+        showToast('برای بررسی نسخه جدید، ابتدا اینترنت را وصل کنید.');
+        return;
+      }
+      showToast('در حال پاکسازی کش نسخه قبلی و دریافت آخرین نسخه...');
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(
+            keys.filter(k => k.startsWith('mushaf-hifz-1405-shell-')).map(k => caches.delete(k))
+          );
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {}
+      const cleanUrl = location.origin + location.pathname + '?u=' + Date.now();
+      location.replace(cleanUrl);
+    };
+
+    // ==================== شمارنده تکرار و تاریخچه مرور صفحات (#3) ====================
+    function formatShamsiDate(ts) {
+      if (!ts) return '—';
+      try {
+        return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts));
+      } catch (e) {
+        return new Date(ts).toLocaleDateString();
+      }
+    }
+
+    function getPageReviewCount(page) {
+      return Number(userData.reviewStats?.[String(page)]?.count) || 0;
+    }
+
+    function getPageReviewTooltip(page) {
+      const rec = userData.reviewStats?.[String(page)];
+      if (!rec || !rec.count) return 'ثبت یک بار مرور برای این صفحه';
+      return `تعداد مرور: ${toFaNum(rec.count)} بار | آخرین مرور: ${formatShamsiDate(rec.lastTs)} (کلیک برای +۱)`;
+    }
+
+    window.incrementPageReview = function(page, silent = false, addTasmeeErrs = 0) {
+      page = clampPage(page);
+      if (!userData.reviewStats || typeof userData.reviewStats !== 'object') userData.reviewStats = {};
+      const key = String(page);
+      const cur = userData.reviewStats[key] || { count: 0, lastTs: 0, tasmeeErrs: 0 };
+      cur.count = (Number(cur.count) || 0) + 1;
+      cur.lastTs = Date.now();
+      if (addTasmeeErrs > 0) cur.tasmeeErrs = (Number(cur.tasmeeErrs) || 0) + addTasmeeErrs;
+      userData.reviewStats[key] = cur;
+      saveUserData();
+
+      const btn = document.querySelector(`.rail-review-btn[data-rev-page="${page}"]`);
+      if (btn) {
+        btn.classList.add('reviewed');
+        btn.textContent = '✓ ' + toFaNum(cur.count);
+        btn.title = getPageReviewTooltip(page);
+      }
+      if (document.getElementById('reviewDrawer')?.classList.contains('open')) {
+        renderReviewDrawer();
+      }
+      if (!silent) showToast(`مرور صفحه ${toFaNum(page)} ثبت شد (${toFaNum(cur.count)} بار).`);
+    };
+
+    window.adjustPageReview = function(page, delta) {
+      page = clampPage(page);
+      if (!userData.reviewStats) userData.reviewStats = {};
+      const key = String(page);
+      const cur = userData.reviewStats[key] || { count: 0, lastTs: 0, tasmeeErrs: 0 };
+      cur.count = Math.max(0, (Number(cur.count) || 0) + delta);
+      if (delta > 0) cur.lastTs = Date.now();
+      if (cur.count === 0 && !cur.tasmeeErrs) delete userData.reviewStats[key];
+      else userData.reviewStats[key] = cur;
+      saveUserData();
+
+      const btn = document.querySelector(`.rail-review-btn[data-rev-page="${page}"]`);
+      if (btn) {
+        btn.classList.toggle('reviewed', cur.count > 0);
+        btn.textContent = cur.count > 0 ? ('✓ ' + toFaNum(cur.count)) : '+ مرور';
+        btn.title = getPageReviewTooltip(page);
+      }
+      renderReviewDrawer();
+    };
+
+    window.recordCurrentSpreadReview = function() {
+      const vis = getVisiblePages();
+      vis.forEach(p => incrementPageReview(p, true));
+      renderReviewDrawer();
+      showToast(`مرور صفحه ${vis.map(toFaNum).join(' و ')} ثبت شد.`);
+    };
+
+    function openReviewDrawer() {
+      closeAllMenus();
+      closePopover();
+      closeAllDrawers();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('reviewDrawer').classList.add('open');
+      renderReviewDrawer();
+    }
+
+    function renderReviewDrawer() {
+      const stats = userData.reviewStats || {};
+      const entries = Object.entries(stats)
+        .map(([pStr, st]) => ({ page: Number(pStr), count: Number(st?.count) || 0, lastTs: Number(st?.lastTs) || 0, tasmeeErrs: Number(st?.tasmeeErrs) || 0 }))
+        .filter(e => e.page >= 1 && e.page <= MAX_PAGE && (e.count > 0 || e.tasmeeErrs > 0));
+
+      const reviewedPagesCnt = entries.filter(e => e.count > 0).length;
+      const totalReviews = entries.reduce((s, e) => s + e.count, 0);
+      const todayKey = formatShamsiDate(Date.now());
+      const todayCnt = entries.filter(e => e.lastTs && formatShamsiDate(e.lastTs) === todayKey).length;
+
+      document.getElementById('revKpiPages').textContent = toFaNum(reviewedPagesCnt);
+      document.getElementById('revKpiTotal').textContent = toFaNum(totalReviews);
+      document.getElementById('revKpiToday').textContent = toFaNum(todayCnt);
+
+      // شمارش هایلایت‌های قرمز هر صفحه (بر اساس آیات دارای هایلایت قرمز)
+      const redByPage = new Map();
+      for (const [wId, col] of Object.entries(userData.highlights || {})) {
+        if (col !== 'red') continue;
+        const parts = wId.split(':');
+        const vk = `${parts[0]}:${parts[1]}`;
+        const pg = verseTextCache.get(vk)?.page || resolveVersePageFromBounds(vk) || SURAH_MAP.get(Number(parts[0]))?.page;
+        if (pg) redByPage.set(pg, (redByPage.get(pg) || 0) + 1);
+      }
+
+      // محاسبه اولویت صفحات نیازمند مرور
+      const needMap = new Map();
+      const now = Date.now();
+      const dayMs = 86400000;
+      for (const e of entries) {
+        const daysAgo = e.lastTs ? Math.floor((now - e.lastTs) / dayMs) : 30;
+        const redCnt = redByPage.get(e.page) || 0;
+        const priority = (e.tasmeeErrs * 4) + (redCnt * 3) + Math.min(30, daysAgo * 1.2) - Math.min(10, e.count * 0.6);
+        needMap.set(e.page, { page: e.page, count: e.count, lastTs: e.lastTs, tasmeeErrs: e.tasmeeErrs, redCnt, daysAgo, priority });
+      }
+      for (const [pg, redCnt] of redByPage.entries()) {
+        if (!needMap.has(pg)) {
+          needMap.set(pg, { page: pg, count: 0, lastTs: 0, tasmeeErrs: 0, redCnt, daysAgo: 99, priority: redCnt * 4 + 12 });
+        }
+      }
+
+      const needs = Array.from(needMap.values())
+        .filter(n => n.redCnt > 0 || n.tasmeeErrs > 0 || n.daysAgo >= 3)
+        .sort((a, b) => b.priority - a.priority)
+        .slice(0, 20);
+
+      const needsEl = document.getElementById('reviewNeedsList');
+      if (!needs.length) {
+        needsEl.innerHTML = `<div style="font-size:11.5px; color:var(--text-muted); text-align:center; padding:8px;">صفحه‌ای با خطای حفظی یا مرور عقب‌افتاده ثبت نشده است.</div>`;
+      } else {
+        needsEl.innerHTML = needs.map(n => {
+          const tags = [];
+          if (n.redCnt) tags.push(`${toFaNum(n.redCnt)} هایلایت قرمز`);
+          if (n.tasmeeErrs) tags.push(`${toFaNum(n.tasmeeErrs)} خطای تسمیع`);
+          if (n.lastTs && n.daysAgo >= 3) tags.push(`${toFaNum(n.daysAgo)} روز پیش`);
+          const sId = getCurrentSurahIdForPage(n.page);
+          const sName = SURAH_MAP.get(sId)?.name || '';
+          return `
+            <div class="link-card" style="padding:6px 8px;">
+              <div class="link-card-head">
+                <div class="link-meta-left">
+                  <span class="link-meta-surah">صفحه ${toFaNum(n.page)} (${sName})</span>
+                  <span>·</span>
+                  <span style="color:#dc2626; font-weight:600;">${tags.join(' · ')}</span>
+                </div>
+                <div class="link-inline-actions">
+                  <button class="mini-act-btn" title="ثبت مرور +۱" onclick="adjustPageReview(${n.page}, 1)">+۱</button>
+                  <button class="mini-act-btn jump-btn" title="رفتن به صفحه" onclick="currentPage=${n.page}; closeAllDrawers(); renderSpread();">↗</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const hist = entries.filter(e => e.count > 0).sort((a, b) => b.lastTs - a.lastTs).slice(0, 40);
+      const histEl = document.getElementById('reviewHistoryList');
+      if (!hist.length) {
+        histEl.innerHTML = `<div style="font-size:11.5px; color:var(--text-muted); text-align:center; padding:10px;">هنوز مروری ثبت نشده است. با دکمه «+ مرور» کنار هر صفحه یا پایان تسمیع ثبت می‌شود.</div>`;
+      } else {
+        histEl.innerHTML = hist.map(e => {
+          const sId = getCurrentSurahIdForPage(e.page);
+          const sName = SURAH_MAP.get(sId)?.name || '';
+          return `
+            <div class="link-card" style="padding:6px 8px;">
+              <div class="link-card-head">
+                <div class="link-meta-left">
+                  <span class="link-meta-surah">صفحه ${toFaNum(e.page)} (${sName})</span>
+                  <span>·</span>
+                  <span>${toFaNum(e.count)} بار</span>
+                  <span>·</span>
+                  <span>${formatShamsiDate(e.lastTs)}</span>
+                </div>
+                <div class="link-inline-actions">
+                  <button class="mini-act-btn" title="افزایش مرور" onclick="adjustPageReview(${e.page}, 1)">+</button>
+                  <button class="mini-act-btn" title="کاهش مرور" onclick="adjustPageReview(${e.page}, -1)">−</button>
+                  <button class="mini-act-btn jump-btn" title="رفتن به صفحه" onclick="currentPage=${e.page}; closeAllDrawers(); renderSpread();">↗</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // ==================== پخش صوت استاد پرهیزکار (سرعت ۱.۰ تا ۳.۰ با گام ۰.۲) (#4) ====================
+    let qariBarOpen = false;
+    let qariPlaying = false;
+    let qariCurrentVk = null;
+    let qariSpeed = Math.max(1.0, Math.min(3.0, Math.round((Number(userData.qariSpeed) || 1.0) * 5) / 5));
+    let qariRepeat = Number(userData.qariRepeat) || 1; // 1, 2, 3, 0(infinity)
+    let qariContinuous = userData.qariContinuous !== undefined ? Boolean(userData.qariContinuous) : true;
+    let qariRepeatDone = 0;
+    let qariSourceAttempt = 0;
+    let qariPreloadAudio = null;
+
+    // جدول تعداد تجمعی آیات برای تبدیل سریع سوره:آیه به شماره جهانی (۱..۶۲۳۶)
+    const SURAH_CUMULATIVE_AYAHS = (() => {
+      const arr = [0];
+      let sum = 0;
+      for (const s of SURAHS) {
+        arr.push(sum);
+        sum += s[2];
+      }
+      return arr;
+    })();
+
+    function getGlobalAyahNumber(sId, aNum) {
+      return (SURAH_CUMULATIVE_AYAHS[sId] || 0) + aNum;
+    }
+
+    function getParhizkarAudioUrls(verseKey) {
+      const [sId, aNum] = String(verseKey || '1:1').split(':').map(Number);
+      const s3 = String(sId).padStart(3, '0');
+      const a3 = String(aNum).padStart(3, '0');
+      const gNum = getGlobalAyahNumber(sId, aNum);
+      return [
+        `https://everyayah.com/data/Parhizgar_48kbps/${s3}${a3}.mp3`,
+        `https://cdn.islamic.network/quran/audio/64/ar.parhizgar/${gNum}.mp3`,
+        `https://cdn.islamic.network/quran/audio/128/ar.parhizgar/${gNum}.mp3`
+      ];
+    }
+
+    function applyQariPlaybackRate() {
+      const audio = document.getElementById('qariAudioEl');
+      if (!audio) return;
+      try {
+        audio.preservesPitch = true;
+        audio.mozPreservesPitch = true;
+        audio.webkitPreservesPitch = true;
+        audio.playbackRate = qariSpeed;
+      } catch (e) {}
+    }
+
+    function setQariSpeed(val, persist = true) {
+      const clamped = Math.max(1.0, Math.min(3.0, Math.round(Number(val) * 5) / 5));
+      qariSpeed = Number.isFinite(clamped) ? clamped : 1.0;
+      applyQariPlaybackRate();
+      const sl = document.getElementById('qariSpeedSlider');
+      const bd = document.getElementById('qariSpeedBadge');
+      if (sl) sl.value = qariSpeed.toFixed(1);
+      if (bd) bd.textContent = `${qariSpeed.toFixed(1)}×`;
+      document.querySelectorAll('.qari-spd-pill').forEach(b => {
+        b.classList.toggle('active', Math.abs(Number(b.dataset.qspd) - qariSpeed) < 0.01);
+      });
+      if (persist) saveUserData();
+    }
+
+    function highlightQariPlayingVerse(vk) {
+      document.querySelectorAll('#spread .q-word.qari-playing').forEach(el => el.classList.remove('qari-playing'));
+      if (!vk) return;
+      document.querySelectorAll(`#spread .q-word[data-verse-key="${vk}"]`).forEach(el => el.classList.add('qari-playing'));
+    }
+
+    function updateQariUI() {
+      const bar = document.getElementById('qariBar');
+      const tbBtn = document.getElementById('btnQariToggle');
+      const fsBtn = document.getElementById('fsBtnQari');
+      const playBtn = document.getElementById('btnQariPlayPause');
+      const scopeBtn = document.getElementById('btnQariScope');
+      const repBtn = document.getElementById('btnQariRepeat');
+      const lbl = document.getElementById('qariAyahLabel');
+
+      if (bar) bar.classList.toggle('open', qariBarOpen);
+      if (tbBtn) {
+        tbBtn.classList.toggle('qari-on', qariBarOpen && !qariPlaying);
+        tbBtn.classList.toggle('qari-playing-btn', qariPlaying);
+        tbBtn.textContent = qariPlaying ? `🔊 ${qariSpeed.toFixed(1)}×` : '🔊 قاری';
+      }
+      if (fsBtn) {
+        fsBtn.classList.toggle('qari-on', qariBarOpen && !qariPlaying);
+        fsBtn.classList.toggle('qari-playing-btn', qariPlaying);
+      }
+      if (playBtn) {
+        playBtn.textContent = qariPlaying ? '⏸ توقف' : '▶ پخش';
+        playBtn.classList.toggle('qari-playing-btn', qariPlaying);
+      }
+      if (scopeBtn) {
+        scopeBtn.classList.toggle('active', qariContinuous);
+        scopeBtn.textContent = qariContinuous ? '📄 پیوسته' : '🔹 تک‌آیه';
+      }
+      if (repBtn) {
+        repBtn.textContent = qariRepeat === 0 ? '🔁 تکرار ∞' : `🔁 تکرار ${toFaNum(qariRepeat)}×`;
+        repBtn.classList.toggle('active', qariRepeat !== 1);
+      }
+      if (lbl) {
+        if (qariCurrentVk) {
+          const [sId, aNum] = qariCurrentVk.split(':').map(Number);
+          lbl.textContent = `${SURAH_MAP.get(sId)?.name || sId} · آیه ${toFaNum(aNum)}`;
+        } else {
+          lbl.textContent = 'آماده پخش صفحه';
+        }
+      }
+    }
+
+    async function playParhizkarVerse(verseKey, resetRepeat = true) {
+      if (!verseKey) return;
+      if (!qariBarOpen) setQariBarOpen(true);
+
+      const audio = document.getElementById('qariAudioEl');
+      if (!audio) return;
+
+      qariCurrentVk = verseKey;
+      if (resetRepeat) qariRepeatDone = 0;
+      qariSourceAttempt = 0;
+
+      // اگر آیه روی صفحه باز فعلی نیست، به صفحه همان آیه برو
+      const onSpread = document.querySelector(`#spread .q-word[data-verse-key="${verseKey}"]`);
+      if (!onSpread) {
+        const info = await fetchSingleVerse(verseKey);
+        if (info && info.page && !getVisiblePages().includes(info.page)) {
+          currentPage = clampPage(info.page);
+          await renderSpread();
+        }
+      }
+
+      highlightQariPlayingVerse(verseKey);
+      const urls = getParhizkarAudioUrls(verseKey);
+      audio.src = urls[0];
+      audio.load();
+      applyQariPlaybackRate();
+
+      // پیش‌بارگذاری آرام آیه بعدی برای پخش بدون مکث
+      const nextVk = getAdjacentVerseKey(verseKey, 1);
+      if (nextVk) {
+        try {
+          if (!qariPreloadAudio) qariPreloadAudio = new Audio();
+          qariPreloadAudio.preload = 'auto';
+          qariPreloadAudio.src = getParhizkarAudioUrls(nextVk)[0];
+        } catch (e) {}
+      }
+
+      try {
+        await audio.play();
+        applyQariPlaybackRate();
+        qariPlaying = true;
+      } catch (err) {
+        qariPlaying = false;
+      }
+      updateQariUI();
+    }
+
+    function stopParhizkarPlayback() {
+      const audio = document.getElementById('qariAudioEl');
+      if (audio) {
+        audio.pause();
+      }
+      qariPlaying = false;
+      highlightQariPlayingVerse(null);
+      updateQariUI();
+    }
+
+    window.setQariBarOpen = function(open) {
+      qariBarOpen = Boolean(open);
+      if (qariBarOpen) {
+        if (annotMode) setAnnotMode(false);
+        if (tasmeeBarOpen) setTasmeeOpen(false);
+        if (recBarOpen) { recBarOpen = false; updateRecUI(); }
+        closeAllMenus();
+        closePopover();
+      } else {
+        stopParhizkarPlayback();
+      }
+      updateQariUI();
+      requestAnimationFrame(() => {
+        fitPagesToViewport();
+        fitMiniSpreadInPopover();
+        renderAllVisibleTopics();
+      });
+    };
+
+    function initQariControls() {
+      setQariSpeed(qariSpeed, false);
+      updateQariUI();
+
+      const toggleQari = () => setQariBarOpen(!qariBarOpen);
+      document.getElementById('btnQariToggle').addEventListener('click', toggleQari);
+      document.getElementById('fsBtnQari').addEventListener('click', () => { toggleQari(); wakeFsHud(); });
+      document.getElementById('btnQariClose').addEventListener('click', () => setQariBarOpen(false));
+
+      document.getElementById('btnPopoverPlayQari').addEventListener('click', () => {
+        if (currentPopoverTarget) {
+          const vk = currentPopoverTarget.verseKey;
+          closePopover();
+          playParhizkarVerse(vk, true);
+        }
+      });
+
+      document.getElementById('btnQariPlayPause').addEventListener('click', () => {
+        const audio = document.getElementById('qariAudioEl');
+        if (qariPlaying && audio) {
+          audio.pause();
+          qariPlaying = false;
+          updateQariUI();
+        } else if (qariCurrentVk && audio && audio.src && !audio.ended) {
+          audio.play().then(() => { applyQariPlaybackRate(); qariPlaying = true; updateQariUI(); }).catch(() => {});
+        } else {
+          const visKeys = getVisiblePageVerseKeys();
+          playParhizkarVerse(qariCurrentVk || visKeys[0] || '1:1', true);
+        }
+      });
+
+      document.getElementById('btnQariPrev').addEventListener('click', () => {
+        const base = qariCurrentVk || getVisiblePageVerseKeys()[0] || '1:1';
+        const prev = getAdjacentVerseKey(base, -1);
+        if (prev) playParhizkarVerse(prev, true);
+      });
+      document.getElementById('btnQariNext').addEventListener('click', () => {
+        const base = qariCurrentVk || getVisiblePageVerseKeys()[0] || '1:1';
+        const next = getAdjacentVerseKey(base, 1);
+        if (next) playParhizkarVerse(next, true);
+      });
+
+      document.getElementById('btnQariScope').addEventListener('click', () => {
+        qariContinuous = !qariContinuous;
+        saveUserData();
+        updateQariUI();
+      });
+
+      document.getElementById('btnQariRepeat').addEventListener('click', () => {
+        const cycle = [1, 2, 3, 0];
+        qariRepeat = cycle[(cycle.indexOf(qariRepeat) + 1) % cycle.length];
+        saveUserData();
+        updateQariUI();
+      });
+
+      document.getElementById('qariSpeedSlider').addEventListener('input', (e) => setQariSpeed(e.target.value));
+      document.getElementById('btnQariSpeedDown').addEventListener('click', () => setQariSpeed(qariSpeed - 0.2));
+      document.getElementById('btnQariSpeedUp').addEventListener('click', () => setQariSpeed(qariSpeed + 0.2));
+      document.querySelectorAll('.qari-spd-pill').forEach(b => {
+        b.addEventListener('click', () => setQariSpeed(b.dataset.qspd));
+      });
+
+      const audio = document.getElementById('qariAudioEl');
+      audio.addEventListener('play', () => { applyQariPlaybackRate(); qariPlaying = true; updateQariUI(); });
+      audio.addEventListener('pause', () => { if (!audio.ended) { qariPlaying = false; updateQariUI(); } });
+      audio.addEventListener('ended', () => {
+        if (!qariCurrentVk) return;
+        qariRepeatDone++;
+        if (qariRepeat === 0 || qariRepeatDone < qariRepeat) {
+          audio.currentTime = 0;
+          audio.play().then(() => applyQariPlaybackRate()).catch(() => {});
+          return;
+        }
+        if (qariContinuous) {
+          const nextVk = getAdjacentVerseKey(qariCurrentVk, 1);
+          if (nextVk) {
+            playParhizkarVerse(nextVk, true);
+            return;
+          }
+        }
+        qariPlaying = false;
+        highlightQariPlayingVerse(null);
+        updateQariUI();
+      });
+      audio.addEventListener('error', () => {
+        if (!qariCurrentVk) return;
+        const urls = getParhizkarAudioUrls(qariCurrentVk);
+        qariSourceAttempt++;
+        if (qariSourceAttempt < urls.length) {
+          audio.src = urls[qariSourceAttempt];
+          audio.load();
+          audio.play().then(() => applyQariPlaybackRate()).catch(() => {});
+        } else {
+          qariPlaying = false;
+          updateQariUI();
+          showToast('امکان پخش صوت این آیه نبود (اتصال اینترنت را بررسی کنید).');
+        }
+      });
+    }
+
+    // ==================== جستجوی فوری و آفلاین در کل قرآن (#6) ====================
+    let quranSearchMode = 'ar';
+    let quranSearchTimer = null;
+
+    function openSearchDrawer() {
+      closeAllMenus();
+      closePopover();
+      closeAllDrawers();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('searchDrawer').classList.add('open');
+      setTimeout(() => {
+        const inp = document.getElementById('quranSearchInput');
+        if (inp) { inp.focus(); inp.select(); }
+      }, 30);
+      if (!corpusLoaded) ensureQuranCorpus();
+    }
+
+    window.setSearchMode = function(mode) {
+      quranSearchMode = mode;
+      document.getElementById('searchScopeAr')?.classList.toggle('active', mode === 'ar');
+      document.getElementById('searchScopeFa')?.classList.toggle('active', mode === 'fa');
+      document.getElementById('searchScopeBoth')?.classList.toggle('active', mode === 'both');
+      runQuranSearch();
+    };
+
+    async function runQuranSearch() {
+      const inp = document.getElementById('quranSearchInput');
+      const metaEl = document.getElementById('quranSearchMeta');
+      const resEl = document.getElementById('quranSearchResults');
+      if (!inp || !resEl) return;
+
+      const qRaw = inp.value.trim();
+      if (qRaw.length < 2) {
+        metaEl.textContent = 'حداقل ۲ حرف تایپ کنید (آفلاین و فوری در ۶۲۳۶ آیه).';
+        resEl.innerHTML = '';
+        return;
+      }
+
+      if (!corpusLoaded) {
+        metaEl.textContent = 'در حال آماده‌سازی متن کل قرآن...';
+        await ensureQuranCorpus();
+      }
+      if ((quranSearchMode === 'fa' || quranSearchMode === 'both') && !faTransLoaded) {
+        metaEl.textContent = 'در حال بارگذاری ترجمه فارسی...';
+        await ensureSemanticTranslationCorpus();
+      }
+
+      const qArNorm = normalizeWord(qRaw.replace(/\s+/g, ' '))
+        ? qRaw.trim().split(/\s+/).map(normalizeWord).filter(Boolean).join(' ')
+        : '';
+      const qFaNorm = normalizeFaForSemantic(qRaw);
+
+      const hits = [];
+      for (const [vk, info] of corpusVerses.entries()) {
+        let matchedAr = false;
+        let matchedFa = false;
+        if ((quranSearchMode === 'ar' || quranSearchMode === 'both') && qArNorm.length >= 2) {
+          const hayAr = info.normTokens.join(' ');
+          if (hayAr.includes(qArNorm)) matchedAr = true;
+        }
+        if ((quranSearchMode === 'fa' || quranSearchMode === 'both') && qFaNorm.length >= 2 && faTransLoaded) {
+          const faTxt = faTransText.get(vk) || '';
+          if (faTxt && normalizeFaForSemantic(faTxt).includes(qFaNorm)) matchedFa = true;
+        }
+        if (matchedAr || matchedFa) {
+          hits.push({ vk, text: info.text, fa: faTransText.get(vk) || '', matchedAr, matchedFa });
+          if (hits.length >= 90) break;
+        }
+      }
+
+      if (!hits.length) {
+        metaEl.textContent = 'نتیجه‌ای یافت نشد.';
+        resEl.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:18px;">آیه‌ای با این عبارت پیدا نشد.</div>`;
+        return;
+      }
+
+      metaEl.textContent = hits.length >= 90
+        ? 'بیش از ۹۰ نتیجه یافت شد (۹۰ مورد اول نمایش داده می‌شود):'
+        : `${toFaNum(hits.length)} آیه یافت شد:`;
+
+      resEl.innerHTML = hits.map(h => {
+        const [sId, aNum] = h.vk.split(':').map(Number);
+        const sName = SURAH_MAP.get(sId)?.name || sId;
+        const pg = verseTextCache.get(h.vk)?.page || resolveVersePageFromBounds(h.vk);
+        const arHtml = h.matchedAr ? highlightUserPhraseInText(h.text, qRaw) : escapeHtml(h.text);
+        const faHtml = (h.fa && (quranSearchMode !== 'ar' || h.matchedFa))
+          ? `<div style="font-size:11.5px; color:var(--text-muted); line-height:1.65; margin-top:4px; border-right:2px solid var(--accent); padding-right:6px;">${escapeHtml(h.fa)}</div>`
+          : '';
+        return `
+          <div class="link-card" style="cursor:pointer;" onclick="jumpToVerse('${h.vk}')">
+            <div class="link-card-head">
+              <div class="link-meta-left">
+                <span class="link-meta-surah">سورة ${sName} · آیه ${toFaNum(aNum)}</span>
+                ${pg ? `<span>·</span><span>ص ${toFaNum(pg)}</span>` : ''}
+              </div>
+              <span class="mini-act-btn jump-btn">↗</span>
+            </div>
+            <div class="link-card-ayah" style="font-family:'UthmanicHafs','Amiri Quran',serif !important; font-size:17.5px;">${arHtml}</div>
+            ${faHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== سیستم موضوعات و کادرکشی هوشمند (۳ شکل نمایش + تنظیمات کامل رنگ/ضخامت/شفافیت) ====================
+    let topicFormKind = 'ayahs';
+    let topicEditingId = null;
+    let topicPickState = { active: false, fromVerse: null };
+
+    function getTopicsList() {
+      if (!Array.isArray(userData.topics)) userData.topics = [];
+      return userData.topics;
+    }
+
+    function updateTopicsVisibilityUI() {
+      const vis = userData.topicsVisible !== false;
+      document.body.classList.toggle('topics-hidden', !vis);
+      const eyeBtn = document.getElementById('btnTopicsEyeToggle');
+      if (eyeBtn) {
+        eyeBtn.style.opacity = vis ? '1' : '0.45';
+        eyeBtn.title = vis ? 'مخفی کردن کادرهای موضوعی' : 'نمایش کادرهای موضوعی';
+      }
+    }
+
+    window.toggleTopicsVisibility = function() {
+      userData.topicsVisible = (userData.topicsVisible === false);
+      saveUserData();
+      updateTopicsVisibilityUI();
+      showToast(userData.topicsVisible ? 'کادرهای موضوعی نمایش داده می‌شوند.' : 'کادرهای موضوعی موقتاً مخفی شدند.');
+    };
+
+    function openTopicsDrawer() {
+      closeAllMenus();
+      closePopover();
+      closeAllDrawers();
+      populateTopicSurahSelects();
+      updateTopicLivePreview();
+      renderTopicsList();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('topicsDrawer').classList.add('open');
+    }
+
+    function populateTopicSurahSelects() {
+      const sFrom = document.getElementById('topicFromSurah');
+      const sTo = document.getElementById('topicToSurah');
+      if (!sFrom || !sTo || sFrom.options.length > 0) return;
+      const opts = SURAHS.map(([id, name, cnt]) => `<option value="${id}">${toFaNum(id)}. ${name} (${toFaNum(cnt)})</option>`).join('');
+      sFrom.innerHTML = opts;
+      sTo.innerHTML = opts;
+      const curS = getCurrentSurahIdForPage(currentPage);
+      sFrom.value = curS;
+      sTo.value = curS;
+    }
+
+    window.setTopicFormKind = function(kind) {
+      topicFormKind = (kind === 'pages') ? 'pages' : 'ayahs';
+      document.getElementById('topicKindAyahs')?.classList.toggle('active', topicFormKind === 'ayahs');
+      document.getElementById('topicKindPages')?.classList.toggle('active', topicFormKind === 'pages');
+      document.getElementById('topicRangeAyahsBox').style.display = topicFormKind === 'ayahs' ? 'flex' : 'none';
+      document.getElementById('topicRangePagesBox').style.display = topicFormKind === 'pages' ? 'flex' : 'none';
+      if (topicFormKind === 'pages' && !topicEditingId) {
+        const vis = getVisiblePages();
+        document.getElementById('topicFromPage').value = vis[0] || currentPage;
+        document.getElementById('topicToPage').value = vis[vis.length - 1] || currentPage;
+      }
+    };
+
+    window.applyTopicPresetColor = function(hex) {
+      document.getElementById('topicBorderColor').value = hex;
+      document.getElementById('topicFillColor').value = hex;
+      updateTopicLivePreview();
+    };
+
+    function updateTopicLivePreview() {
+      const bCol = document.getElementById('topicBorderColor')?.value || '#0f766e';
+      const bW = Number(document.getElementById('topicBorderWidth')?.value ?? 2);
+      const bOp = Number(document.getElementById('topicBorderOpacity')?.value ?? 75) / 100;
+      const fCol = document.getElementById('topicFillColor')?.value || '#0f766e';
+      const fOp = Number(document.getElementById('topicFillOpacity')?.value ?? 10) / 100;
+
+      const bwEl = document.getElementById('topicBorderWidthVal');
+      const boEl = document.getElementById('topicBorderOpacityVal');
+      const foEl = document.getElementById('topicFillOpacityVal');
+      if (bwEl) bwEl.textContent = `${toFaNum(bW)}px`;
+      if (boEl) boEl.textContent = `${toFaNum(Math.round(bOp * 100))}٪`;
+      if (foEl) foEl.textContent = `${toFaNum(Math.round(fOp * 100))}٪`;
+
+      const prev = document.getElementById('topicLivePreview');
+      if (prev) {
+        prev.style.border = bW > 0 ? `${bW}px solid ${hexToRgba(bCol, bOp)}` : 'none';
+        prev.style.background = hexToRgba(fCol, fOp);
+        prev.style.color = bCol;
+        const title = (document.getElementById('topicTitleInput')?.value || '').trim();
+        prev.textContent = title || 'پیش‌نمایش زنده کادر موضوعی';
+      }
+    }
+
+    window.resetTopicForm = function() {
+      topicEditingId = null;
+      document.getElementById('topicFormHeading').textContent = '+ ثبت گروه موضوعی جدید';
+      document.getElementById('btnTopicSave').textContent = '✓ ذخیره موضوع';
+      document.getElementById('btnTopicCancelEdit').style.display = 'none';
+      document.getElementById('topicTitleInput').value = '';
+    };
+
+    window.prefillTopicCurrentSpread = function() {
+      resetTopicForm();
+      setTopicFormKind('pages');
+      const vis = getVisiblePages();
+      document.getElementById('topicFromPage').value = vis[0] || currentPage;
+      document.getElementById('topicToPage').value = vis[vis.length - 1] || currentPage;
+      document.getElementById('topicModeAyahFrame').checked = false;
+      document.getElementById('topicModePageFrame').checked = true;
+      document.getElementById('topicModeMarginBar').checked = true;
+      updateTopicLivePreview();
+      document.getElementById('topicTitleInput')?.focus();
+    };
+
+    window.startTopicVisualPick = function() {
+      closeAllDrawers();
+      closeAllMenus();
+      closePopover();
+      if (annotMode) setAnnotMode(false);
+      topicPickState = { active: true, fromVerse: null };
+      document.body.classList.add('topic-pick-mode');
+      document.getElementById('topicPickText').textContent = '۱) آیه شروع موضوع را روی مصحف لمس کنید...';
+      document.getElementById('topicPickBanner').classList.add('open');
+    };
+
+    window.cancelTopicVisualPick = function() {
+      topicPickState = { active: false, fromVerse: null };
+      document.body.classList.remove('topic-pick-mode');
+      document.getElementById('topicPickBanner')?.classList.remove('open');
+      document.querySelectorAll('#spread .q-word.topic-pick-anchor').forEach(el => el.classList.remove('topic-pick-anchor'));
+    };
+
+    function handleTopicVisualPickVerse(verseKey) {
+      if (!topicPickState.fromVerse) {
+        topicPickState.fromVerse = verseKey;
+        document.querySelectorAll(`#spread .q-word[data-verse-key="${verseKey}"]`).forEach(el => el.classList.add('topic-pick-anchor'));
+        const [s, a] = verseKey.split(':').map(Number);
+        document.getElementById('topicPickText').textContent = `شروع: ${SURAH_MAP.get(s)?.name || s} ${toFaNum(a)} — ۲) حالا آیه پایان را لمس کنید...`;
+        return;
+      }
+
+      const v1 = topicPickState.fromVerse;
+      const v2 = verseKey;
+      const ord1 = getVerseOrder(v1);
+      const ord2 = getVerseOrder(v2);
+      const fromVk = ord1 <= ord2 ? v1 : v2;
+      const toVk = ord1 <= ord2 ? v2 : v1;
+      cancelTopicVisualPick();
+
+      openTopicsDrawer();
+      resetTopicForm();
+      setTopicFormKind('ayahs');
+      const [fs, fa] = fromVk.split(':').map(Number);
+      const [ts, ta] = toVk.split(':').map(Number);
+      document.getElementById('topicFromSurah').value = fs;
+      document.getElementById('topicFromAyah').value = fa;
+      document.getElementById('topicToSurah').value = ts;
+      document.getElementById('topicToAyah').value = ta;
+      document.getElementById('topicModeAyahFrame').checked = true;
+      document.getElementById('topicModePageFrame').checked = false;
+      document.getElementById('topicModeMarginBar').checked = true;
+      updateTopicLivePreview();
+      document.getElementById('topicTitleInput')?.focus();
+    }
+
+    window.saveTopicFromForm = function() {
+      const title = (document.getElementById('topicTitleInput')?.value || '').trim();
+      const showAyahFrame = Boolean(document.getElementById('topicModeAyahFrame')?.checked);
+      const showPageFrame = Boolean(document.getElementById('topicModePageFrame')?.checked);
+      const showMarginBar = Boolean(document.getElementById('topicModeMarginBar')?.checked);
+      if (!showAyahFrame && !showPageFrame && !showMarginBar) {
+        showToast('حداقل یکی از ۳ شکل نمایش را انتخاب کنید.');
+        return;
+      }
+
+      const topicObj = {
+        id: topicEditingId || ('tp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5)),
+        title,
+        kind: topicFormKind,
+        showAyahFrame,
+        showPageFrame,
+        showMarginBar,
+        borderColor: document.getElementById('topicBorderColor')?.value || '#0f766e',
+        borderWidth: Number(document.getElementById('topicBorderWidth')?.value ?? 2),
+        borderOpacity: Number(document.getElementById('topicBorderOpacity')?.value ?? 75) / 100,
+        fillColor: document.getElementById('topicFillColor')?.value || '#0f766e',
+        fillOpacity: Number(document.getElementById('topicFillOpacity')?.value ?? 10) / 100
+      };
+
+      if (topicFormKind === 'pages') {
+        const p1 = clampPage(document.getElementById('topicFromPage').value);
+        const p2 = clampPage(document.getElementById('topicToPage').value);
+        topicObj.fromPage = Math.min(p1, p2);
+        topicObj.toPage = Math.max(p1, p2);
+      } else {
+        const s1 = Number(document.getElementById('topicFromSurah').value) || 1;
+        const a1 = Math.max(1, Math.min(SURAH_MAP.get(s1)?.count || 286, Number(document.getElementById('topicFromAyah').value) || 1));
+        const s2 = Number(document.getElementById('topicToSurah').value) || s1;
+        const a2 = Math.max(1, Math.min(SURAH_MAP.get(s2)?.count || 286, Number(document.getElementById('topicToAyah').value) || a1));
+        const k1 = `${s1}:${a1}`, k2 = `${s2}:${a2}`;
+        if (getVerseOrder(k1) <= getVerseOrder(k2)) {
+          topicObj.fromVerse = k1;
+          topicObj.toVerse = k2;
+        } else {
+          topicObj.fromVerse = k2;
+          topicObj.toVerse = k1;
+        }
+      }
+
+      const list = getTopicsList();
+      if (topicEditingId) {
+        const idx = list.findIndex(t => t.id === topicEditingId);
+        if (idx !== -1) list[idx] = topicObj;
+        else list.push(topicObj);
+      } else {
+        list.push(topicObj);
+      }
+
+      userData.topicsVisible = true;
+      saveUserData();
+      updateTopicsVisibilityUI();
+      resetTopicForm();
+      renderTopicsList();
+      renderAllVisibleTopics();
+      showToast('گروه موضوعی ذخیره و روی مصحف اعمال شد.');
+    };
+
+    window.editTopicById = function(id) {
+      const t = getTopicsList().find(x => x.id === id);
+      if (!t) return;
+      openTopicsDrawer();
+      topicEditingId = t.id;
+      document.getElementById('topicFormHeading').textContent = '✎ ویرایش گروه موضوعی';
+      document.getElementById('btnTopicSave').textContent = '✓ ثبت تغییرات';
+      document.getElementById('btnTopicCancelEdit').style.display = 'inline-block';
+      document.getElementById('topicTitleInput').value = t.title || '';
+      setTopicFormKind(t.kind || 'ayahs');
+      if (t.kind === 'pages') {
+        document.getElementById('topicFromPage').value = t.fromPage || 1;
+        document.getElementById('topicToPage').value = t.toPage || 1;
+      } else if (t.fromVerse && t.toVerse) {
+        const [fs, fa] = t.fromVerse.split(':').map(Number);
+        const [ts, ta] = t.toVerse.split(':').map(Number);
+        document.getElementById('topicFromSurah').value = fs;
+        document.getElementById('topicFromAyah').value = fa;
+        document.getElementById('topicToSurah').value = ts;
+        document.getElementById('topicToAyah').value = ta;
+      }
+      document.getElementById('topicModeAyahFrame').checked = Boolean(t.showAyahFrame);
+      document.getElementById('topicModePageFrame').checked = Boolean(t.showPageFrame);
+      document.getElementById('topicModeMarginBar').checked = Boolean(t.showMarginBar);
+      document.getElementById('topicBorderColor').value = t.borderColor || '#0f766e';
+      document.getElementById('topicBorderWidth').value = t.borderWidth ?? 2;
+      document.getElementById('topicBorderOpacity').value = Math.round((t.borderOpacity ?? 0.75) * 100);
+      document.getElementById('topicFillColor').value = t.fillColor || t.borderColor || '#0f766e';
+      document.getElementById('topicFillOpacity').value = Math.round((t.fillOpacity ?? 0.10) * 100);
+      updateTopicLivePreview();
+    };
+
+    window.deleteTopicById = function(id) {
+      const list = getTopicsList();
+      const idx = list.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      list.splice(idx, 1);
+      if (topicEditingId === id) resetTopicForm();
+      saveUserData();
+      renderTopicsList();
+      renderAllVisibleTopics();
+      showToast('گروه موضوعی حذف شد.');
+    };
+
+    window.jumpToTopicById = function(id) {
+      const t = getTopicsList().find(x => x.id === id);
+      if (!t) return;
+      closeAllDrawers();
+      if (t.kind === 'pages') {
+        jumpHistory.push(currentPage);
+        currentPage = clampPage(t.fromPage || 1);
+        renderSpread();
+      } else if (t.fromVerse) {
+        jumpToVerse(t.fromVerse);
+      }
+    };
+
+    function formatTopicRangeLabel(t) {
+      if (t.kind === 'pages') {
+        return t.fromPage === t.toPage
+          ? `صفحه ${toFaNum(t.fromPage)}`
+          : `صفحه ${toFaNum(t.fromPage)} تا ${toFaNum(t.toPage)}`;
+      }
+      const [s1, a1] = String(t.fromVerse || '1:1').split(':').map(Number);
+      const [s2, a2] = String(t.toVerse || t.fromVerse || '1:1').split(':').map(Number);
+      const n1 = SURAH_MAP.get(s1)?.name || s1;
+      const n2 = SURAH_MAP.get(s2)?.name || s2;
+      return s1 === s2
+        ? `${n1} ${toFaNum(a1)}–${toFaNum(a2)}`
+        : `${n1} ${toFaNum(a1)} تا ${n2} ${toFaNum(a2)}`;
+    }
+
+    function renderTopicsList() {
+      const list = getTopicsList();
+      const cntEl = document.getElementById('topicsCountLabel');
+      const box = document.getElementById('topicsListContainer');
+      if (cntEl) cntEl.textContent = `${toFaNum(list.length)} موضوع`;
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:11.5px; color:var(--text-muted); text-align:center; padding:12px;">هنوز موضوعی ثبت نکرده‌اید. از «انتخاب آیات روی صفحه» یا فرم بالا استفاده کنید.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(t => {
+        const modes = [];
+        if (t.showAyahFrame) modes.push('کادر آیه');
+        if (t.showPageFrame) modes.push('قاب صفحه');
+        if (t.showMarginBar) modes.push('نوار حاشیه');
+        return `
+          <div class="link-card" style="padding:7px 9px; border-right:4px solid ${escapeAttr(t.borderColor || '#0f766e')};">
+            <div class="link-card-head">
+              <div class="link-meta-left">
+                <span class="link-meta-surah">${escapeHtml(t.title || formatTopicRangeLabel(t))}</span>
+              </div>
+              <div class="link-inline-actions">
+                <button class="mini-act-btn" title="ویرایش رنگ، ضخامت، شفافیت و بازه" onclick="editTopicById('${t.id}')">✎</button>
+                <button class="mini-act-btn jump-btn" title="پرش به این موضوع" onclick="jumpToTopicById('${t.id}')">↗</button>
+                <button class="mini-act-btn del-btn" title="حذف موضوع" onclick="deleteTopicById('${t.id}')">✕</button>
+              </div>
+            </div>
+            <div style="font-size:10.5px; color:var(--text-muted);">${formatTopicRangeLabel(t)} · ${modes.join(' + ')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ساخت مسیر SVG بسته و گوشه‌گردِ کاملاً پیوسته دور چند سطر متصل (بدون خط افقی مزاحم وسط آیات!)
+    function buildRoundedPolygonPath(pts, radius = 5.5) {
+      if (!pts || pts.length < 3) return '';
+      // حذف نقاط هم‌خط و تکراری
+      const clean = [];
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const prev = clean[clean.length - 1];
+        if (!prev || Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 0.6) clean.push(p);
+      }
+      if (clean.length > 2 && Math.hypot(clean[0][0] - clean[clean.length - 1][0], clean[0][1] - clean[clean.length - 1][1]) < 0.6) {
+        clean.pop();
+      }
+      const simplified = [];
+      const n0 = clean.length;
+      for (let i = 0; i < n0; i++) {
+        const a = clean[(i - 1 + n0) % n0];
+        const b = clean[i];
+        const c = clean[(i + 1) % n0];
+        const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+        if (Math.abs(cross) > 0.5) simplified.push(b);
+      }
+      const n = simplified.length;
+      if (n < 3) return '';
+
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const prev = simplified[(i - 1 + n) % n];
+        const curr = simplified[i];
+        const next = simplified[(i + 1) % n];
+        const v1x = prev[0] - curr[0], v1y = prev[1] - curr[1];
+        const v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+        const len1 = Math.hypot(v1x, v1y);
+        const len2 = Math.hypot(v2x, v2y);
+        const r = Math.min(radius, len1 * 0.42, len2 * 0.42);
+        const p1x = curr[0] + (v1x / Math.max(0.01, len1)) * r;
+        const p1y = curr[1] + (v1y / Math.max(0.01, len1)) * r;
+        const p2x = curr[0] + (v2x / Math.max(0.01, len2)) * r;
+        const p2y = curr[1] + (v2y / Math.max(0.01, len2)) * r;
+        d += (i === 0 ? `M ${p1x.toFixed(1)} ${p1y.toFixed(1)}` : ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)}`);
+        d += ` Q ${curr[0].toFixed(1)} ${curr[1].toFixed(1)} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+      }
+      return d + ' Z';
+    }
+
+    function buildContinuousBandsPolygon(bands) {
+      if (!bands.length) return [];
+      // ادغام لبه عمودی سطرهای متوالی تا کادر کاملاً یکپارچه شود
+      const stitched = bands.map(b => ({ ...b }));
+      for (let i = 0; i < stitched.length - 1; i++) {
+        const midY = (stitched[i].y2 + stitched[i + 1].y1) / 2;
+        stitched[i].y2 = midY;
+        stitched[i + 1].y1 = midY;
+      }
+      const pts = [];
+      // پیمایش لبه راست از بالا به پایین
+      for (let i = 0; i < stitched.length; i++) {
+        pts.push([stitched[i].x2, stitched[i].y1]);
+        pts.push([stitched[i].x2, stitched[i].y2]);
+      }
+      // پیمایش لبه چپ از پایین به بالا
+      for (let i = stitched.length - 1; i >= 0; i--) {
+        pts.push([stitched[i].x1, stitched[i].y2]);
+        pts.push([stitched[i].x1, stitched[i].y1]);
+      }
+      return pts;
+    }
+
+    function renderPageTopics(page) {
+      const pageEl = document.querySelector(`#spread .mushaf-page[data-page="${page}"]`);
+      const svg = pageEl?.querySelector(`.page-topics-svg[data-topics-page="${page}"]`);
+      const marginLayer = pageEl?.querySelector(`.topic-margin-layer[data-topic-margin-page="${page}"]`);
+      if (!pageEl || !svg || !marginLayer) return;
+
+      svg.innerHTML = '';
+      marginLayer.innerHTML = '';
+
+      const topics = getTopicsList();
+      if (!topics.length) return;
+
+      const pRect = pageEl.getBoundingClientRect();
+      if (pRect.width < 20 || pRect.height < 20) return;
+      const toX = (cx) => ((cx - pRect.left) / pRect.width) * BASE_PAGE_W;
+      const toY = (cy) => ((cy - pRect.top) / pRect.height) * BASE_PAGE_H;
+      const isLeftPage = pageEl.classList.contains('page-left');
+
+      const lineEls = Array.from(pageEl.querySelectorAll('.mushaf-line'));
+      let marginSlot = 0;
+
+      for (const t of topics) {
+        const bCol = t.borderColor || '#0f766e';
+        const bW = Math.max(0, Number(t.borderWidth ?? 2));
+        const bOp = Math.max(0, Math.min(1, Number(t.borderOpacity ?? 0.75)));
+        const fCol = t.fillColor || bCol;
+        const fOp = Math.max(0, Math.min(0.6, Number(t.fillOpacity ?? 0.10)));
+
+        let matchedBands = [];
+        let appliesToThisPage = false;
+
+        if (t.kind === 'pages') {
+          if (page >= (t.fromPage || 1) && page <= (t.toPage || 1)) {
+            appliesToThisPage = true;
+            lineEls.forEach((lEl, li) => {
+              const lr = lEl.getBoundingClientRect();
+              if (lr.width < 4 || lr.height < 4) return;
+              matchedBands.push({
+                lineIdx: li,
+                x1: Math.max(6, toX(lr.left) - 4),
+                x2: Math.min(BASE_PAGE_W - 6, toX(lr.right) + 4),
+                y1: Math.max(4, toY(lr.top) - 1.5),
+                y2: Math.min(BASE_PAGE_H - 4, toY(lr.bottom) + 1.5)
+              });
+            });
+          }
+        } else if (t.fromVerse && t.toVerse) {
+          const minOrd = getVerseOrder(t.fromVerse);
+          const maxOrd = getVerseOrder(t.toVerse);
+          lineEls.forEach((lEl, li) => {
+            const lr = lEl.getBoundingClientRect();
+            if (lr.width < 4 || lr.height < 4) return;
+            const wEls = Array.from(lEl.querySelectorAll('.q-word')).filter(w => {
+              const ord = getVerseOrder(w.dataset.verseKey || '');
+              return ord >= minOrd && ord <= maxOrd;
+            });
+            if (!wEls.length) return;
+            appliesToThisPage = true;
+            let minX = Infinity, maxX = -Infinity;
+            for (const w of wEls) {
+              const wr = w.getBoundingClientRect();
+              if (wr.width < 1) continue;
+              minX = Math.min(minX, toX(wr.left));
+              maxX = Math.max(maxX, toX(wr.right));
+            }
+            if (Number.isFinite(minX)) {
+              matchedBands.push({
+                lineIdx: li,
+                x1: Math.max(5, minX - 3.5),
+                x2: Math.min(BASE_PAGE_W - 5, maxX + 3.5),
+                y1: Math.max(3, toY(lr.top) - 1.2),
+                y2: Math.min(BASE_PAGE_H - 3, toY(lr.bottom) + 1.2)
+              });
+            }
+          });
+        }
+
+        if (!appliesToThisPage) continue;
+
+        // شکل ۱: کادر هوشمند منطبق با دقیقِ آیات
+        if (t.showAyahFrame && matchedBands.length) {
+          // تقسیم به بلوک‌های پیوسته (اگر بینشان سرسوره فاصله انداخته باشد)
+          const groups = [];
+          let curGrp = [matchedBands[0]];
+          for (let i = 1; i < matchedBands.length; i++) {
+            const prev = matchedBands[i - 1];
+            const curr = matchedBands[i];
+            if (curr.lineIdx === prev.lineIdx + 1 && (curr.y1 - prev.y2) < 16) {
+              curGrp.push(curr);
+            } else {
+              groups.push(curGrp);
+              curGrp = [curr];
+            }
+          }
+          groups.push(curGrp);
+
+          for (const grp of groups) {
+            const polyPts = buildContinuousBandsPolygon(grp);
+            const pathD = buildRoundedPolygonPath(polyPts, 5.5);
+            if (pathD) {
+              svg.appendChild(createSvgEl('path', {
+                d: pathD,
+                fill: fOp > 0 ? fCol : 'none',
+                'fill-opacity': fOp > 0 ? String(fOp) : '0',
+                stroke: (bW > 0 && bOp > 0) ? bCol : 'none',
+                'stroke-opacity': String(bOp),
+                'stroke-width': String(bW),
+                'stroke-linejoin': 'round'
+              }));
+            }
+          }
+        }
+
+        // شکل ۲: قاب رنگی دور کل صفحه
+        if (t.showPageFrame) {
+          const inset = Math.max(2, bW / 2 + 1.5);
+          svg.appendChild(createSvgEl('rect', {
+            x: inset,
+            y: inset,
+            width: BASE_PAGE_W - inset * 2,
+            height: BASE_PAGE_H - inset * 2,
+            rx: 14,
+            ry: 14,
+            fill: (!t.showAyahFrame && fOp > 0) ? fCol : 'none',
+            'fill-opacity': (!t.showAyahFrame && fOp > 0) ? String(fOp) : '0',
+            stroke: (bW > 0 && bOp > 0) ? bCol : 'none',
+            'stroke-opacity': String(bOp),
+            'stroke-width': String(Math.max(1.5, bW))
+          }));
+        }
+
+        // شکل ۳: نوار رنگی در حاشیه + برچسب عنوان موضوع
+        if (t.showMarginBar) {
+          const minY = matchedBands.length ? matchedBands[0].y1 : 10;
+          const maxY = matchedBands.length ? matchedBands[matchedBands.length - 1].y2 : (BASE_PAGE_H - 10);
+          const topPct = (minY / BASE_PAGE_H) * 100;
+          const hPct = Math.max(4, ((maxY - minY) / BASE_PAGE_H) * 100);
+          const offsetPx = 3 + marginSlot * 7;
+          marginSlot++;
+
+          const ribbon = document.createElement('div');
+          ribbon.className = 'topic-margin-ribbon';
+          ribbon.style.top = topPct.toFixed(2) + '%';
+          ribbon.style.height = hPct.toFixed(2) + '%';
+          ribbon.style.width = Math.max(3.5, Math.min(8, bW + 2)) + 'px';
+          ribbon.style.background = hexToRgba(bCol, Math.max(0.35, bOp));
+          if (isLeftPage) ribbon.style.left = `-${offsetPx + 4}px`;
+          else ribbon.style.right = `-${offsetPx + 4}px`;
+          ribbon.title = `${t.title || formatTopicRangeLabel(t)} (کلیک برای ویرایش)`;
+          ribbon.onclick = (ev) => { ev.stopPropagation(); editTopicById(t.id); };
+          marginLayer.appendChild(ribbon);
+
+          if (t.title) {
+            const tag = document.createElement('div');
+            tag.className = 'topic-margin-tag';
+            tag.textContent = t.title;
+            tag.style.top = Math.max(1, topPct - 1.2).toFixed(2) + '%';
+            tag.style.background = hexToRgba(fCol, Math.max(0.16, Math.min(0.92, fOp + 0.14)));
+            tag.style.border = `1px solid ${hexToRgba(bCol, Math.max(0.45, bOp))}`;
+            tag.style.color = bCol;
+            if (isLeftPage) tag.style.left = '6px';
+            else tag.style.right = '6px';
+            tag.title = `${t.title} — ${formatTopicRangeLabel(t)}`;
+            tag.onclick = (ev) => { ev.stopPropagation(); editTopicById(t.id); };
+            marginLayer.appendChild(tag);
+          }
+        }
+      }
+    }
+
+    function renderAllVisibleTopics() {
+      document.querySelectorAll('#spread .mushaf-page[data-page]').forEach(pEl => {
+        const p = Number(pEl.dataset.page);
+        if (p) renderPageTopics(p);
+      });
+    }
+
+    function initV38Features() {
+      updateTopicsVisibilityUI();
+      initQariControls();
+
+      document.getElementById('btnSearchOpen').addEventListener('click', openSearchDrawer);
+      document.getElementById('fsBtnSearch').addEventListener('click', () => { openSearchDrawer(); wakeFsHud(); });
+      document.getElementById('quranSearchInput').addEventListener('input', () => {
+        clearTimeout(quranSearchTimer);
+        quranSearchTimer = setTimeout(runQuranSearch, 180);
+      });
+
+      document.getElementById('btnTopicsOpen').addEventListener('click', openTopicsDrawer);
+      document.getElementById('fsBtnTopics').addEventListener('click', () => { openTopicsDrawer(); wakeFsHud(); });
+      document.getElementById('btnReviewOpen').addEventListener('click', openReviewDrawer);
+
+      ['topicTitleInput', 'topicBorderColor', 'topicBorderWidth', 'topicBorderOpacity', 'topicFillColor', 'topicFillOpacity'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', updateTopicLivePreview);
+      });
+
+      document.getElementById('btnImportMerge').addEventListener('click', () => applyParsedBackup(pendingImportPayload, 'merge'));
+      document.getElementById('btnImportReplace').addEventListener('click', () => applyParsedBackup(pendingImportPayload, 'replace'));
     }
 
     // ==================== پشتیبانی کامل PWA آفلاین (نصب روی گوشی/تبلت + میکروفون امن + حافظه پایدار) ====================
@@ -12924,6 +15052,7 @@
       initRecorderControls();
       initAnnotationControls();
       initTasmeeControls();
+      initV38Features();
       initPwaSupport();
       updateTransTafsirIconsUI();
       document.body.classList.toggle('is-fullscreen', isFullscreen);
@@ -13164,7 +15293,6 @@
       document.getElementById('fsBtnNativeFs').addEventListener('click', async () => { await requestNativeFullscreenSilently(); fitPagesToViewport(); });
       document.getElementById('fsBtnExit').addEventListener('click', exitFullscreenMode);
       document.getElementById('fsHudToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleFsHud(); });
-      setupStartupNativeFullscreenHook();
       window.addEventListener('load', () => { fitPagesToViewport(); syncNativeFsButton(); });
 
       document.getElementById('btnBookmark').addEventListener('click', () => {
@@ -13281,7 +15409,7 @@
         }
       });
 
-      const onViewportRefit = () => { fitPagesToViewport(); fitMiniSpreadInPopover(); };
+      const onViewportRefit = () => { fitPagesToViewport(); fitMiniSpreadInPopover(); requestAnimationFrame(() => renderAllVisibleTopics()); };
       window.addEventListener('resize', onViewportRefit);
       window.addEventListener('orientationchange', () => setTimeout(onViewportRefit, 180));
       if (window.visualViewport) {
@@ -13310,7 +15438,11 @@
           if (document.getElementById('annotTextModal')?.classList.contains('open')) closeAnnotTextModal();
           else if (annotMode && annotSelected) { annotSelected = null; renderAllVisibleAnnotations(); updateAnnotUI(); }
           else if (annotMode) setAnnotMode(false);
+          else if (topicPickState.active) cancelTopicVisualPick();
+          else if (document.getElementById('importChoiceModal')?.classList.contains('open')) closeImportChoiceModal();
           else if (tasmeeBarOpen) setTasmeeOpen(false);
+          else if (qariBarOpen) setQariBarOpen(false);
+        if (qariBarOpen) setQariBarOpen(false);
           else if (document.querySelector('.side-drawer.open')) closeAllDrawers();
           else if (document.getElementById('myLinkPopover')?.classList.contains('open')) closeMyLinkPopover();
           else if (document.querySelector('.menu-popover.open')) closeAllMenus();
@@ -13321,12 +15453,12 @@
         } else if (e.key === 'ArrowRight') {
           goPrev();
         } else if (e.key === 'ArrowDown') {
-          if (!document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open')) {
+          if (!document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open, #searchDrawer.open, #topicsDrawer.open, #reviewDrawer.open')) {
             e.preventDefault();
             goNext();
           }
         } else if (e.key === 'ArrowUp') {
-          if (!document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open')) {
+          if (!document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open, #searchDrawer.open, #topicsDrawer.open, #reviewDrawer.open')) {
             e.preventDefault();
             goPrev();
           }
@@ -13344,6 +15476,11 @@
           toggleTasmeeBar();
         } else if ((e.key === 'h' || e.key === 'H') && tasmeeBarOpen) {
           tasmeeRevealHintWord();
+        } else if (e.key === 'q' || e.key === 'Q') {
+          setQariBarOpen(!qariBarOpen);
+        } else if (e.key === '/') {
+          e.preventDefault();
+          openSearchDrawer();
         } else if (e.key === ' ' && hifzConfig.gradual) {
           e.preventDefault();
           stepGradual(1);
@@ -13358,9 +15495,9 @@
       window.addEventListener('wheel', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         // اگر هر پنل کشویی باز است یا نشانگر داخل کادرهای قابل اسکرول است، اسکرول معمولی آن بخش حفظ شود
-        if (document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open')) return;
+        if (document.querySelector('#ayahDrawer.open, #myMutaDrawer.open, #colorSettingsDrawer.open, #searchDrawer.open, #topicsDrawer.open, #reviewDrawer.open')) return;
         if (annotDragState) return;
-        if (e.target.closest('#transTafsirDrawer, #myLinkPopover, .menu-popover, #wordPopover, #recBar, #annotBar, #tasmeeBar, #annotTextModal, select, textarea, input')) return;
+        if (e.target.closest('#transTafsirDrawer, #myLinkPopover, .menu-popover, #wordPopover, #recBar, #annotBar, #tasmeeBar, #qariBar, #importChoiceModal, #annotTextModal, select, textarea, input')) return;
 
         const dy = e.deltaY;
         if (Math.abs(dy) < 8) return;
