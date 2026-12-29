@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۵۰ (PWA آفلاین)</title>
+  <title>فهم قرآن — نسخه ۵۲ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="مصحف ۱۴۰۵" />
-  <link rel="manifest" href="./manifest.webmanifest?v=50" />
-  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=50" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=50" />
-  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=50" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=50" />
+  <meta name="apple-mobile-web-app-title" content="فهم قرآن" />
+  <link rel="manifest" href="./manifest.webmanifest?v=52" />
+  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=52" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=52" />
+  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=52" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=52" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1058,6 +1058,8 @@
       justify-content: center;
       flex-shrink: 0;
       user-select: none;
+    
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
     }
     .page-lines.multi-surah .surah-header-ornate {
       height: calc(25px * var(--scale));
@@ -3482,14 +3484,12 @@
     }
     .topic-margin-tag {
       position: absolute;
-      font-size: 9px;
+      font-size: 9.2px;
       font-weight: 700;
-      padding: 5px 2px;
+      padding: 6px 2.5px;
       border-radius: 8px;
       white-space: nowrap;
-      max-height: 128px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow: visible;
       pointer-events: auto;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
@@ -3499,17 +3499,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      writing-mode: vertical-rl;
     }
     .mushaf-page.page-right .topic-margin-tag {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+      transform: none;
     }
     .mushaf-page.page-left .topic-margin-tag {
-      writing-mode: vertical-lr;
+      transform: rotate(180deg);
     }
     .mushaf-spread.single-mode .topic-margin-tag {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+      transform: none;
     }
 
     body.topic-pick-mode .q-word[data-type="word"] {
@@ -5262,67 +5261,40 @@
 <!-- ==================== منوی دانلود و کش دائمی آفلاین صفحات ==================== -->
   <div id="offlineCachePopover" class="menu-popover">
     <div class="menu-pop-head">
-      <span>⚡ کش دائمی و افزایش سرعت صفحات</span>
+      <span>⚡ همگام‌سازی و نسخه</span>
       <span style="cursor:pointer;" onclick="closeAllMenus()">✕</span>
     </div>
-    <div style="font-size:11.5px; color:var(--text-muted); line-height:1.6;">
-      هر صفحه‌ای که باز شود، متن و فونت ۱۴۰۵ آن <b>به‌صورت دائمی در حافظه مرورگر (IndexedDB)</b> ذخیره می‌شود تا دفعات بعد بدون نیاز به اینترنت و فوری باز شود.
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; padding:5px 8px; background:var(--bg-surface); border-radius:7px; border:1px solid var(--border);">
-      <span>صفحات کش‌شده تا الان:</span>
-      <strong id="cacheCountLabel" style="color:var(--accent);">در حال بررسی...</strong>
-    </div>
-    <div class="scope-row">
-      <label for="cacheFromPage">از ص</label>
-      <input id="cacheFromPage" type="number" min="1" max="604" value="1" />
-      <label for="cacheToPage">تا ص</label>
-      <input id="cacheToPage" type="number" min="1" max="604" value="50" />
-    </div>
-    <div class="scope-quick-row">
-      <button class="scope-quick-btn" onclick="setCacheInputs(1, 50)">ص ۱ تا ۵۰</button>
-      <button class="scope-quick-btn" onclick="setCacheInputsToCurrentJuz()">کل جزء فعلی</button>
-      <button class="scope-quick-btn" onclick="setCacheInputs(1, 604)">کل ۶۰۴ صفحه</button>
-    </div>
-    <div id="cacheProgBox" style="display:none; flex-direction:column; gap:5px;">
-      <div class="cache-prog-wrap"><div id="cacheProgFill" class="cache-prog-fill"></div></div>
-      <div id="cacheProgText" style="font-size:11px; color:var(--text-muted); text-align:center;"></div>
-    </div>
-    <div style="display:flex; gap:6px;">
-      <button id="btnStartBatchCache" class="btn-primary" style="flex:1;" onclick="startBatchPageCache()">دانلود و ذخیره این بازه</button>
-      <button id="btnStopBatchCache" class="btn-danger" style="display:none;" onclick="stopBatchPageCache()">توقف</button>
-    </div>
-    <div class="gist-sync-card">
-      <div style="font-size:11.5px; font-weight:700; color:var(--text-main);">☁️ همگام‌سازی خودکار ابری (GitHub Gist)</div>
+
+    <div class="gist-sync-card" style="border-top:none; padding-top:0;">
       <div class="gist-status-line">
         <span id="gistSyncDot" class="gist-dot"></span>
-        <span id="gistSyncStatus" style="flex:1; overflow:hidden; text-overflow:ellipsis;">متصل نیست (توکن گیت‌هاب را وارد کنید)</span>
+        <span id="gistSyncStatus" style="flex:1; overflow:hidden; text-overflow:ellipsis;">متصل نیست</span>
       </div>
-      <input id="gistTokenInput" class="gist-input" type="password" autocomplete="off" placeholder="GitHub Token (دارای دسترسی gist)" title="توکن شخصی گیت‌هاب (فقط روی همین دستگاه ذخیره می‌شود)" />
-      <input id="gistIdInput" class="gist-input" type="text" autocomplete="off" placeholder="Gist ID (اختیاری — خودکار ساخته/پیدا می‌شود)" title="شناسه Gist (در دستگاه دوم کافی است فقط توکن را بزنید؛ خودکار پیدا می‌شود)" />
+      <input id="gistTokenInput" class="gist-input" type="password" autocomplete="off" placeholder="GitHub Token (gist)" />
+      <input id="gistIdInput" class="gist-input" type="text" autocomplete="off" placeholder="Gist ID (اختیاری)" />
       <label style="display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--text-muted); cursor:pointer;">
         <input id="gistAutoToggle" type="checkbox" checked />
-        همگام‌سازی خودکار پس از هر تغییر و هنگام باز شدن
+        همگام‌سازی خودکار
       </label>
       <div style="display:flex; gap:4px;">
-        <button id="btnGistSyncNow" class="btn-primary" style="flex:1; font-size:10.5px; padding:5px 4px;" onclick="syncWithGitHubGistNow(true)">☁️ اتصال / همگام‌سازی</button>
-        <button id="btnGistDisconnect" class="btn-danger" style="display:none; font-size:10.5px; padding:5px 7px;" onclick="disconnectGitHubGist()" title="قطع اتصال همگام‌سازی در این دستگاه">قطع</button>
+        <button id="btnGistSyncNow" class="btn-primary" style="flex:1; font-size:10.5px; padding:5px 4px;" onclick="syncWithGitHubGistNow(true)">☁️ همگام‌سازی</button>
+        <button id="btnGistDisconnect" class="btn-danger" style="display:none; font-size:10.5px; padding:5px 7px;" onclick="disconnectGitHubGist()">قطع</button>
       </div>
     </div>
-    <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; flex-direction:column; gap:5px;">
-      <div style="font-size:11.5px; font-weight:700; color:var(--text-main);">💾 پشتیبان‌گیری و انتقال بین ویندوز، گوشی و تبلت</div>
-      <div style="display:flex; gap:5px;">
-        <button id="btnExport" style="flex:1; font-size:11px; padding:5px 4px;" title="دانلود فایل پشتیبان JSON">↓ دانلود فایل</button>
-        <button id="btnImport" style="flex:1; font-size:11px; padding:5px 4px;" title="انتخاب فایل JSON برای ادغام یا جایگزینی">↑ بازیابی / ادغام</button>
-      </div>
-      <div style="display:flex; gap:5px;">
-        <button id="btnCopyBackup" style="flex:1; font-size:11px; padding:5px 4px;" onclick="copyBackupToClipboard()" title="کپی کردن کل تنظیمات و علائم برای ارسال سریع در پیام‌رسان">📋 کپی متن پشتیبان</button>
-        <button id="btnPasteBackup" style="flex:1; font-size:11px; padding:5px 4px;" onclick="openPasteBackupModal()" title="جای‌گذاری متن پشتیبان کپی‌شده از دستگاه دیگر">📥 جای‌گذاری متن</button>
+
+    <div style="border-top:1px dashed var(--border); padding-top:7px; display:flex; flex-direction:column; gap:4px;">
+      <div style="display:flex; gap:4px;">
+        <button id="btnExport" style="flex:1; font-size:10.5px; padding:4px;" title="دانلود JSON">↓ خروجی</button>
+        <button id="btnImport" style="flex:1; font-size:10.5px; padding:4px;" title="بازیابی/ادغام JSON">↑ ورود</button>
+        <button id="btnCopyBackup" style="flex:1; font-size:10.5px; padding:4px;" onclick="copyBackupToClipboard()" title="کپی JSON">📋 کپی</button>
+        <button id="btnPasteBackup" style="flex:1; font-size:10.5px; padding:4px;" onclick="openPasteBackupModal()" title="جای‌گذاری JSON">📥 پیست</button>
       </div>
       <input id="importFile" type="file" accept=".json" style="display:none;" />
     </div>
-    <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۵۰</b></span>
-      <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11.5px; padding:4px 10px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()" title="پاکسازی کش کد برنامه و دریافت فوری آخرین نسخه از گیت‌هاب بدون پاک شدن یادداشت‌ها و ۶۰۴ صفحه">🔄 به‌روزرسانی نسخه</button>
+
+    <div style="border-top:1px dashed var(--border); padding-top:7px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+      <span style="font-size:11px; color:var(--text-muted);">نسخه <b>۵۲</b></span>
+      <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11px; padding:4px 9px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()">🔄 به‌روزرسانی نسخه</button>
     </div>
   </div>
 
@@ -10123,51 +10095,37 @@
         <div class="surah-header-ornate">
           <svg class="surah-frame-svg" viewBox="0 0 400 38" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="sgBg_${sId}" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
-                <stop offset="18%" stop-color="var(--bg-surface)" stop-opacity="0.92"/>
-                <stop offset="50%" stop-color="var(--bg-page)" stop-opacity="0.96"/>
-                <stop offset="82%" stop-color="var(--bg-surface)" stop-opacity="0.92"/>
-                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.22"/>
+              <linearGradient id="eslimiGold_${sId}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b45309" stop-opacity="0.92"/>
+                <stop offset="16%" stop-color="#d97706" stop-opacity="0.86"/>
+                <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.78"/>
+                <stop offset="84%" stop-color="#d97706" stop-opacity="0.86"/>
+                <stop offset="100%" stop-color="#b45309" stop-opacity="0.92"/>
+              </linearGradient>
+              <linearGradient id="eslimiCenter_${sId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--bg-page)" stop-opacity="0.98"/>
+                <stop offset="50%" stop-color="var(--bg-surface)" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="var(--bg-page)" stop-opacity="0.98"/>
               </linearGradient>
             </defs>
-            <!-- قاب اسلیمی قرآن‌های چاپی با حفظ دقیق ابعاد و فاصله‌ها -->
-            <path d="M 14 3.5
-                     L 386 3.5
-                     Q 394.5 3.5 396 12
-                     L 398 19
-                     L 396 26
-                     Q 394.5 34.5 386 34.5
-                     L 14 34.5
-                     Q 5.5 34.5 4 26
-                     L 2 19
-                     L 4 12
-                     Q 5.5 3.5 14 3.5 Z"
-                  fill="url(#sgBg_${sId})" stroke="var(--accent)" stroke-width="1.35" stroke-opacity="0.82"/>
-            <path d="M 22 7.2
-                     L 378 7.2
-                     Q 387.5 7.2 389.5 14.5
-                     L 391 19
-                     L 389.5 23.5
-                     Q 387.5 30.8 378 30.8
-                     L 22 30.8
-                     Q 12.5 30.8 10.5 23.5
-                     L 9 19
-                     L 10.5 14.5
-                     Q 12.5 7.2 22 7.2 Z"
-                  fill="none" stroke="var(--accent)" stroke-width="0.72" stroke-opacity="0.48" stroke-dasharray="6 2.5"/>
-            <g stroke="var(--accent)" stroke-opacity="0.72" fill="none">
-              <circle cx="19" cy="19" r="5.2" stroke-width="0.85"/>
-              <path d="M 14 19 Q 19 11 24 19 Q 19 27 14 19 Z" fill="var(--accent)" fill-opacity="0.14" stroke-width="0.7"/>
-              <circle cx="381" cy="19" r="5.2" stroke-width="0.85"/>
-              <path d="M 376 19 Q 381 11 386 19 Q 381 27 376 19 Z" fill="var(--accent)" fill-opacity="0.14" stroke-width="0.7"/>
+            <!-- قاب اسلیمی قرآن‌های چاپی (شمسه‌های دو طرف + کتیبه مرکزی با حفظ دقیق ارتفاع و فاصله‌ها) -->
+            <rect x="2" y="3" width="396" height="32" rx="6" fill="url(#eslimiGold_${sId})" stroke="#92400e" stroke-width="1.15"/>
+            <rect x="5" y="6" width="390" height="26" rx="4" fill="url(#eslimiCenter_${sId})" stroke="#b45309" stroke-width="0.75" stroke-opacity="0.72"/>
+            <!-- حاشیه اسلیمی طرفین -->
+            <path d="M 10 19 Q 22 8 36 19 Q 22 30 10 19 Z" fill="#0f766e" fill-opacity="0.22" stroke="#92400e" stroke-width="0.85"/>
+            <circle cx="23" cy="19" r="3" fill="#0f766e" fill-opacity="0.55" stroke="#92400e" stroke-width="0.6"/>
+            <path d="M 390 19 Q 378 8 364 19 Q 378 30 390 19 Z" fill="#0f766e" fill-opacity="0.22" stroke="#92400e" stroke-width="0.85"/>
+            <circle cx="377" cy="19" r="3" fill="#0f766e" fill-opacity="0.55" stroke="#92400e" stroke-width="0.6"/>
+            <!-- پیچک‌های اسلیمی ظریف در نوار بالا و پایین -->
+            <g fill="none" stroke="#b45309" stroke-width="0.7" stroke-opacity="0.68">
+              <path d="M 42 7.5 C 58 3, 74 12, 92 7.5 C 110 3, 126 12, 144 7.5 C 162 3, 180 12, 200 7.5 C 220 12, 238 3, 256 7.5 C 274 12, 290 3, 308 7.5 C 326 12, 342 3, 358 7.5"/>
+              <path d="M 42 30.5 C 58 35, 74 26, 92 30.5 C 110 35, 126 26, 144 30.5 C 162 35, 180 26, 200 30.5 C 220 26, 238 35, 256 30.5 C 274 26, 290 35, 308 30.5 C 326 26, 342 35, 358 30.5"/>
             </g>
-            <g stroke="var(--accent)" stroke-opacity="0.54" fill="none" stroke-width="0.75">
-              <path d="M 34 7.2 Q 48 2 62 7.2 Q 76 12.4 90 7.2 Q 104 2 118 7.2 Q 132 12.4 146 7.2 Q 160 2 174 7.2 Q 188 12.4 200 7.2 Q 212 12.4 226 7.2 Q 240 2 254 7.2 Q 268 12.4 282 7.2 Q 296 2 310 7.2 Q 324 12.4 338 7.2 Q 352 2 366 7.2"/>
-              <path d="M 34 30.8 Q 48 36 62 30.8 Q 76 25.6 90 30.8 Q 104 36 118 30.8 Q 132 25.6 146 30.8 Q 160 36 174 30.8 Q 188 25.6 200 30.8 Q 212 25.6 226 30.8 Q 240 36 254 30.8 Q 268 25.6 282 30.8 Q 296 36 310 30.8 Q 324 25.6 338 30.8 Q 352 36 366 30.8"/>
-            </g>
-            <path d="M 30 7.2 L 44 19 L 30 30.8" fill="none" stroke="var(--accent)" stroke-width="0.65" stroke-opacity="0.38"/>
-            <path d="M 370 7.2 L 356 19 L 370 30.8" fill="none" stroke="var(--accent)" stroke-width="0.65" stroke-opacity="0.38"/>
+            <!-- گل‌اسلیمی گوشه‌های کتیبه -->
+            <circle cx="11" cy="8.5" r="1.5" fill="#0f766e" fill-opacity="0.75"/>
+            <circle cx="389" cy="8.5" r="1.5" fill="#0f766e" fill-opacity="0.75"/>
+            <circle cx="11" cy="29.5" r="1.5" fill="#0f766e" fill-opacity="0.75"/>
+            <circle cx="389" cy="29.5" r="1.5" fill="#0f766e" fill-opacity="0.75"/>
           </svg>
           <span class="surah-header-title" style="font-family:'UthmanicHafs','Amiri Quran',serif !important;">سُورَةُ ${sName}</span>
         </div>
