@@ -1,5 +1,5 @@
-// Service Worker — مصحف حفظ قرآن ۱۴۰۵ (نسخه ۵۲ PWA آفلاین)
-const SHELL_CACHE = 'mushaf-hifz-1405-shell-v52';
+// Service Worker — مصحف حفظ قرآن ۱۴۰۵ (نسخه ۵۵ PWA آفلاین)
+const SHELL_CACHE = 'mushaf-hifz-1405-shell-v55';
 const ASSET_CACHE = 'mushaf-hifz-1405-assets-v1';
 
 const SHELL_FILES = [
