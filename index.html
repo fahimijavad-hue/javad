@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۶ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۷ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="مصحف ۱۴۰۵" />
-  <link rel="manifest" href="./manifest.webmanifest?v=46" />
-  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=46" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=46" />
-  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=46" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=46" />
+  <link rel="manifest" href="./manifest.webmanifest?v=47" />
+  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=47" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=47" />
+  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=47" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=47" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -4457,6 +4457,73 @@
       }
     }
 
+
+    /* ==================== نسخه ۴۷: کلیک مستقیم روی متن آیات + همگام‌سازی گیت‌هاب + موضوعات آماده ==================== */
+    .link-card-ayah.clickable-ayah {
+      cursor: pointer;
+      border-radius: 7px;
+      padding: 2px 4px;
+      margin: 0 -4px;
+      transition: background 0.14s ease;
+    }
+    .link-card-ayah.clickable-ayah:hover {
+      background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+    }
+    .link-meta-surah.clickable-meta,
+    .clickable-jump-area {
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+    .link-meta-surah.clickable-meta:hover,
+    .clickable-jump-area:hover {
+      color: var(--accent);
+    }
+    .mini-word {
+      cursor: pointer;
+    }
+    .mini-word:hover {
+      background: color-mix(in srgb, var(--accent-soft) 65%, transparent);
+      border-radius: 3px;
+    }
+
+    .gist-sync-card {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .gist-status-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+      border-radius: 8px;
+      padding: 4px 7px;
+    }
+    .gist-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9ca3af;
+      flex-shrink: 0;
+    }
+    .gist-dot.ok { background: #16a34a; }
+    .gist-dot.syncing { background: #d97706; animation: recPulse 0.9s infinite; }
+    .gist-dot.err { background: #dc2626; }
+    .gist-input {
+      width: 100%;
+      font-size: 10.5px;
+      padding: 4px 7px;
+      border-radius: 7px;
+      direction: ltr;
+      text-align: left;
+      cursor: text;
+    }
+
   </style>
 </head>
 <body data-theme="paper">
@@ -5142,6 +5209,23 @@
       <button id="btnStartBatchCache" class="btn-primary" style="flex:1;" onclick="startBatchPageCache()">دانلود و ذخیره این بازه</button>
       <button id="btnStopBatchCache" class="btn-danger" style="display:none;" onclick="stopBatchPageCache()">توقف</button>
     </div>
+    <div class="gist-sync-card">
+      <div style="font-size:11.5px; font-weight:700; color:var(--text-main);">☁️ همگام‌سازی خودکار ابری (GitHub Gist)</div>
+      <div class="gist-status-line">
+        <span id="gistSyncDot" class="gist-dot"></span>
+        <span id="gistSyncStatus" style="flex:1; overflow:hidden; text-overflow:ellipsis;">متصل نیست (توکن گیت‌هاب را وارد کنید)</span>
+      </div>
+      <input id="gistTokenInput" class="gist-input" type="password" autocomplete="off" placeholder="GitHub Token (دارای دسترسی gist)" title="توکن شخصی گیت‌هاب (فقط روی همین دستگاه ذخیره می‌شود)" />
+      <input id="gistIdInput" class="gist-input" type="text" autocomplete="off" placeholder="Gist ID (اختیاری — خودکار ساخته/پیدا می‌شود)" title="شناسه Gist (در دستگاه دوم کافی است فقط توکن را بزنید؛ خودکار پیدا می‌شود)" />
+      <label style="display:flex; align-items:center; gap:5px; font-size:10.5px; color:var(--text-muted); cursor:pointer;">
+        <input id="gistAutoToggle" type="checkbox" checked />
+        همگام‌سازی خودکار پس از هر تغییر و هنگام باز شدن
+      </label>
+      <div style="display:flex; gap:4px;">
+        <button id="btnGistSyncNow" class="btn-primary" style="flex:1; font-size:10.5px; padding:5px 4px;" onclick="syncWithGitHubGistNow(true)">☁️ اتصال / همگام‌سازی</button>
+        <button id="btnGistDisconnect" class="btn-danger" style="display:none; font-size:10.5px; padding:5px 7px;" onclick="disconnectGitHubGist()" title="قطع اتصال همگام‌سازی در این دستگاه">قطع</button>
+      </div>
+    </div>
     <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; flex-direction:column; gap:5px;">
       <div style="font-size:11.5px; font-weight:700; color:var(--text-main);">💾 پشتیبان‌گیری و انتقال بین ویندوز، گوشی و تبلت</div>
       <div style="display:flex; gap:5px;">
@@ -5155,7 +5239,7 @@
       <input id="importFile" type="file" accept=".json" style="display:none;" />
     </div>
     <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۶</b></span>
+      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۷</b></span>
       <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11.5px; padding:4px 10px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()" title="پاکسازی کش کد برنامه و دریافت فوری آخرین نسخه از گیت‌هاب بدون پاک شدن یادداشت‌ها و ۶۰۴ صفحه">🔄 به‌روزرسانی نسخه</button>
     </div>
   </div>
@@ -5473,6 +5557,28 @@
         <button style="font-size:11.5px; padding:6px 8px;" onclick="prefillTopicCurrentSpread()" title="پیشنهاد خودکار همین صفحاتی که اکنون باز است">📄 صفحات فعلی</button>
       </div>
 
+      <details class="topic-form-card" style="padding:8px 10px;" open>
+        <summary style="cursor:pointer; font-size:11.5px; font-weight:700; color:var(--accent);">📚 موضوع‌بندی آماده کل قرآن (۱۱۴ سوره · قابل ویرایش و حذف)</summary>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:7px;">
+          <div style="font-size:10.5px; color:var(--text-muted); line-height:1.55;">
+            شامل دسته‌های <b>حکایات</b>، <b>احکام</b>، <b>اعتقادات</b>، <b>اخلاق و تربیت</b>، <b>قیامت و معاد</b> و <b>دعا و مناجات</b>. پس از افزودن می‌توانید هر مورد را آزادانه ویرایش، تغییر رنگ یا حذف کنید.
+          </div>
+          <select id="presetTopicCatSelect" style="width:100%; font-size:11px;">
+            <option value="all">کل قرآن (همه ۶ دسته — ۱۱۴ سوره)</option>
+            <option value="حکایات">فقط دسته حکایات (غرق شدن فرعون، گاو بنی‌اسرائیل و...)</option>
+            <option value="احکام">فقط دسته احکام (روزه، حج، طلاق، ارث و...)</option>
+            <option value="اعتقادات">فقط دسته اعتقادات (آیةالکرسی، توحید، نور و...)</option>
+            <option value="اخلاق و تربیت">فقط دسته اخلاق و تربیت (لقمان، حجرات، عبادالرحمن و...)</option>
+            <option value="قیامت و معاد">فقط دسته قیامت و معاد (واقعه، الرحمن، نبأ و...)</option>
+            <option value="دعا و مناجات">فقط دسته دعا و مناجات (فاتحه، پایان بقره، یونس و...)</option>
+          </select>
+          <div style="display:flex; gap:5px;">
+            <button class="btn-primary" style="flex:1; font-size:11px; padding:6px;" onclick="loadPresetQuranTopics()">+ افزودن موضوع‌بندی</button>
+            <button class="btn-danger" style="font-size:10.5px; padding:6px 8px;" onclick="removePresetQuranTopics()" title="حذف موضوعات آماده (بدون دست زدن به موضوعات شخصی شما)">🗑 حذف آماده‌ها</button>
+          </div>
+        </div>
+      </details>
+
       <div class="topic-form-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong id="topicFormHeading" style="font-size:12px; color:var(--accent);">+ ثبت گروه موضوعی جدید</strong>
@@ -5485,11 +5591,12 @@
           <span style="font-size:11px; color:var(--text-muted); white-space:nowrap;">دسته‌بندی:</span>
           <input id="topicCategoryInput" list="topicCatSuggestions" type="text" placeholder="مثلاً: داستان‌ها، احکام، اعتقادات..." style="flex:1; cursor:text;" />
           <datalist id="topicCatSuggestions">
+            <option value="حکایات"></option>
             <option value="داستان‌ها"></option>
             <option value="احکام"></option>
             <option value="اعتقادات"></option>
-            <option value="اخلاق"></option>
-            <option value="قیامت"></option>
+            <option value="اخلاق و تربیت"></option>
+            <option value="قیامت و معاد"></option>
             <option value="دعا و مناجات"></option>
             <option value="متفرقه"></option>
           </datalist>
@@ -5733,7 +5840,6 @@
       </div>
       <div class="ql-col-actions">
         <button id="qlBtnToggleLink" class="ql-ico-btn" title="لینک دوطرفه در متشابهات من">🔗</button>
-        <button id="qlBtnJumpActive" class="ql-ico-btn" title="پرش به این صفحه در مصحف اصلی">↗</button>
         <button id="qlBtnReplayGlow" class="ql-ico-btn" title="نمایش مجدد جلوه نور آیه مشابه">✨</button>
         <button id="qlBtnOpenDrawer" class="ql-ico-btn" title="باز کردن کادر کامل سمت چپ"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button>
       </div>
@@ -6599,6 +6705,7 @@
             qariSpeed: p.qariSpeed !== undefined ? Math.max(1.0, Math.min(3.0, Math.round(Number(p.qariSpeed) * 5) / 5)) : 1.0,
             qariRepeat: p.qariRepeat !== undefined ? Number(p.qariRepeat) : 1,
             qariContinuous: p.qariContinuous !== undefined ? Boolean(p.qariContinuous) : true,
+            updatedAt: Number(p.updatedAt) || 0,
             hifzConfig: p.hifzConfig || { start: true, middle: true, end: true, num: true, edgeWords: 1 }
           };
         }
@@ -6648,8 +6755,13 @@
         num: hifzConfig.num,
         edgeWords: hifzConfig.edgeWords
       };
+      if (!_suppressGistDirty) {
+        userData.updatedAt = Date.now();
+        _gistLocalDirty = true;
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userData)); } catch (e) {}
       updateMyMutaBadge();
+      if (!_suppressGistDirty) scheduleGitHubGistAutoPush();
     }
 
     // ==================== IndexedDB Cache (کش دائمی صفحات، فونت‌ها و متن کل قرآن) ====================
@@ -10643,11 +10755,13 @@
             seenKeys.add(m.vk);
             const tgtInfo = corpusVerses.get(m.vk);
             const tgtLen = tgtInfo ? tgtInfo.normTokens.length : 99;
-            const isFull = (span.len >= srcLen * 0.8) || ((m.len || span.len) >= tgtLen * 0.8);
             const isPat = (m.kind === 'pattern' || m.kind === 'flex');
-            const phA = isFull ? '' : span.displayPhrase;
-            const phB = isFull ? '' : ((isPat && m.matchedPhrase) ? m.matchedPhrase : span.displayPhrase);
-            const diffStr = isFull
+            const hasExplicitPos = Array.isArray(m.matchedPositions) && m.matchedPositions.length > 0;
+            const isSrcFull = !hasExplicitPos && span.len >= srcLen;
+            const isTgtFull = !hasExplicitPos && ((m.len || span.len) >= tgtLen) && ((m.pos ?? 0) === 0);
+            const phA = isSrcFull ? '' : span.displayPhrase;
+            const phB = isTgtFull ? '' : ((isPat && m.matchedPhrase) ? m.matchedPhrase : span.displayPhrase);
+            const diffStr = (isSrcFull && isTgtFull)
               ? `تشابه کامل آیه (${toFaNum(m.pct)}٪)`
               : (isPat && m.matchedPhrase
                   ? `هم‌الگو (${toFaNum(m.pct)}٪): «${span.displayPhrase}» ⇄ «${m.matchedPhrase}»`
@@ -10658,6 +10772,10 @@
               diff: diffStr,
               myPhrase: phA,
               otherPhrase: phB,
+              otherPos: (typeof m.pos === 'number' && m.pos >= 0) ? m.pos : null,
+              otherLen: (typeof m.len === 'number' && m.len > 0) ? m.len : null,
+              otherPositions: hasExplicitPos ? [...m.matchedPositions] : null,
+              isTargetFull: isTgtFull,
               isPersonal: existingIdx !== -1,
               linkIndex: existingIdx,
               pct: m.pct,
@@ -10862,6 +10980,7 @@
         const wordsHtml = wordsInLine.map(item => {
           const displayText = useQcf ? item.codeV1 : (item.charType === 'end' ? `﴿${toFaNum(item.ayahNum)}﴾` : item.textUthmani);
           return `<span class="mini-word"
+            title="برای رفتن به این آیه لمس کنید"
             style="${wordFontDecl}"
             data-verse-key="${item.verseKey}"
             data-pos="${item.position}"
@@ -10951,8 +11070,7 @@
 
       const [osId, oaNum] = item.otherKey.split(':').map(Number);
       const osName = SURAH_MAP.get(osId)?.name || osId;
-      const jumpBtn = document.getElementById('qlBtnJumpActive');
-      if (jumpBtn) jumpBtn.title = `پرش به ${osName} ${toFaNum(oaNum)} (صفحه ${toFaNum(targetPage)})`;
+
 
       stage.innerHTML = `
         <div class="ql-mini-spread">
@@ -10982,15 +11100,53 @@
 
       const targetWordEls = Array.from(stage.querySelectorAll(`.mini-word[data-type="word"][data-verse-key="${item.otherKey}"]`));
       if (targetWordEls.length) {
-        if (!item.otherPhrase || !item.otherPhrase.trim()) {
-          targetWordEls.forEach(el => el.classList.add('mini-muta-phrase'));
-        } else {
+        let highlighted = false;
+        const tgtInfo = corpusVerses.get(item.otherKey);
+        const offset = (tgtInfo && tgtInfo.normTokens)
+          ? alignVisibleWordsToVerse(targetWordEls, tgtInfo.normTokens)
+          : 0;
+
+        if (Array.isArray(item.otherPositions) && item.otherPositions.length) {
+          for (const pos of item.otherPositions) {
+            const li = pos - offset;
+            if (li >= 0 && li < targetWordEls.length) {
+              targetWordEls[li].classList.add('mini-muta-phrase');
+              highlighted = true;
+            }
+          }
+        }
+
+        if (!highlighted && typeof item.otherPos === 'number' && item.otherPos >= 0 && typeof item.otherLen === 'number' && item.otherLen > 0) {
+          for (let pos = item.otherPos; pos < item.otherPos + item.otherLen; pos++) {
+            const li = pos - offset;
+            if (li >= 0 && li < targetWordEls.length) {
+              targetWordEls[li].classList.add('mini-muta-phrase');
+              highlighted = true;
+            }
+          }
+        }
+
+        if (!highlighted && item.otherPhrase && item.otherPhrase.trim()) {
           const idxs = findPhraseIndicesInWordEls(targetWordEls, item.otherPhrase);
           if (idxs && idxs.length) {
             idxs.forEach(i => targetWordEls[i].classList.add('mini-muta-phrase'));
+            highlighted = true;
           } else {
-            targetWordEls.forEach(el => el.classList.add('mini-muta-phrase'));
+            const phBases = new Set(tokenizeUthmani(item.otherPhrase).normTokens.map(flexBaseWord).filter(Boolean));
+            const softHits = [];
+            targetWordEls.forEach((el, i) => {
+              const fb = flexBaseWord(normalizeWord(el.dataset.text));
+              if (fb && phBases.has(fb)) softHits.push(i);
+            });
+            if (softHits.length) {
+              softHits.forEach(i => targetWordEls[i].classList.add('mini-muta-phrase'));
+              highlighted = true;
+            }
           }
+        }
+
+        if (!highlighted && (!item.otherPhrase || !item.otherPhrase.trim() || item.isTargetFull)) {
+          targetWordEls.forEach(el => el.classList.add('mini-muta-phrase'));
         }
       }
 
@@ -11032,7 +11188,7 @@
       currentQuickManuallyDragged = false;
 
       pop.classList.toggle('is-hover-mode', !pinned);
-      document.getElementById('qlBtnJumpActive').style.display = items.length ? 'inline-flex' : 'none';
+
       document.getElementById('qlBtnReplayGlow').style.display = items.length ? 'inline-flex' : 'none';
       updateQuickToggleLinkButton();
       syncInlineHighlightDots('qlWordHlRow', wordEl);
@@ -11619,10 +11775,12 @@
           const srcTotalLen = srcInfo ? srcInfo.normTokens.length : 99;
           const tgtInfo = corpusVerses.get(m.vk);
           const tgtTotalLen = tgtInfo ? tgtInfo.normTokens.length : 99;
-          const isFullMatch = (activeSpan.len >= srcTotalLen * 0.8) || ((m.len || activeSpan.len) >= tgtTotalLen * 0.8);
-          const phA = isFullMatch ? '' : activeSpan.displayPhrase;
-          const phB = isFullMatch ? '' : ((isPat && m.matchedPhrase) ? m.matchedPhrase : activeSpan.displayPhrase);
-          const pinNote = isFullMatch
+          const hasExpPos = Array.isArray(m.matchedPositions) && m.matchedPositions.length > 0;
+          const isSrcFullMatch = !hasExpPos && activeSpan.len >= srcTotalLen;
+          const isTgtFullMatch = !hasExpPos && ((m.len || activeSpan.len) >= tgtTotalLen) && ((m.pos ?? 0) === 0);
+          const phA = isSrcFullMatch ? '' : activeSpan.displayPhrase;
+          const phB = isTgtFullMatch ? '' : ((isPat && m.matchedPhrase) ? m.matchedPhrase : activeSpan.displayPhrase);
+          const pinNote = (isSrcFullMatch && isTgtFullMatch)
             ? `تشابه کامل آیه (${toFaNum(m.pct)}٪)`
             : (isPat && m.matchedPhrase
                 ? `هم‌الگو (${toFaNum(m.pct)}٪): «${activeSpan.displayPhrase}» ⇄ «${m.matchedPhrase}»`
@@ -11632,9 +11790,9 @@
           return `
             <div class="link-card" data-match-key="${m.vk}">
               <div class="link-card-head">
-                <div class="link-meta-left">
+                <div class="link-meta-left clickable-jump-area" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${m.vk}')">
                   <span class="match-num-badge">${toFaNum(idx + 1)}</span>
-                  <span class="link-meta-surah">${sName} ${toFaNum(aNum)}</span>
+                  <span class="link-meta-surah clickable-meta">${sName} ${toFaNum(aNum)}</span>
                   <span>·</span>
                   <span class="match-page-badge">${cachedPage ? 'ص ' + toFaNum(cachedPage) : '…'}</span>
                   <span>·</span>
@@ -11642,11 +11800,10 @@
                 </div>
                 <div class="link-inline-actions">
                   <button class="mini-act-btn ${isLinked ? 'is-linked' : ''}" title="${isLinked ? 'حذف لینک دوطرفه' : 'لینک دوطرفه در متشابهات من'}" onclick="toggleAutoLink('${m.vk}', '${escapeAttr(pinNote)}', '${escapeAttr(phA)}', '${escapeAttr(phB)}', '${escapeAttr(activeSpan.phraseKey)}')">${isLinked ? '✓' : '🔗'}</button>
-                  <button class="mini-act-btn jump-btn" title="پرش به این آیه" onclick="jumpToVerse('${m.vk}')">↗</button>
                 </div>
               </div>
               ${diffHint}
-              <div class="link-card-ayah ${ayahRen.qcf ? 'qcf-rendered' : ''}">${ayahRen.html}</div>
+              <div class="link-card-ayah clickable-ayah ${ayahRen.qcf ? 'qcf-rendered' : ''}" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${m.vk}')">${ayahRen.html}</div>
             </div>
           `;
         }).join('')}
@@ -11711,9 +11868,9 @@
         return `
           <div class="link-card" data-sem-key="${m.vk}">
             <div class="link-card-head">
-              <div class="link-meta-left">
+              <div class="link-meta-left clickable-jump-area" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${m.vk}')">
                 <span class="match-num-badge sem">${toFaNum(idx + 1)}</span>
-                <span class="link-meta-surah">${sName} ${toFaNum(aNum)}</span>
+                <span class="link-meta-surah clickable-meta">${sName} ${toFaNum(aNum)}</span>
                 <span>·</span>
                 <span class="sem-page-badge">${cachedPage ? 'ص ' + toFaNum(cachedPage) : '…'}</span>
                 <span>·</span>
@@ -11721,11 +11878,10 @@
               </div>
               <div class="link-inline-actions">
                 <button class="mini-act-btn ${isLinked ? 'is-linked' : ''}" title="${isLinked ? 'حذف لینک دوطرفه' : 'لینک دوطرفه در متشابهات من'}" onclick="toggleAutoLink('${m.vk}', 'معنایی (${toFaNum(m.pct)}٪): ${escapeAttr(themes)}', '', '', null)">${isLinked ? '✓' : '🔗'}</button>
-                <button class="mini-act-btn jump-btn" title="پرش به این آیه" onclick="jumpToVerse('${m.vk}')">↗</button>
               </div>
             </div>
             ${themes ? `<div class="link-card-diff">${escapeHtml(themes)}</div>` : ''}
-            <div class="link-card-ayah ${ayahRen.qcf ? 'qcf-rendered' : ''}">${ayahRen.html}</div>
+            <div class="link-card-ayah clickable-ayah ${ayahRen.qcf ? 'qcf-rendered' : ''}" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${m.vk}')">${ayahRen.html}</div>
           </div>
         `;
       }).join('');
@@ -11856,14 +12012,13 @@
         return `
           <div class="link-card">
             <div class="link-card-head">
-              <div class="link-meta-left">
+              <div class="link-meta-left clickable-jump-area" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${item.otherKey}')">
                 <span class="match-num-badge manual">${toFaNum(idx + 1)}</span>
-                <span class="link-meta-surah">${sName} ${toFaNum(aNum)}</span>
+                <span class="link-meta-surah clickable-meta">${sName} ${toFaNum(aNum)}</span>
                 ${vData.page ? `<span>·</span><span>ص ${toFaNum(vData.page)}</span>` : ''}
               </div>
               <div class="link-inline-actions">
                 <button class="mini-act-btn" title="${item.diff ? 'ویرایش یادداشت این لینک' : 'افزودن یادداشت برای این لینک'}" onclick="editMyLinkDiff(${item.index})">✎</button>
-                <button class="mini-act-btn jump-btn" title="پرش به این آیه" onclick="jumpToVerse('${item.otherKey}')">↗</button>
                 <button class="mini-act-btn del-btn" title="حذف کل لینک دوطرفه" onclick="removeLink(${item.index})">✕</button>
               </div>
             </div>
@@ -11874,7 +12029,7 @@
                 <button class="mini-act-btn del-btn" title="حذف فقط این یادداشت (بدون حذف لینک)" onclick="clearLinkDiff(${item.index})">✕</button>
               </span>
             </div>` : ''}
-            <div class="link-card-ayah ${ayahRen.qcf ? 'qcf-rendered' : ''}">${ayahRen.html}</div>
+            <div class="link-card-ayah clickable-ayah ${ayahRen.qcf ? 'qcf-rendered' : ''}" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${item.otherKey}')">${ayahRen.html}</div>
           </div>
         `;
       }));
@@ -12024,8 +12179,8 @@
                   <button class="mini-act-btn del-btn" title="حذف لینک" onclick="removeLink(${item.index})">✕</button>
                 </div>
               </div>
-              <div class="link-card-ayah ${renA.qcf ? 'qcf-rendered' : ''}">${renA.html}</div>
-              <div class="link-card-ayah ${renB.qcf ? 'qcf-rendered' : ''}">${renB.html}</div>
+              <div class="link-card-ayah clickable-ayah ${renA.qcf ? 'qcf-rendered' : ''}" title="برای رفتن به آیه اول لمس کنید" onclick="jumpToVerse('${item.a}')">${renA.html}</div>
+              <div class="link-card-ayah clickable-ayah ${renB.qcf ? 'qcf-rendered' : ''}" title="برای رفتن به آیه دوم لمس کنید" onclick="jumpToVerse('${item.b}')">${renB.html}</div>
               ${item.diff ? `<div class="link-diff-row">
                 <span class="link-diff-text">${escapeHtml(item.diff)}</span>
                 <span class="link-diff-btns">
@@ -12108,14 +12263,13 @@
       container.innerHTML = entries.map(([vk, txt]) => `
         <div class="link-card">
           <div class="link-card-head">
-            <span class="link-meta-surah">${formatVerseTitle(vk)}</span>
+            <span class="link-meta-surah clickable-meta" title="برای رفتن به آیه لمس کنید" onclick="jumpToVerse('${vk}')">${formatVerseTitle(vk)}</span>
             <div class="link-inline-actions">
               <button class="mini-act-btn" title="ویرایش یادداشت" onclick="openAyahDrawer('${vk}', null, null, 'manual')">✎</button>
-              <button class="mini-act-btn jump-btn" title="پرش به آیه" onclick="jumpToVerse('${vk}')">↗</button>
               <button class="mini-act-btn del-btn" title="حذف یادداشت" onclick="deleteNoteForVerse('${vk}')">✕</button>
             </div>
           </div>
-          <div style="font-size:12.5px; color:var(--text-main); white-space:pre-wrap; line-height:1.7;">${escapeHtml(txt)}</div>
+          <div class="clickable-jump-area" title="برای رفتن به آیه لمس کنید" onclick="jumpToVerse('${vk}')" style="font-size:12.5px; color:var(--text-main); white-space:pre-wrap; line-height:1.7;">${escapeHtml(txt)}</div>
         </div>
       `).join('');
     }
@@ -12151,17 +12305,14 @@
         const ren = renderVerseWithQcf(vk, null);
         const badges = [...new Set(colors)].map(c => `<span style="font-size:11px; padding:1px 6px; border-radius:999px; background:var(--hl-${c});">${colorNames[c] || c}</span>`).join(' ');
         return `
-          <div class="link-card">
+          <div class="link-card" style="cursor:pointer;" title="برای رفتن به این آیه لمس کنید" onclick="jumpToVerse('${vk}')">
             <div class="link-card-head">
               <div class="link-meta-left">
-                <span class="link-meta-surah">${formatVerseTitle(vk)}</span>
+                <span class="link-meta-surah clickable-meta">${formatVerseTitle(vk)}</span>
                 <div>${badges}</div>
               </div>
-              <div class="link-inline-actions">
-                <button class="mini-act-btn jump-btn" title="پرش به آیه" onclick="jumpToVerse('${vk}')">↗</button>
-              </div>
             </div>
-            <div class="link-card-ayah ${ren.qcf ? 'qcf-rendered' : ''}">${ren.html}</div>
+            <div class="link-card-ayah clickable-ayah ${ren.qcf ? 'qcf-rendered' : ''}">${ren.html}</div>
           </div>
         `;
       }));
@@ -15490,16 +15641,15 @@
           const sId = getCurrentSurahIdForPage(n.page);
           const sName = SURAH_MAP.get(sId)?.name || '';
           return `
-            <div class="link-card" style="padding:6px 8px;">
+            <div class="link-card" style="padding:6px 8px; cursor:pointer;" title="برای رفتن به این صفحه لمس کنید" onclick="currentPage=${n.page}; closeAllDrawers(); renderSpread();">
               <div class="link-card-head">
                 <div class="link-meta-left">
-                  <span class="link-meta-surah">صفحه ${toFaNum(n.page)} (${sName})</span>
+                  <span class="link-meta-surah clickable-meta">صفحه ${toFaNum(n.page)} (${sName})</span>
                   <span>·</span>
                   <span style="color:#dc2626; font-weight:600;">${tags.join(' · ')}</span>
                 </div>
                 <div class="link-inline-actions">
-                  <button class="mini-act-btn" title="ثبت مرور +۱" onclick="adjustPageReview(${n.page}, 1)">+۱</button>
-                  <button class="mini-act-btn jump-btn" title="رفتن به صفحه" onclick="currentPage=${n.page}; closeAllDrawers(); renderSpread();">↗</button>
+                  <button class="mini-act-btn" title="ثبت مرور +۱" onclick="event.stopPropagation(); adjustPageReview(${n.page}, 1)">+۱</button>
                 </div>
               </div>
             </div>
@@ -15516,20 +15666,19 @@
           const sId = getCurrentSurahIdForPage(e.page);
           const sName = SURAH_MAP.get(sId)?.name || '';
           return `
-            <div class="link-card" style="padding:6px 8px;">
+            <div class="link-card" style="padding:6px 8px; cursor:pointer;" title="برای رفتن به این صفحه لمس کنید" onclick="currentPage=${e.page}; closeAllDrawers(); renderSpread();">
               <div class="link-card-head">
                 <div class="link-meta-left">
-                  <span class="link-meta-surah">صفحه ${toFaNum(e.page)} (${sName})</span>
+                  <span class="link-meta-surah clickable-meta">صفحه ${toFaNum(e.page)} (${sName})</span>
                   <span>·</span>
                   <span>${toFaNum(e.count)} بار</span>
                   <span>·</span>
                   <span>${formatShamsiDate(e.lastTs)}</span>
                 </div>
                 <div class="link-inline-actions">
-                  <button class="mini-act-btn" title="افزایش مرور" onclick="adjustPageReview(${e.page}, 1)">+</button>
-                  <button class="mini-act-btn" title="کاهش مرور" onclick="adjustPageReview(${e.page}, -1)">−</button>
-                  <button class="mini-act-btn del-btn" title="بازنشانی (صفر کردن) مرور این صفحه" onclick="resetSinglePageReview(${e.page})">↺</button>
-                  <button class="mini-act-btn jump-btn" title="رفتن به صفحه" onclick="currentPage=${e.page}; closeAllDrawers(); renderSpread();">↗</button>
+                  <button class="mini-act-btn" title="افزایش مرور" onclick="event.stopPropagation(); adjustPageReview(${e.page}, 1)">+</button>
+                  <button class="mini-act-btn" title="کاهش مرور" onclick="event.stopPropagation(); adjustPageReview(${e.page}, -1)">−</button>
+                  <button class="mini-act-btn del-btn" title="بازنشانی (صفر کردن) مرور این صفحه" onclick="event.stopPropagation(); resetSinglePageReview(${e.page})">↺</button>
                 </div>
               </div>
             </div>
@@ -15946,12 +16095,11 @@
           <div class="link-card" style="cursor:pointer;" onclick="jumpToVerse('${h.vk}')">
             <div class="link-card-head">
               <div class="link-meta-left">
-                <span class="link-meta-surah">سورة ${sName} · آیه ${toFaNum(aNum)}</span>
+                <span class="link-meta-surah clickable-meta">سورة ${sName} · آیه ${toFaNum(aNum)}</span>
                 ${pg ? `<span>·</span><span>ص ${toFaNum(pg)}</span>` : ''}
               </div>
-              <span class="mini-act-btn jump-btn">↗</span>
             </div>
-            <div class="link-card-ayah" style="font-family:'UthmanicHafs','Amiri Quran',serif !important; font-size:17.5px;">${arHtml}</div>
+            <div class="link-card-ayah clickable-ayah" style="font-family:'UthmanicHafs','Amiri Quran',serif !important; font-size:17.5px;">${arHtml}</div>
             ${faHtml}
           </div>
         `;
@@ -16451,15 +16599,14 @@
         if (t.showTitleTag ?? t.showMarginBar) modes.push('عنوان روی صفحه');
         const catChip = t.category ? `<span style="font-size:9.5px; padding:1px 5px; border-radius:999px; background:var(--accent-soft); color:var(--accent);">${escapeHtml(t.category)}</span>` : '';
         return `
-          <div class="link-card" style="padding:7px 9px; border-right:4px solid ${escapeAttr(t.borderColor || '#0f766e')};">
+          <div class="link-card" style="padding:7px 9px; border-right:4px solid ${escapeAttr(t.borderColor || '#0f766e')}; cursor:pointer;" title="برای رفتن به این موضوع لمس کنید" onclick="jumpToTopicById('${t.id}')">
             <div class="link-card-head">
               <div class="link-meta-left">
-                <span class="link-meta-surah">${escapeHtml(t.title || formatTopicRangeLabel(t))}</span>
+                <span class="link-meta-surah clickable-meta">${escapeHtml(t.title || formatTopicRangeLabel(t))}</span>
                 ${catChip}
               </div>
               <div class="link-inline-actions">
-                <button class="mini-act-btn" title="ویرایش (و حذف با تأیید)" onclick="editTopicById('${t.id}')">✎</button>
-                <button class="mini-act-btn jump-btn" title="پرش به این موضوع" onclick="jumpToTopicById('${t.id}')">↗</button>
+                <button class="mini-act-btn" title="ویرایش (و حذف با تأیید)" onclick="event.stopPropagation(); editTopicById('${t.id}')">✎</button>
               </div>
             </div>
             <div style="font-size:10.5px; color:var(--text-muted);">${formatTopicRangeLabel(t)} · ${modes.join(' + ')}</div>
@@ -17430,6 +17577,406 @@
       });
     }
 
+    // ==================== موضوع‌بندی آماده کل قرآن (۱۱۴ سوره — قابل ویرایش و حذف کامل) ====================
+    const PRESET_TOPIC_CAT_COLORS = {"حکایات": "#b45309", "احکام": "#0f766e", "اعتقادات": "#2563eb", "اخلاق و تربیت": "#059669", "قیامت و معاد": "#9333ea", "دعا و مناجات": "#dc2626"};
+    const PRESET_QURAN_TOPICS = [["p_1_1", "حمد و دعای هدایت (فاتحه)", "دعا و مناجات", "1:1", "1:7"], ["p_2_1", "اوصاف متقین، کافران و منافقان", "اعتقادات", "2:1", "2:20"], ["p_2_2", "توحید، معجزه قرآن و آفرینش", "اعتقادات", "2:21", "2:29"], ["p_2_3", "آفرینش حضرت آدم و سجده فرشتگان", "حکایات", "2:30", "2:39"], ["p_2_4", "غرق شدن فرعون و نعمت‌های بنی‌اسرائیل", "حکایات", "2:49", "2:61"], ["p_2_5", "گاو بنی‌اسرائیل", "حکایات", "2:67", "2:74"], ["p_2_6", "هاروت و ماروت و سحر بابل", "حکایات", "2:102", "2:103"], ["p_2_7", "ساخت کعبه و دعای ابراهیم و اسماعیل", "دعا و مناجات", "2:124", "2:129"], ["p_2_8", "تغییر قبله به کعبه", "احکام", "2:142", "2:150"], ["p_2_9", "صبر در بلا و سعی صفا و مروه", "اخلاق و تربیت", "2:153", "2:158"], ["p_2_10", "قصاص و وصیت", "احکام", "2:178", "2:182"], ["p_2_11", "احکام روزه و ماه رمضان", "احکام", "2:183", "2:187"], ["p_2_12", "احکام حج و عمره", "احکام", "2:196", "2:203"], ["p_2_13", "احکام ازدواج، طلاق و عده", "احکام", "2:221", "2:237"], ["p_2_14", "داستان طالوت و جالوت", "حکایات", "2:246", "2:251"], ["p_2_15", "آیةالکرسی", "اعتقادات", "2:255", "2:257"], ["p_2_16", "مناظره ابراهیم با نمرود و عزیر", "حکایات", "2:258", "2:260"], ["p_2_17", "آداب انفاق در راه خدا", "اخلاق و تربیت", "2:261", "2:274"], ["p_2_18", "حرمت ربا و احکام قرض و دَین", "احکام", "2:275", "2:283"], ["p_2_19", "دعای پایانی سوره بقره", "دعا و مناجات", "2:285", "2:286"], ["p_3_1", "آیات محکم و متشابه و دعای ثبات قدم", "اعتقادات", "3:7", "3:9"], ["p_3_2", "داستان حضرت مریم، زکریا و عیسی", "حکایات", "3:33", "3:60"], ["p_3_3", "آیه مباهله", "حکایات", "3:61", "3:63"], ["p_3_4", "وحدت اسلامی و امر به معروف", "اخلاق و تربیت", "3:102", "3:110"], ["p_3_5", "غزوه بدر و احد", "حکایات", "3:121", "3:175"], ["p_3_6", "تفکر در آفرینش و دعای اولوالالباب", "دعا و مناجات", "3:190", "3:195"], ["p_4_1", "حقوق یتیمان و عدالت در خانواده", "احکام", "4:1", "4:10"], ["p_4_2", "احکام ارث", "احکام", "4:11", "4:12"], ["p_4_3", "محرمات ازدواج و حقوق همسران", "احکام", "4:19", "4:25"], ["p_4_4", "وضو، تیمم و آداب نماز", "احکام", "4:43", "4:43"], ["p_4_5", "امانت‌داری و عدالت در قضاوت", "اخلاق و تربیت", "4:58", "4:59"], ["p_4_6", "احکام قتل عمد و خطا (دیه و کفاره)", "احکام", "4:92", "4:93"], ["p_4_7", "نماز خوف و قصر در سفر", "احکام", "4:101", "4:103"], ["p_5_1", "حلال و حرام در خوراکی‌ها و شکار", "احکام", "5:1", "5:5"], ["p_5_2", "آیه وضو، غسل و تیمم", "احکام", "5:6", "5:6"], ["p_5_3", "داستان بنی‌اسرائیل و سرزمین مقدس", "حکایات", "5:20", "5:26"], ["p_5_4", "داستان هابیل و قابیل", "حکایات", "5:27", "5:32"], ["p_5_5", "حد محاربه و سرقت", "احکام", "5:33", "5:39"], ["p_5_6", "آیه ولایت و تبلیغ (غدیر)", "اعتقادات", "5:55", "5:67"], ["p_5_7", "کفاره سوگند، حرمت شراب و قمار", "احکام", "5:89", "5:96"], ["p_5_8", "نزول مائده آسمانی بر حواریون", "حکایات", "5:110", "5:115"], ["p_6_1", "توحید در آفرینش و علم غیب الهی", "اعتقادات", "6:59", "6:73"], ["p_6_2", "استدلال توحیدی حضرت ابراهیم", "حکایات", "6:74", "6:83"], ["p_6_3", "ده فرمان اخلاقی و اجتماعی قرآن", "اخلاق و تربیت", "6:151", "6:153"], ["p_7_1", "آفرینش آدم و وسوسه شیطان", "حکایات", "7:11", "7:25"], ["p_7_2", "آداب پوشش و پرهیز از اسراف", "اخلاق و تربیت", "7:26", "7:32"], ["p_7_3", "گفتگوی بهشتیان، دوزخیان و اصحاب اعراف", "قیامت و معاد", "7:44", "7:51"], ["p_7_4", "داستان نوح، هود، صالح، لوط و شعیب", "حکایات", "7:59", "7:93"], ["p_7_5", "موسی، فرعون، ساحران و میقات طور", "حکایات", "7:103", "7:156"], ["p_7_6", "اصحاب سبت (آزمایش ماهی‌گیری)", "حکایات", "7:163", "7:166"], ["p_7_7", "پیمان فطرت (عالم ذر) و بلعم باعورا", "اعتقادات", "7:172", "7:177"], ["p_8_1", "غزوه بدر و یاری فرشتگان", "حکایات", "8:5", "8:19"], ["p_8_2", "احکام خمس و غنائم", "احکام", "8:41", "8:41"], ["p_9_1", "برائت از مشرکان و غزوه حنین", "حکایات", "9:1", "9:27"], ["p_9_2", "ماجرای غار ثور و هجرت", "حکایات", "9:40", "9:40"], ["p_9_3", "مصارف هشت‌گانه زکات", "احکام", "9:60", "9:60"], ["p_9_4", "مسجد ضرار و غزوه تبوک", "حکایات", "9:107", "9:118"], ["p_10_1", "توحید، معاد و حقیقت دنیا", "اعتقادات", "10:1", "10:24"], ["p_10_2", "غرق شدن فرعون و نجات قوم یونس", "حکایات", "10:75", "10:98"], ["p_11_1", "داستان کشتی حضرت نوح و پسرش", "حکایات", "11:25", "11:49"], ["p_11_2", "داستان هود، صالح، ابراهیم، لوط و شعیب", "حکایات", "11:50", "11:95"], ["p_12_1", "خواب یوسف و افتادن در چاه", "حکایات", "12:4", "12:20"], ["p_12_2", "عفت حضرت یوسف و زندان مصر", "حکایات", "12:21", "12:53"], ["p_12_3", "عزیز مصر شدن یوسف و دیدار با یعقوب", "حکایات", "12:54", "12:101"], ["p_13_1", "نشانه‌های توحید در طبیعت و آرامش با یاد خدا", "اعتقادات", "13:1", "13:29"], ["p_14_1", "شکرگزاری و مثال شجره طیبه", "اخلاق و تربیت", "14:7", "14:27"], ["p_14_2", "دعای حضرت ابراهیم برای مکه و فرزندانش", "دعا و مناجات", "14:35", "14:41"], ["p_15_1", "حفظ قرآن و داستان آدم و ابلیس", "حکایات", "15:9", "15:44"], ["p_15_2", "مهمانان ابراهیم، قوم لوط و اصحاب حجر", "حکایات", "15:51", "15:84"], ["p_16_1", "نعمت‌های الهی و شگفتی زنبور عسل", "اعتقادات", "16:1", "16:69"], ["p_16_2", "فرمان به عدل و احسان و حکمت در دعوت", "اخلاق و تربیت", "16:90", "16:128"], ["p_17_1", "معراج پیامبر و احسان به والدین", "اخلاق و تربیت", "17:1", "17:39"], ["p_17_2", "اوقات نماز، نماز شب و عظمت قرآن", "احکام", "17:78", "17:89"], ["p_18_1", "داستان اصحاب کهف", "حکایات", "18:9", "18:26"], ["p_18_2", "داستان صاحب دو باغ (صاحب جنتین)", "حکایات", "18:32", "18:44"], ["p_18_3", "داستان حضرت موسی و خضر", "حکایات", "18:60", "18:82"], ["p_18_4", "داستان ذوالقرنین و سد یأجوج و مأجوج", "حکایات", "18:83", "18:98"], ["p_19_1", "دعای زکریا و ولادت یحیی و عیسی", "حکایات", "19:1", "19:40"], ["p_19_2", "داستان ابراهیم و پیامبران الهی", "حکایات", "19:41", "19:65"], ["p_20_1", "بعثت موسی در وادی طوی و دعای شرح صدر", "دعا و مناجات", "20:9", "20:36"], ["p_20_2", "موسی، فرعون، ساحران و گوساله سامری", "حکایات", "20:37", "20:98"], ["p_21_1", "ابراهیم و شکستن بت‌ها", "حکایات", "21:51", "21:73"], ["p_21_2", "داستان ایوب و دعای حضرت یونس", "دعا و مناجات", "21:83", "21:90"], ["p_22_1", "زلزله قیامت و مراحل آفرینش انسان", "قیامت و معاد", "22:1", "22:7"], ["p_22_2", "فلسفه و مناسک حج و قربانی", "احکام", "22:26", "22:37"], ["p_23_1", "اوصاف مؤمنان رستگار", "اخلاق و تربیت", "23:1", "23:11"], ["p_23_2", "مراحل خلقت جنین و حسرت هنگام مرگ", "قیامت و معاد", "23:12", "23:16"], ["p_24_1", "احکام حد زنا، قذف، لعان و ماجرای افک", "احکام", "24:1", "24:20"], ["p_24_2", "آداب ورود به خانه و حجاب و عفاف", "احکام", "24:27", "24:33"], ["p_24_3", "آیه نور و نشانه‌های قدرت الهی", "اعتقادات", "24:35", "24:46"], ["p_25_1", "اوصاف عبادالرحمن", "اخلاق و تربیت", "25:63", "25:77"], ["p_26_1", "داستان موسی و فرعون و ابراهیم و نوح", "حکایات", "26:10", "26:122"], ["p_26_2", "داستان هود، صالح، لوط و شعیب", "حکایات", "26:123", "26:191"], ["p_27_1", "سلیمان، هدهد و ملکه سبا", "حکایات", "27:15", "27:44"], ["p_28_1", "تولد موسی، مدین و هلاکت فرعون", "حکایات", "28:1", "28:42"], ["p_28_2", "داستان قارون و فرو رفتن در زمین", "حکایات", "28:76", "28:82"], ["p_29_1", "سنت آزمایش الهی و داستان نوح و ابراهیم", "اخلاق و تربیت", "29:1", "29:45"], ["p_30_1", "پیشگویی پیروزی روم و نشانه‌های توحید (فطرت)", "اعتقادات", "30:1", "30:30"], ["p_31_1", "اندرزهای حکیمانه لقمان به فرزندش", "اخلاق و تربیت", "31:12", "31:19"], ["p_32_1", "تدبیر آفرینش، شب‌زنده‌داری و معاد", "اعتقادات", "32:1", "32:22"], ["p_33_1", "غزوه احزاب (خندق)", "حکایات", "33:9", "33:27"], ["p_33_2", "آیه تطهیر، حجاب و صلوات بر پیامبر", "احکام", "33:32", "33:59"], ["p_34_1", "داستان داوود، سلیمان و سیل عرم قوم سبا", "حکایات", "34:10", "34:21"], ["p_35_1", "نشانه‌های توحید و عظمت علمای باخشیت", "اعتقادات", "35:1", "35:28"], ["p_36_1", "داستان اصحاب قریه (حبیب نجار)", "حکایات", "36:13", "36:32"], ["p_36_2", "دلایل معاد و قدرت «کن فیکون»", "قیامت و معاد", "36:77", "36:83"], ["p_37_1", "ذبح اسماعیل و داستان پیامبران در صافات", "حکایات", "37:75", "37:148"], ["p_38_1", "داستان داوود، سلیمان و صبر ایوب", "حکایات", "38:17", "38:44"], ["p_39_1", "آیه امید به رحمت خدا و صحنه‌های قیامت", "قیامت و معاد", "39:53", "39:75"], ["p_40_1", "داستان مؤمن آل فرعون", "حکایات", "40:23", "40:46"], ["p_41_1", "استقامت مؤمنان و دفع بدی با نیکی", "اخلاق و تربیت", "41:30", "41:36"], ["p_42_1", "مشورت، گذشت و اوصاف مؤمنان در شوری", "اخلاق و تربیت", "42:36", "42:43"], ["p_43_1", "غفلت از یاد خدا و داستان موسی و عیسی", "اعتقادات", "43:36", "43:65"], ["p_44_1", "شب قدر و عذاب قوم فرعون", "حکایات", "44:1", "44:33"], ["p_45_1", "نشانه‌های الهی و زانو زدن امت‌ها در قیامت", "قیامت و معاد", "45:1", "45:37"], ["p_46_1", "نیکی به والدین و داستان قوم عاد", "اخلاق و تربیت", "46:15", "46:26"], ["p_47_1", "احکام جهاد، اسیران و تدبر در قرآن", "احکام", "47:1", "47:24"], ["p_48_1", "صلح حدیبیه و بیعت رضوان", "حکایات", "48:1", "48:29"], ["p_49_1", "آداب اجتماعی: پرهیز از غیبت، تجسس و تمسخر", "اخلاق و تربیت", "49:1", "49:18"], ["p_50_1", "احاطه علم خدا، مرگ و روز قیامت (سوره ق)", "قیامت و معاد", "50:1", "50:45"], ["p_51_1", "مهمانان ابراهیم و هدف آفرینش انسان", "حکایات", "51:24", "51:58"], ["p_52_1", "سوگند به طور و نعمت‌های بهشتیان", "قیامت و معاد", "52:1", "52:28"], ["p_53_1", "معراج پیامبر و اصل مسئولیت فردی", "اعتقادات", "53:1", "53:42"], ["p_54_1", "شق‌القمر و سرگذشت اقوام پیشین", "حکایات", "54:1", "54:42"], ["p_55_1", "نعمت‌های دنیا و آخرت (سوره الرحمن)", "قیامت و معاد", "55:1", "55:78"], ["p_56_1", "گروه‌های سه‌گانه در قیامت (سوره واقعه)", "قیامت و معاد", "56:1", "56:96"], ["p_57_1", "تسبیح موجودات، انفاق و پرهیز از دلبستگی به دنیا", "اخلاق و تربیت", "57:1", "57:29"], ["p_58_1", "احکام ظهار و آداب مجالس و نجوا", "احکام", "58:1", "58:13"], ["p_59_1", "اخراج بنی‌نضیر، احکام فیء و اسماء حسنی", "احکام", "59:1", "59:24"], ["p_60_1", "آداب رابطه با غیرمسلمانان و بیعت زنان", "احکام", "60:1", "60:13"], ["p_61_1", "هماهنگی گفتار و عمل و جهاد در راه خدا", "اخلاق و تربیت", "61:1", "61:14"], ["p_62_1", "احکام و آداب نماز جمعه", "احکام", "62:9", "62:11"], ["p_63_1", "نشانه‌های منافقان و توصیه به انفاق", "اخلاق و تربیت", "63:1", "63:11"], ["p_64_1", "تغابن در قیامت و هشدار درباره فریب مال", "قیامت و معاد", "64:1", "64:18"], ["p_65_1", "احکام طلاق، عده و نفقه", "احکام", "65:1", "65:12"], ["p_66_1", "تذکر به همسران پیامبر و مثل آسیه و مریم", "حکایات", "66:1", "66:12"], ["p_67_1", "حکومت الهی و شگفتی آفرینش آسمان‌ها (ملک)", "اعتقادات", "67:1", "67:30"], ["p_68_1", "اخلاق عظیم پیامبر و داستان اصحاب باغ", "حکایات", "68:1", "68:33"], ["p_69_1", "وقوع قیامت و دریافت نامه اعمال (حاقه)", "قیامت و معاد", "69:1", "69:52"], ["p_70_1", "وصف قیامت و صفات نمازگزاران راستین", "قیامت و معاد", "70:1", "70:44"], ["p_71_1", "دعوت و مناجات حضرت نوح", "حکایات", "71:1", "71:28"], ["p_72_1", "ایمان گروهی از جنیان به قرآن (سوره جن)", "حکایات", "72:1", "72:28"], ["p_73_1", "آداب نماز شب و ترتیل قرآن (مزمل)", "اخلاق و تربیت", "73:1", "73:20"], ["p_74_1", "آغاز دعوت، پاکیزگی و سرنوشت مجرمان (مدثر)", "قیامت و معاد", "74:1", "74:56"], ["p_75_1", "سوگند به نفس لوامه و صحنه جان دادن (قیامت)", "قیامت و معاد", "75:1", "75:40"], ["p_76_1", "اطعام ابرار و نعمت‌های بهشتی (انسان)", "اخلاق و تربیت", "76:1", "76:31"], ["p_77_1", "تهدید مکذبان و نشانه‌های قیامت (مرسلات)", "قیامت و معاد", "77:1", "77:50"], ["p_78_1", "خبر بزرگ قیامت و پاداش متقین (نبأ)", "قیامت و معاد", "78:1", "78:40"], ["p_79_1", "قبض ارواح، داستان موسی و فرعون و قیامت (نازعات)", "قیامت و معاد", "79:1", "79:46"], ["p_80_1", "ارزش طالب حقیقت و فرار انسان در قیامت (عبس)", "اخلاق و تربیت", "80:1", "80:42"], ["p_81_1", "دگرگونی جهان در قیامت و عظمت وحی (تکویر)", "قیامت و معاد", "81:1", "81:29"], ["p_82_1", "گناه ناسپاسی و فرشتگان نویسنده اعمال (انفطار)", "قیامت و معاد", "82:1", "82:19"], ["p_83_1", "نکوهش کم‌فروشی و سرنوشت نیکان و بدان (مطففین)", "اخلاق و تربیت", "83:1", "83:36"], ["p_84_1", "شکافتن آسمان و حساب آسان و سخت (انشقاق)", "قیامت و معاد", "84:1", "84:25"], ["p_85_1", "داستان اصحاب اخدود (بروج)", "حکایات", "85:1", "85:22"], ["p_86_1", "آفرینش انسان و حقانیت قرآن (طارق)", "اعتقادات", "86:1", "86:17"], ["p_87_1", "تسبیح، تزکیه و برتری آخرت بر دنیا (اعلی)", "اخلاق و تربیت", "87:1", "87:19"], ["p_88_1", "چهره دوزخیان و بهشتیان و تفکر در خلقت (غاشیه)", "قیامت و معاد", "88:1", "88:26"], ["p_89_1", "سرگذشت عاد و ثمود و نفس مطمئنه (فجر)", "حکایات", "89:1", "89:30"], ["p_90_1", "آفرینش انسان در رنج و گذر از عقبه (بلد)", "اخلاق و تربیت", "90:1", "90:20"], ["p_91_1", "تزکیه نفس و داستان ناقه صالح (شمس)", "حکایات", "91:1", "91:15"], ["p_92_1", "سرانجام انفاق و تقوا در برابر بخل (لیل)", "اخلاق و تربیت", "92:1", "92:21"], ["p_93_1", "دلجویی از پیامبر و تکریم یتیم (ضحی)", "اخلاق و تربیت", "93:1", "93:11"], ["p_94_1", "شرح صدر و آسانی پس از سختی (شرح)", "اخلاق و تربیت", "94:1", "94:8"], ["p_95_1", "آفرینش انسان در بهترین صورت (تین)", "اعتقادات", "95:1", "95:8"], ["p_96_1", "نخستین وحی و ارزش علم و قلم (علق)", "اعتقادات", "96:1", "96:19"], ["p_97_1", "نزول قرآن و فضیلت شب قدر (قدر)", "اعتقادات", "97:1", "97:5"], ["p_98_1", "اخلاص در عبادت و سرانجام اهل ایمان (بینه)", "اعتقادات", "98:1", "98:8"], ["p_99_1", "زلزله قیامت و پاداش ذره‌ای خیر و شر (زلزله)", "قیامت و معاد", "99:1", "99:8"], ["p_100_1", "ناسپاسی انسان و آشکار شدن راز دل‌ها (عادیات)", "قیامت و معاد", "100:1", "100:11"], ["p_101_1", "ترازوی اعمال در روز قیامت (قارعه)", "قیامت و معاد", "101:1", "101:11"], ["p_102_1", "غفلت افزون‌طلبی و بازخواست نعمت‌ها (تکاثر)", "اخلاق و تربیت", "102:1", "102:8"], ["p_103_1", "زیانکاری انسان و راه نجات (عصر)", "اخلاق و تربیت", "103:1", "103:3"], ["p_104_1", "نکوهش عیب‌جویی و مال‌اندوزی (همزه)", "اخلاق و تربیت", "104:1", "104:9"], ["p_105_1", "داستان اصحاب فیل (فیل)", "حکایات", "105:1", "105:5"], ["p_106_1", "نعمت امنیت و روزی مکه (قریش)", "اخلاق و تربیت", "106:1", "106:4"], ["p_107_1", "نکوهش ریاکاری و بی‌توجهی به یتیم (ماعون)", "اخلاق و تربیت", "107:1", "107:7"], ["p_108_1", "بشارت کوثر و شکرگزاری (کوثر)", "اعتقادات", "108:1", "108:3"], ["p_109_1", "برائت از شرک و توحید عبادی (کافرون)", "اعتقادات", "109:1", "109:6"], ["p_110_1", "فتح مکه و فرمان تسبیح و استغفار (نصر)", "حکایات", "110:1", "110:3"], ["p_111_1", "سرانجام ابولهب (مسد)", "حکایات", "111:1", "111:5"], ["p_112_1", "توحید خالص و یگانگی خداوند (اخلاص)", "اعتقادات", "112:1", "112:4"], ["p_113_1", "پناه بردن از شر حسودان و تاریکی (فلق)", "دعا و مناجات", "113:1", "113:5"], ["p_114_1", "پناه بردن از وسواس شیطان (ناس)", "دعا و مناجات", "114:1", "114:6"]];
+
+    window.loadPresetQuranTopics = function() {
+      const selectedCat = document.getElementById('presetTopicCatSelect')?.value || 'all';
+      const list = getTopicsList();
+      const existingKeys = new Set();
+      for (const t of list) {
+        if (t.presetId) existingKeys.add(t.presetId);
+        existingKeys.add(`${t.kind}|${t.fromVerse || t.fromPage}|${t.toVerse || t.toPage}|${(t.title || '').trim()}`);
+      }
+
+      let added = 0;
+      for (const [pid, title, cat, fromVerse, toVerse] of PRESET_QURAN_TOPICS) {
+        if (selectedCat !== 'all' && cat !== selectedCat) continue;
+        const sig = `ayahs|${fromVerse}|${toVerse}|${title}`;
+        if (existingKeys.has(pid) || existingKeys.has(sig)) continue;
+        const col = PRESET_TOPIC_CAT_COLORS[cat] || '#0f766e';
+        list.push({
+          id: 'tp_' + pid,
+          presetId: pid,
+          isPreset: true,
+          title,
+          category: cat,
+          kind: 'ayahs',
+          fromVerse,
+          toVerse,
+          showAyahFrame: true,
+          showPageFrame: false,
+          showTitleTag: true,
+          showMarginBar: true,
+          borderColor: col,
+          borderWidth: 1.5,
+          borderOpacity: 0.72,
+          fillColor: col,
+          fillOpacity: 0
+        });
+        existingKeys.add(pid);
+        added++;
+      }
+
+      if (!added) {
+        showToast('همه موضوعات این دسته قبلاً اضافه شده‌اند.');
+        return;
+      }
+      userData.topicsVisible = true;
+      saveUserData();
+      updateTopicsVisibilityUI();
+      refreshBulkTopicColorOptions();
+      renderTopicsList();
+      renderAllVisibleTopics();
+      showToast(`${toFaNum(added)} موضوع دسته‌بندی‌شده به مصحف اضافه شد (همه قابل ویرایش و حذف هستند).`);
+    };
+
+    window.removePresetQuranTopics = function() {
+      const list = getTopicsList();
+      const presetCount = list.filter(t => t.isPreset).length;
+      if (!presetCount) {
+        showToast('موضوع آماده‌ای برای حذف وجود ندارد.');
+        return;
+      }
+      if (!confirm(`آیا ${toFaNum(presetCount)} موضوع آماده کل قرآن حذف شوند؟ (موضوعات شخصی شما دست‌نخورده می‌مانند)`)) return;
+      userData.topics = list.filter(t => !t.isPreset);
+      if (topicEditingId && !userData.topics.some(t => t.id === topicEditingId)) resetTopicForm();
+      saveUserData();
+      refreshBulkTopicColorOptions();
+      renderTopicsList();
+      renderAllVisibleTopics();
+      showToast('موضوعات آماده حذف شدند و موضوعات شخصی شما حفظ گردید.');
+    };
+
+    // ==================== همگام‌سازی خودکار با GitHub Private Gist (ویندوز ⇄ گوشی ⇄ تبلت) ====================
+    const GIST_CFG_KEY = 'mushaf_hifz_1405_gist_cfg_v1';
+    const GIST_FILENAME = 'mushaf-hifz-1405-sync.json';
+    let _suppressGistDirty = false;
+    let _gistLocalDirty = false;
+    let _gistSyncRunning = false;
+    let _gistPushTimer = null;
+    let _gistLastPullAt = 0;
+
+    function loadGistCfg() {
+      try {
+        const raw = localStorage.getItem(GIST_CFG_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            token: String(p.token || '').trim(),
+            gistId: String(p.gistId || '').trim(),
+            auto: p.auto !== undefined ? Boolean(p.auto) : true,
+            lastSyncedAt: Number(p.lastSyncedAt) || 0,
+            lastRemoteUpdatedAt: Number(p.lastRemoteUpdatedAt) || 0
+          };
+        }
+      } catch (e) {}
+      return { token: '', gistId: '', auto: true, lastSyncedAt: 0, lastRemoteUpdatedAt: 0 };
+    }
+
+    let gistCfg = loadGistCfg();
+
+    function saveGistCfg() {
+      try { localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistCfg)); } catch (e) {}
+    }
+
+    function formatSyncClock(ts) {
+      if (!ts) return '';
+      try {
+        return new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
+      } catch (e) {
+        return new Date(ts).toLocaleTimeString();
+      }
+    }
+
+    function updateGistSyncUI(state = null, customMsg = null) {
+      const dot = document.getElementById('gistSyncDot');
+      const stEl = document.getElementById('gistSyncStatus');
+      const tokEl = document.getElementById('gistTokenInput');
+      const idEl = document.getElementById('gistIdInput');
+      const autoEl = document.getElementById('gistAutoToggle');
+      const btnDis = document.getElementById('btnGistDisconnect');
+      const btnSync = document.getElementById('btnGistSyncNow');
+
+      if (tokEl && document.activeElement !== tokEl) tokEl.value = gistCfg.token || '';
+      if (idEl && document.activeElement !== idEl) idEl.value = gistCfg.gistId || '';
+      if (autoEl) autoEl.checked = Boolean(gistCfg.auto);
+      if (btnDis) btnDis.style.display = gistCfg.token ? 'inline-block' : 'none';
+      if (btnSync) btnSync.disabled = _gistSyncRunning;
+
+      if (dot) {
+        dot.className = 'gist-dot';
+        if (state === 'syncing' || _gistSyncRunning) dot.classList.add('syncing');
+        else if (state === 'err') dot.classList.add('err');
+        else if (gistCfg.token && gistCfg.gistId) dot.classList.add('ok');
+      }
+
+      if (stEl) {
+        if (customMsg) {
+          stEl.textContent = customMsg;
+        } else if (_gistSyncRunning) {
+          stEl.textContent = 'در حال همگام‌سازی با گیت‌هاب...';
+        } else if (gistCfg.token && gistCfg.gistId) {
+          const tStr = gistCfg.lastSyncedAt ? ` · آخرین سینک ${formatSyncClock(gistCfg.lastSyncedAt)}` : '';
+          stEl.textContent = `متصل ✓${tStr}`;
+        } else if (gistCfg.token) {
+          stEl.textContent = 'توکن ذخیره شد — دکمه همگام‌سازی را بزنید';
+        } else {
+          stEl.textContent = 'متصل نیست (توکن گیت‌هاب را وارد کنید)';
+        }
+      }
+    }
+
+    function gistHeaders(token) {
+      return {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    async function discoverExistingMushafGist(token) {
+      const res = await fetch('https://api.github.com/gists?per_page=100', {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        if (res.status === 401) throw new Error('توکن گیت‌هاب نامعتبر است یا دسترسی gist ندارد.');
+        throw new Error('خطا در اتصال به API گیت‌هاب (' + res.status + ')');
+      }
+      const list = await res.json();
+      if (!Array.isArray(list)) return null;
+      const found = list.find(g => g && g.files && g.files[GIST_FILENAME]);
+      return found ? found.id : null;
+    }
+
+    async function createPrivateMushafGist(token, payloadJson) {
+      const res = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: gistHeaders(token),
+        body: JSON.stringify({
+          description: 'Mushaf Hifz 1405 — همگام‌سازی خودکار شخصی',
+          public: false,
+          files: { [GIST_FILENAME]: { content: payloadJson } }
+        })
+      });
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) throw new Error('توکن دسترسی ساخت Gist (scope: gist) را ندارد.');
+        throw new Error('خطا در ساخت Gist خصوصی (' + res.status + ')');
+      }
+      const created = await res.json();
+      return created.id;
+    }
+
+    async function fetchRemoteGistPayload(token, gistId) {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?t=${Date.now()}`, {
+        headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}` }
+      });
+      if (res.status === 404) return { notFound: true };
+      if (!res.ok) throw new Error('خطا در دریافت فایل از Gist (' + res.status + ')');
+      const data = await res.json();
+      const fileObj = data?.files?.[GIST_FILENAME];
+      if (!fileObj) return { empty: true };
+      let content = fileObj.content || '';
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rRaw = await fetch(fileObj.raw_url);
+        if (rRaw.ok) content = await rRaw.text();
+      }
+      if (!content.trim()) return { empty: true };
+      try {
+        return { parsed: JSON.parse(content) };
+      } catch (e) {
+        return { empty: true };
+      }
+    }
+
+    async function pushPayloadToGist(token, gistId, payloadJson) {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        method: 'PATCH',
+        headers: gistHeaders(token),
+        body: JSON.stringify({
+          files: { [GIST_FILENAME]: { content: payloadJson } }
+        })
+      });
+      if (!res.ok) throw new Error('خطا در ذخیره تغییرات در Gist (' + res.status + ')');
+      return true;
+    }
+
+    function applyRemoteDataSilently(parsed, mode) {
+      _suppressGistDirty = true;
+      try {
+        applyParsedBackup(parsed, mode);
+        if (Number(parsed.updatedAt) > (Number(userData.updatedAt) || 0)) {
+          userData.updatedAt = Number(parsed.updatedAt);
+        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userData)); } catch (e) {}
+      } finally {
+        _suppressGistDirty = false;
+      }
+    }
+
+    window.syncWithGitHubGistNow = async function(isManual = false) {
+      if (_gistSyncRunning) return;
+      if (isManual) {
+        const tokInp = (document.getElementById('gistTokenInput')?.value || '').trim();
+        const idInp = (document.getElementById('gistIdInput')?.value || '').trim();
+        if (tokInp) gistCfg.token = tokInp;
+        gistCfg.gistId = idInp;
+        gistCfg.auto = Boolean(document.getElementById('gistAutoToggle')?.checked ?? true);
+        saveGistCfg();
+      }
+
+      if (!gistCfg.token) {
+        if (isManual) showToast('لطفاً ابتدا توکن شخصی گیت‌هاب (با دسترسی gist) را وارد کنید.');
+        updateGistSyncUI();
+        return;
+      }
+      if (!navigator.onLine) {
+        if (isManual) showToast('اینترنت قطع است؛ به‌محض اتصال، همگام‌سازی خودکار انجام می‌شود.');
+        updateGistSyncUI('err', 'آفلاین — در انتظار اتصال اینترنت');
+        return;
+      }
+
+      _gistSyncRunning = true;
+      updateGistSyncUI('syncing', 'در حال همگام‌سازی با گیت‌هاب...');
+
+      try {
+        if (!gistCfg.gistId) {
+          const discoveredId = await discoverExistingMushafGist(gistCfg.token);
+          if (discoveredId) {
+            gistCfg.gistId = discoveredId;
+            saveGistCfg();
+          }
+        }
+
+        if (!gistCfg.gistId) {
+          if (!userData.updatedAt) userData.updatedAt = Date.now();
+          const newId = await createPrivateMushafGist(gistCfg.token, JSON.stringify(userData));
+          gistCfg.gistId = newId;
+          gistCfg.lastSyncedAt = Date.now();
+          gistCfg.lastRemoteUpdatedAt = userData.updatedAt;
+          _gistLocalDirty = false;
+          _gistLastPullAt = Date.now();
+          saveGistCfg();
+          _gistSyncRunning = false;
+          updateGistSyncUI('ok');
+          if (isManual) showToast('Gist خصوصی ساخته شد و داده‌ها با موفقیت همگام‌سازی شدند ✓');
+          return;
+        }
+
+        const remoteRes = await fetchRemoteGistPayload(gistCfg.token, gistCfg.gistId);
+        if (remoteRes.notFound) {
+          if (!userData.updatedAt) userData.updatedAt = Date.now();
+          gistCfg.gistId = await createPrivateMushafGist(gistCfg.token, JSON.stringify(userData));
+          gistCfg.lastSyncedAt = Date.now();
+          gistCfg.lastRemoteUpdatedAt = userData.updatedAt;
+          _gistLocalDirty = false;
+          _gistLastPullAt = Date.now();
+          saveGistCfg();
+          _gistSyncRunning = false;
+          updateGistSyncUI('ok');
+          if (isManual) showToast('Gist جدید ساخته و همگام‌سازی شد ✓');
+          return;
+        }
+
+        const remoteData = remoteRes.parsed || null;
+        const remoteTs = Number(remoteData?.updatedAt) || 0;
+        const localTs = Number(userData.updatedAt) || 0;
+        const remoteChanged = Boolean(remoteData && remoteTs > (gistCfg.lastRemoteUpdatedAt || 0));
+        const isFirstSyncOnDevice = (gistCfg.lastSyncedAt === 0);
+
+        let shouldPush = false;
+
+        if (!remoteData) {
+          shouldPush = true;
+        } else if (isFirstSyncOnDevice) {
+          const localHasData = Object.keys(userData.highlights || {}).length > 0
+            || Object.keys(userData.notes || {}).length > 0
+            || (userData.links || []).length > 0
+            || (userData.topics || []).length > 0
+            || Object.keys(userData.drawings || {}).length > 0;
+          applyRemoteDataSilently(remoteData, localHasData ? 'merge' : 'replace');
+          if (localHasData) {
+            userData.updatedAt = Math.max(Date.now(), remoteTs + 1);
+            shouldPush = true;
+          }
+        } else if (remoteChanged && !_gistLocalDirty) {
+          applyRemoteDataSilently(remoteData, 'replace');
+        } else if (remoteChanged && _gistLocalDirty) {
+          applyRemoteDataSilently(remoteData, 'merge');
+          userData.updatedAt = Math.max(Date.now(), remoteTs + 1);
+          shouldPush = true;
+        } else if (_gistLocalDirty || localTs > remoteTs) {
+          if (!userData.updatedAt) userData.updatedAt = Date.now();
+          shouldPush = true;
+        }
+
+        if (shouldPush) {
+          await pushPayloadToGist(gistCfg.token, gistCfg.gistId, JSON.stringify(userData));
+          gistCfg.lastRemoteUpdatedAt = Number(userData.updatedAt) || Date.now();
+        } else if (remoteTs > 0) {
+          gistCfg.lastRemoteUpdatedAt = remoteTs;
+        }
+
+        _gistLocalDirty = false;
+        gistCfg.lastSyncedAt = Date.now();
+        _gistLastPullAt = Date.now();
+        saveGistCfg();
+        _gistSyncRunning = false;
+        updateGistSyncUI('ok');
+        if (isManual) showToast('همگام‌سازی با GitHub Gist با موفقیت انجام شد ✓');
+      } catch (err) {
+        _gistSyncRunning = false;
+        const msg = (err && err.message) ? err.message : 'خطا در همگام‌سازی گیت‌هاب';
+        updateGistSyncUI('err', msg);
+        if (isManual) showToast(msg);
+      }
+    };
+
+    function scheduleGitHubGistAutoPush() {
+      if (!gistCfg.token || !gistCfg.auto) return;
+      clearTimeout(_gistPushTimer);
+      _gistPushTimer = setTimeout(() => {
+        if (navigator.onLine && gistCfg.token && gistCfg.auto && _gistLocalDirty) {
+          syncWithGitHubGistNow(false);
+        }
+      }, 3800);
+    }
+
+    window.disconnectGitHubGist = function() {
+      if (!confirm('اتصال همگام‌سازی گیت‌هاب در این دستگاه قطع شود؟ (داده‌های فعلی شما پاک نمی‌شوند)')) return;
+      clearTimeout(_gistPushTimer);
+      gistCfg = { token: '', gistId: '', auto: true, lastSyncedAt: 0, lastRemoteUpdatedAt: 0 };
+      saveGistCfg();
+      updateGistSyncUI();
+      showToast('اتصال همگام‌سازی گیت‌هاب قطع شد.');
+    };
+
+    function initV47Features() {
+      updateGistSyncUI();
+      document.getElementById('gistAutoToggle')?.addEventListener('change', (e) => {
+        gistCfg.auto = Boolean(e.target.checked);
+        saveGistCfg();
+      });
+
+      if (gistCfg.token && gistCfg.auto && navigator.onLine) {
+        setTimeout(() => syncWithGitHubGistNow(false), 1200);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && gistCfg.token && gistCfg.auto && navigator.onLine) {
+          if (Date.now() - _gistLastPullAt > 25000) {
+            syncWithGitHubGistNow(false);
+          }
+        }
+      });
+      window.addEventListener('online', () => {
+        if (gistCfg.token && gistCfg.auto) {
+          setTimeout(() => syncWithGitHubGistNow(false), 1500);
+        }
+      });
+    }
+
     // ==================== پشتیبانی کامل PWA آفلاین (نصب روی گوشی/تبلت + میکروفون امن + حافظه پایدار) ====================
     let deferredPwaPrompt = null;
 
@@ -17510,6 +18057,7 @@
       initTasmeeControls();
       initV38Features();
       initV40Features();
+      initV47Features();
       initPwaSupport();
       updateTransTafsirIconsUI();
       document.body.classList.toggle('is-fullscreen', isFullscreen);
@@ -17692,10 +18240,13 @@
       document.getElementById('btnMyMuta').addEventListener('click', (e) => { e.stopPropagation(); openMyMutaDrawer('links'); });
       document.getElementById('fsBtnMyMuta').addEventListener('click', () => openMyMutaDrawer('links'));
 
-      // دکمه‌های کادر پیش‌نمایش دوصفحه‌ای ۴۰٪
-      document.getElementById('qlBtnJumpActive').addEventListener('click', () => {
-        const item = currentQuickLinksList[currentQuickActiveIdx];
-        if (item) jumpToVerse(item.otherKey);
+      // دکمه‌های کادر پیش‌نمایش دوصفحه‌ای ۴۰٪ + کلیک مستقیم روی هر آیه در پیش‌نمایش برای پرش به آن آیه
+      document.getElementById('qlSpreadStage')?.addEventListener('click', (e) => {
+        const mw = e.target.closest('.mini-word[data-verse-key]');
+        if (mw && mw.dataset.verseKey) {
+          e.stopPropagation();
+          jumpToVerse(mw.dataset.verseKey);
+        }
       });
       document.getElementById('qlBtnToggleLink').addEventListener('click', toggleLinkFromQuickPopover);
       document.getElementById('qlBtnReplayGlow').addEventListener('click', () => {
