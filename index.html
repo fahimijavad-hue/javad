@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۸ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۵۰ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="مصحف ۱۴۰۵" />
-  <link rel="manifest" href="./manifest.webmanifest?v=48" />
-  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=48" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=48" />
-  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=48" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=48" />
+  <link rel="manifest" href="./manifest.webmanifest?v=50" />
+  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=50" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=50" />
+  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=50" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=50" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -3482,18 +3482,34 @@
     }
     .topic-margin-tag {
       position: absolute;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      padding: 1.5px 6px;
-      border-radius: 999px;
+      padding: 5px 2px;
+      border-radius: 8px;
       white-space: nowrap;
-      max-width: 120px;
+      max-height: 128px;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: auto;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
       z-index: 14;
+      line-height: 1.15;
+      letter-spacing: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mushaf-page.page-right .topic-margin-tag {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .mushaf-page.page-left .topic-margin-tag {
+      writing-mode: vertical-lr;
+    }
+    .mushaf-spread.single-mode .topic-margin-tag {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
     }
 
     body.topic-pick-mode .q-word[data-type="word"] {
@@ -4545,6 +4561,50 @@
       font-weight: 700;
     }
 
+
+    /* ==================== نسخه ۴۹: ویرایش کامل همه ابزارهای رسم + فونت و سایز متن + نمایش بدون بریدگی روی عطف دو صفحه ==================== */
+    .mushaf-spread {
+      overflow: visible;
+    }
+    .mushaf-page.annot-drag-top,
+    .mushaf-page.annot-has-selected {
+      z-index: 29 !important;
+    }
+    .annot-endpoint-handle {
+      cursor: grab;
+    }
+    .annot-endpoint-handle:active {
+      cursor: grabbing;
+    }
+    .annot-text-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .annot-text-controls select {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
+      padding: 3px 5px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .annot-text-controls input[type="number"] {
+      width: 52px;
+      text-align: center;
+      font-size: 11px;
+      padding: 3px 4px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
   </style>
 </head>
 <body data-theme="paper">
@@ -5261,7 +5321,7 @@
       <input id="importFile" type="file" accept=".json" style="display:none;" />
     </div>
     <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۸</b></span>
+      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۵۰</b></span>
       <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11.5px; padding:4px 10px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()" title="پاکسازی کش کد برنامه و دریافت فوری آخرین نسخه از گیت‌هاب بدون پاک شدن یادداشت‌ها و ۶۰۴ صفحه">🔄 به‌روزرسانی نسخه</button>
     </div>
   </div>
@@ -5664,12 +5724,12 @@
 
           <div class="topic-swatch-row" title="رنگ‌های سریع هماهنگ">
             <span style="font-size:10.5px; color:var(--text-muted);">پیشنهادی:</span>
-            <button class="topic-swatch" style="background:#0f766e;" onclick="applyTopicPresetColor('#0f766e')"></button>
-            <button class="topic-swatch" style="background:#2563eb;" onclick="applyTopicPresetColor('#2563eb')"></button>
-            <button class="topic-swatch" style="background:#b45309;" onclick="applyTopicPresetColor('#b45309')"></button>
-            <button class="topic-swatch" style="background:#9333ea;" onclick="applyTopicPresetColor('#9333ea')"></button>
-            <button class="topic-swatch" style="background:#dc2626;" onclick="applyTopicPresetColor('#dc2626')"></button>
-            <button class="topic-swatch" style="background:#059669;" onclick="applyTopicPresetColor('#059669')"></button>
+            <button class="topic-swatch" style="background:#c2410c;" title="حکایات" onclick="applyTopicPresetColor('#c2410c')"></button>
+            <button class="topic-swatch" style="background:#0f766e;" title="احکام" onclick="applyTopicPresetColor('#0f766e')"></button>
+            <button class="topic-swatch" style="background:#1d4ed8;" title="اعتقادات" onclick="applyTopicPresetColor('#1d4ed8')"></button>
+            <button class="topic-swatch" style="background:#15803d;" title="اخلاق و تربیت" onclick="applyTopicPresetColor('#15803d')"></button>
+            <button class="topic-swatch" style="background:#7e22ce;" title="قیامت و معاد" onclick="applyTopicPresetColor('#7e22ce')"></button>
+            <button class="topic-swatch" style="background:#be123c;" title="دعا و مناجات" onclick="applyTopicPresetColor('#be123c')"></button>
           </div>
 
           <div class="topic-slider-row">
@@ -5815,6 +5875,19 @@
   <div id="annotTextModal" class="annot-text-modal">
     <div style="font-size:11.5px; font-weight:700; color:var(--accent);" id="annotTextModalTitle">متن یادداشت روی صفحه</div>
     <textarea id="annotTextInput" placeholder="متن یادداشت را بنویسید... (Enter برای ثبت، Shift+Enter سطر جدید)"></textarea>
+    <div class="annot-text-controls">
+      <label for="annotTextFontSelect" style="white-space:nowrap;">فونت:</label>
+      <select id="annotTextFontSelect" title="انتخاب فونت نوشته">
+        <option value="Vazirmatn, Vazir, Tahoma, sans-serif">وزیر (پیش‌فرض)</option>
+        <option value="'Vazir Thin', 'Vazirmatn', Tahoma, sans-serif">وزیر نازک (Thin)</option>
+        <option value="'B Nazanin', 'BNazanin', Tahoma, serif">بی نازنین (B Nazanin)</option>
+        <option value="'B Roya', 'BRoya', Tahoma, sans-serif">بی رویا (B Roya)</option>
+        <option value="'UthmanicHafs', 'Amiri Quran', serif">عثمان طه (قرآنی)</option>
+        <option value="Tahoma, sans-serif">تاهوما (Tahoma)</option>
+      </select>
+      <label for="annotTextSizeInput" style="white-space:nowrap;">سایز:</label>
+      <input id="annotTextSizeInput" type="number" min="7" max="42" step="1" value="12" title="اندازه فونت (۷ تا ۴۲)" />
+    </div>
     <div class="annot-text-modal-foot">
       <div style="display:flex; gap:5px;">
         <button id="btnAnnotTextCancel" style="font-size:11.5px; padding:4px 9px;">انصراف</button>
@@ -6767,6 +6840,7 @@
       userData.verbalPosFilter = verbalPosFilter;
       userData.flexMutaOn = flexMutaOn;
       userData.flexPct = flexPct;
+      if (userData.topicsSeededV50) userData.topicsSeededV50 = true;
       userData.qariSpeed = qariSpeed;
       userData.qariRepeat = qariRepeat;
       userData.qariContinuous = qariContinuous;
@@ -10050,43 +10124,50 @@
           <svg class="surah-frame-svg" viewBox="0 0 400 38" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="sgBg_${sId}" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.16"/>
-                <stop offset="22%" stop-color="var(--bg-surface)" stop-opacity="0.88"/>
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
+                <stop offset="18%" stop-color="var(--bg-surface)" stop-opacity="0.92"/>
                 <stop offset="50%" stop-color="var(--bg-page)" stop-opacity="0.96"/>
-                <stop offset="78%" stop-color="var(--bg-surface)" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.16"/>
+                <stop offset="82%" stop-color="var(--bg-surface)" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.22"/>
               </linearGradient>
             </defs>
-            <!-- قاب مستطیلی دوتایی بیرونی با گوشه‌های ظریف -->
-            <rect x="2" y="2" width="396" height="34" rx="5" fill="url(#sgBg_${sId})" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2"/>
-            <rect x="5.5" y="5" width="389" height="28" rx="3.5" fill="none" stroke="var(--accent)" stroke-opacity="0.32" stroke-width="0.8"/>
-
-            <!-- نقوش گوشه‌ها -->
-            <path d="M2,11 Q10,11 10,2 M398,11 Q390,11 390,2 M2,27 Q10,27 10,36 M398,27 Q390,27 390,36" fill="none" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1"/>
-
-            <!-- نوار تزئینی و شمسه سنتی سمت چپ -->
-            <path d="M12,19 L28,11 L82,11 L96,19 L82,27 L28,27 Z" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="0.9"/>
-            <g transform="translate(50,19)" stroke="var(--accent)" stroke-opacity="0.62" fill="var(--bg-page)" stroke-width="0.85">
-              <polygon points="0,-7 2.2,-2.2 7,0 2.2,2.2 0,7 -2.2,2.2 -7,0 -2.2,-2.2"/>
-              <circle cx="0" cy="0" r="2.2" fill="var(--accent)" fill-opacity="0.5" stroke="none"/>
+            <!-- قاب اسلیمی قرآن‌های چاپی با حفظ دقیق ابعاد و فاصله‌ها -->
+            <path d="M 14 3.5
+                     L 386 3.5
+                     Q 394.5 3.5 396 12
+                     L 398 19
+                     L 396 26
+                     Q 394.5 34.5 386 34.5
+                     L 14 34.5
+                     Q 5.5 34.5 4 26
+                     L 2 19
+                     L 4 12
+                     Q 5.5 3.5 14 3.5 Z"
+                  fill="url(#sgBg_${sId})" stroke="var(--accent)" stroke-width="1.35" stroke-opacity="0.82"/>
+            <path d="M 22 7.2
+                     L 378 7.2
+                     Q 387.5 7.2 389.5 14.5
+                     L 391 19
+                     L 389.5 23.5
+                     Q 387.5 30.8 378 30.8
+                     L 22 30.8
+                     Q 12.5 30.8 10.5 23.5
+                     L 9 19
+                     L 10.5 14.5
+                     Q 12.5 7.2 22 7.2 Z"
+                  fill="none" stroke="var(--accent)" stroke-width="0.72" stroke-opacity="0.48" stroke-dasharray="6 2.5"/>
+            <g stroke="var(--accent)" stroke-opacity="0.72" fill="none">
+              <circle cx="19" cy="19" r="5.2" stroke-width="0.85"/>
+              <path d="M 14 19 Q 19 11 24 19 Q 19 27 14 19 Z" fill="var(--accent)" fill-opacity="0.14" stroke-width="0.7"/>
+              <circle cx="381" cy="19" r="5.2" stroke-width="0.85"/>
+              <path d="M 376 19 Q 381 11 386 19 Q 381 27 376 19 Z" fill="var(--accent)" fill-opacity="0.14" stroke-width="0.7"/>
             </g>
-            <circle cx="24" cy="19" r="2.1" fill="var(--accent)" fill-opacity="0.4"/>
-            <circle cx="76" cy="19" r="2.1" fill="var(--accent)" fill-opacity="0.4"/>
-
-            <!-- نوار تزئینی و شمسه سنتی سمت راست -->
-            <path d="M388,19 L372,11 L318,11 L304,19 L318,27 L372,27 Z" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="0.9"/>
-            <g transform="translate(350,19)" stroke="var(--accent)" stroke-opacity="0.62" fill="var(--bg-page)" stroke-width="0.85">
-              <polygon points="0,-7 2.2,-2.2 7,0 2.2,2.2 0,7 -2.2,2.2 -7,0 -2.2,-2.2"/>
-              <circle cx="0" cy="0" r="2.2" fill="var(--accent)" fill-opacity="0.5" stroke="none"/>
+            <g stroke="var(--accent)" stroke-opacity="0.54" fill="none" stroke-width="0.75">
+              <path d="M 34 7.2 Q 48 2 62 7.2 Q 76 12.4 90 7.2 Q 104 2 118 7.2 Q 132 12.4 146 7.2 Q 160 2 174 7.2 Q 188 12.4 200 7.2 Q 212 12.4 226 7.2 Q 240 2 254 7.2 Q 268 12.4 282 7.2 Q 296 2 310 7.2 Q 324 12.4 338 7.2 Q 352 2 366 7.2"/>
+              <path d="M 34 30.8 Q 48 36 62 30.8 Q 76 25.6 90 30.8 Q 104 36 118 30.8 Q 132 25.6 146 30.8 Q 160 36 174 30.8 Q 188 25.6 200 30.8 Q 212 25.6 226 30.8 Q 240 36 254 30.8 Q 268 25.6 282 30.8 Q 296 36 310 30.8 Q 324 25.6 338 30.8 Q 352 36 366 30.8"/>
             </g>
-            <circle cx="376" cy="19" r="2.1" fill="var(--accent)" fill-opacity="0.4"/>
-            <circle cx="324" cy="19" r="2.1" fill="var(--accent)" fill-opacity="0.4"/>
-
-            <!-- کتیبه (قاب میانی اسلیمی) دور نام سوره -->
-            <path d="M96,19 C104,7 118,6 136,6 L264,6 C282,6 296,7 304,19 C296,31 282,32 264,32 L136,32 C118,32 104,31 96,19 Z"
-                  fill="var(--bg-page)" fill-opacity="0.94" stroke="var(--accent)" stroke-opacity="0.68" stroke-width="1.25"/>
-            <path d="M102,19 C109,9.5 121,8.8 138,8.8 L262,8.8 C279,8.8 291,9.5 298,19 C291,28.5 279,29.2 262,29.2 L138,29.2 C121,29.2 109,28.5 102,19 Z"
-                  fill="none" stroke="var(--accent)" stroke-opacity="0.32" stroke-width="0.75"/>
+            <path d="M 30 7.2 L 44 19 L 30 30.8" fill="none" stroke="var(--accent)" stroke-width="0.65" stroke-opacity="0.38"/>
+            <path d="M 370 7.2 L 356 19 L 370 30.8" fill="none" stroke="var(--accent)" stroke-width="0.65" stroke-opacity="0.38"/>
           </svg>
           <span class="surah-header-title" style="font-family:'UthmanicHafs','Amiri Quran',serif !important;">سُورَةُ ${sName}</span>
         </div>
@@ -13836,6 +13917,7 @@
         div.className = 'annot-text-fo';
         div.style.color = col;
         div.style.fontSize = fontSize + 'px';
+        div.style.fontFamily = item.fontFamily || 'Vazirmatn, Vazir, Tahoma, sans-serif';
         div.style.fontWeight = '600';
         div.textContent = item.text || '';
         fo.appendChild(div);
@@ -13894,6 +13976,7 @@
         div.className = 'annot-text-fo';
         div.style.color = item.fill ? col : 'var(--text-main)';
         div.style.fontSize = fontSize + 'px';
+        div.style.fontFamily = item.fontFamily || 'Vazirmatn, Vazir, Tahoma, sans-serif';
         div.style.fontWeight = '500';
         div.textContent = item.text || '';
         fo.appendChild(div);
@@ -13913,10 +13996,14 @@
       }
 
       if (isSelected && annotMode) {
+        const isLineEditable = (item.type === 'line' || item.type === 'zigzag' || item.type === 'arrow');
+        const isEllipseEditable = (item.type === 'ellipse');
         const isBoxEditable = (item.type === 'text' || item.type === 'callout' || item.type === 'rect');
         const b = isBoxEditable
           ? { x: item.x, y: item.y, w: Math.max(40, item.w || 110), h: Math.max(20, item.h || 26) }
-          : getItemBounds(item);
+          : (isEllipseEditable
+              ? { x: item.cx - item.rx, y: item.cy - item.ry, w: item.rx * 2, h: item.ry * 2 }
+              : getItemBounds(item));
         const cx = b.x + b.w / 2;
         const cy = b.y + b.h / 2;
         const rot = (item.type === 'text' || item.type === 'callout') ? (Number(item.rotation) || 0) : 0;
@@ -13957,6 +14044,35 @@
               'stroke-width': 2
             }));
           }
+        } else if (isEllipseEditable) {
+          selG.appendChild(createSvgEl('rect', {
+            class: 'annot-resize-handle',
+            'data-resize-handle': item.id,
+            x: b.x - 7, y: b.y + b.h - 1,
+            width: 10, height: 10, rx: 3,
+            fill: '#2563eb',
+            stroke: '#ffffff',
+            'stroke-width': 1.6
+          }));
+        } else if (isLineEditable) {
+          selG.appendChild(createSvgEl('circle', {
+            class: 'annot-endpoint-handle',
+            'data-endpoint-handle': 'p1',
+            'data-endpoint-id': item.id,
+            cx: item.x1, cy: item.y1, r: 5.5,
+            fill: '#ffffff',
+            stroke: '#16a34a',
+            'stroke-width': 2.2
+          }));
+          selG.appendChild(createSvgEl('circle', {
+            class: 'annot-endpoint-handle',
+            'data-endpoint-handle': 'p2',
+            'data-endpoint-id': item.id,
+            cx: item.x2, cy: item.y2, r: 5.5,
+            fill: '#ffffff',
+            stroke: '#2563eb',
+            'stroke-width': 2.2
+          }));
         }
         g.appendChild(selG);
       }
@@ -13969,10 +14085,18 @@
       if (!svg) return;
       svg.innerHTML = '';
       const list = getPageDrawings(page);
+      const pageEl = svg.closest('.mushaf-page');
+      let hasSelectedOrOverflow = false;
       for (const item of list) {
         const isSel = Boolean(annotSelected && annotSelected.page === page && annotSelected.id === item.id);
+        if (isSel) hasSelectedOrOverflow = true;
+        if (!hasSelectedOrOverflow && (item.type === 'text' || item.type === 'callout' || item.type === 'rect')) {
+          const w = Number(item.w) || 0;
+          if (item.x < 0 || item.x + w > BASE_PAGE_W) hasSelectedOrOverflow = true;
+        }
         svg.appendChild(buildAnnotationSvgGroup(item, isSel));
       }
+      if (pageEl) pageEl.classList.toggle('annot-has-selected', hasSelectedOrOverflow);
       if (previewItem) {
         const pg = buildAnnotationSvgGroup(previewItem, false);
         pg.style.opacity = '0.88';
@@ -13996,6 +14120,10 @@
 
       ttl.textContent = item.type === 'callout' ? 'متن کادر دیالوگ' : 'متن یادداشت روی صفحه';
       inp.value = item.text || '';
+      const fSel = document.getElementById('annotTextFontSelect');
+      const sInp = document.getElementById('annotTextSizeInput');
+      if (fSel) fSel.value = item.fontFamily || 'Vazirmatn, Vazir, Tahoma, sans-serif';
+      if (sInp) sInp.value = Math.round(item.size || Math.max(10, 8 + (item.width || 3) * 1.1));
       const delAnnotBtn = document.getElementById('btnAnnotTextDelete');
       if (delAnnotBtn) delAnnotBtn.style.display = (mode === 'edit') ? 'inline-block' : 'none';
       modal.classList.add('open');
@@ -14030,12 +14158,19 @@
         return;
       }
 
-      const fontSize = item.size || Math.max(10, 8 + (item.width || 3) * 1.1);
+      const fSel = document.getElementById('annotTextFontSelect');
+      const sInp = document.getElementById('annotTextSizeInput');
+      const rawSize = Number(sInp?.value);
+      const fontSize = (Number.isFinite(rawSize) && rawSize >= 7 && rawSize <= 42)
+        ? rawSize
+        : (item.size || Math.max(10, 8 + (item.width || 3) * 1.1));
+      const fontFamily = (fSel?.value || item.fontFamily || 'Vazirmatn, Vazir, Tahoma, sans-serif').trim();
       const dims = estimateTextBoxDims(text, fontSize, item.type === 'callout' ? 148 : 165);
       item.text = text;
       item.size = fontSize;
-      item.w = dims.w;
-      item.h = dims.h;
+      item.fontFamily = fontFamily;
+      if (!item.w || mode === 'new') item.w = dims.w;
+      if (!item.h || mode === 'new') item.h = dims.h;
       const svgEl = document.querySelector(`.page-annot-svg[data-annot-page="${page}"]`);
       const vb = getSvgViewBoxBounds(svgEl);
       item.x = Math.max(vb.minX + 4, Math.min(vb.maxX - item.w - 4, item.x));
@@ -14167,6 +14302,21 @@
             }
           }
 
+          const endpointHandle = e.target.closest('.annot-endpoint-handle');
+          if (endpointHandle) {
+            const id = endpointHandle.dataset.endpointId;
+            const which = endpointHandle.dataset.endpointHandle; // 'p1' | 'p2'
+            const item = getPageDrawings(page).find(it => it.id === id);
+            if (item && (item.type === 'line' || item.type === 'zigzag' || item.type === 'arrow')) {
+              pushAnnotUndo(page);
+              annotSelected = { page, id };
+              svgEl.closest('.mushaf-page')?.classList.add('annot-drag-top');
+              annotDragState = { mode: 'move-endpoint', page, svgEl, item, which, pointerId: e.pointerId };
+              try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+              return;
+            }
+          }
+
           const resizeHandle = e.target.closest('.annot-resize-handle');
           if (resizeHandle) {
             const id = resizeHandle.dataset.resizeHandle;
@@ -14175,13 +14325,21 @@
               pushAnnotUndo(page);
               annotSelected = { page, id };
               const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
-              annotDragState = {
-                mode: 'resize-box', page, svgEl, item,
-                startX: pUnc.x, startY: pUnc.y,
-                origX: item.x, origY: item.y,
-                origW: Math.max(44, item.w || 110), origH: Math.max(22, item.h || 26),
-                pointerId: e.pointerId
-              };
+              if (item.type === 'ellipse') {
+                annotDragState = {
+                  mode: 'resize-ellipse', page, svgEl, item,
+                  origCx: item.cx, origCy: item.cy,
+                  pointerId: e.pointerId
+                };
+              } else {
+                annotDragState = {
+                  mode: 'resize-box', page, svgEl, item,
+                  startX: pUnc.x, startY: pUnc.y,
+                  origX: item.x, origY: item.y,
+                  origW: Math.max(44, item.w || 110), origH: Math.max(22, item.h || 26),
+                  pointerId: e.pointerId
+                };
+              }
               try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
               return;
             }
@@ -14463,6 +14621,29 @@
           return;
         }
 
+        if (annotDragState.mode === 'move-endpoint') {
+          const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+          const it = annotDragState.item;
+          if (annotDragState.which === 'p1') {
+            const snapped = snapPointIfShift(it.x2, it.y2, pUnc.x, pUnc.y, e.shiftKey);
+            it.x1 = snapped.x; it.y1 = snapped.y;
+          } else {
+            const snapped = snapPointIfShift(it.x1, it.y1, pUnc.x, pUnc.y, e.shiftKey);
+            it.x2 = snapped.x; it.y2 = snapped.y;
+          }
+          renderPageAnnotations(page);
+          return;
+        }
+
+        if (annotDragState.mode === 'resize-ellipse') {
+          const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+          const it = annotDragState.item;
+          it.rx = Math.max(6, Math.round(Math.abs(pUnc.x - annotDragState.origCx)));
+          it.ry = Math.max(6, Math.round(Math.abs(pUnc.y - annotDragState.origCy)));
+          renderPageAnnotations(page);
+          return;
+        }
+
         if (annotDragState.mode === 'resize-box') {
           const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
           const it = annotDragState.item;
@@ -14613,7 +14794,7 @@
         try { svgEl.releasePointerCapture(st.pointerId); } catch (err) {}
 
         svgEl.closest('.mushaf-page')?.classList.remove('annot-drag-top');
-        if (st.mode === 'move' || st.mode === 'move-tip' || st.mode === 'resize-shl' || st.mode === 'resize-box' || st.mode === 'rotate-box') {
+        if (st.mode === 'move' || st.mode === 'move-tip' || st.mode === 'resize-shl' || st.mode === 'resize-box' || st.mode === 'rotate-box' || st.mode === 'move-endpoint' || st.mode === 'resize-ellipse') {
           if (st.mode === 'move' && st.moved && e) {
             transferAnnotItemIfMovedToOtherPage(st.item, page, svgEl, e.clientX, e.clientY);
           }
@@ -17087,7 +17268,7 @@
           }));
         }
 
-        // ۳) نوشتن عنوان موضوع روی صفحه (بدون هیچ خط عمودی کناری)
+        // ۳) انتقال عنوان موضوع به حاشیه بیرونیِ متن صفحه به‌صورت عمودی (پایین نوشته رو به وسط دو صفحه)
         const wantTitle = Boolean(t.showTitleTag ?? t.showMarginBar);
         if (wantTitle && t.title) {
           const minY = matchedBands.length ? matchedBands[0].y1 : 10;
@@ -17095,12 +17276,12 @@
           const tag = document.createElement('div');
           tag.className = 'topic-margin-tag';
           tag.textContent = t.title;
-          tag.style.top = Math.max(1, topPct - 1.4).toFixed(2) + '%';
+          tag.style.top = Math.max(1.5, Math.min(72, topPct)).toFixed(2) + '%';
           tag.style.background = 'var(--bg-page)';
-          tag.style.border = `1px solid ${hexToRgba(bCol, Math.max(0.45, bOp))}`;
+          tag.style.border = `1px solid ${hexToRgba(bCol, Math.max(0.55, bOp))}`;
           tag.style.color = bCol;
-          if (isLeftPage) tag.style.left = '8px';
-          else tag.style.right = '8px';
+          if (isLeftPage) tag.style.left = '-22px';
+          else tag.style.right = '-22px';
           tag.title = `${t.title} — ${formatTopicRangeLabel(t)} (کلیک برای ویرایش)`;
           tag.onclick = (ev) => { ev.stopPropagation(); editTopicById(t.id); };
           marginLayer.appendChild(tag);
@@ -17843,7 +18024,7 @@
     }
 
     // ==================== موضوع‌بندی آماده کل قرآن (۱۱۴ سوره — قابل ویرایش و حذف کامل) ====================
-    const PRESET_TOPIC_CAT_COLORS = {"حکایات": "#b45309", "احکام": "#0f766e", "اعتقادات": "#2563eb", "اخلاق و تربیت": "#059669", "قیامت و معاد": "#9333ea", "دعا و مناجات": "#dc2626"};
+    const PRESET_TOPIC_CAT_COLORS = {"حکایات": "#c2410c", "احکام": "#0f766e", "اعتقادات": "#1d4ed8", "اخلاق و تربیت": "#15803d", "قیامت و معاد": "#7e22ce", "دعا و مناجات": "#be123c"};
     const PRESET_QURAN_TOPICS = [["p_1_1", "حمد و دعای هدایت (فاتحه)", "دعا و مناجات", "1:1", "1:7"], ["p_2_1", "اوصاف متقین، کافران و منافقان", "اعتقادات", "2:1", "2:20"], ["p_2_2", "توحید، معجزه قرآن و آفرینش", "اعتقادات", "2:21", "2:29"], ["p_2_3", "آفرینش حضرت آدم و سجده فرشتگان", "حکایات", "2:30", "2:39"], ["p_2_4", "غرق شدن فرعون و نعمت‌های بنی‌اسرائیل", "حکایات", "2:49", "2:61"], ["p_2_5", "گاو بنی‌اسرائیل", "حکایات", "2:67", "2:74"], ["p_2_6", "هاروت و ماروت و سحر بابل", "حکایات", "2:102", "2:103"], ["p_2_7", "ساخت کعبه و دعای ابراهیم و اسماعیل", "دعا و مناجات", "2:124", "2:129"], ["p_2_8", "تغییر قبله به کعبه", "احکام", "2:142", "2:150"], ["p_2_9", "صبر در بلا و سعی صفا و مروه", "اخلاق و تربیت", "2:153", "2:158"], ["p_2_10", "قصاص و وصیت", "احکام", "2:178", "2:182"], ["p_2_11", "احکام روزه و ماه رمضان", "احکام", "2:183", "2:187"], ["p_2_12", "احکام حج و عمره", "احکام", "2:196", "2:203"], ["p_2_13", "احکام ازدواج، طلاق و عده", "احکام", "2:221", "2:237"], ["p_2_14", "داستان طالوت و جالوت", "حکایات", "2:246", "2:251"], ["p_2_15", "آیةالکرسی", "اعتقادات", "2:255", "2:257"], ["p_2_16", "مناظره ابراهیم با نمرود و عزیر", "حکایات", "2:258", "2:260"], ["p_2_17", "آداب انفاق در راه خدا", "اخلاق و تربیت", "2:261", "2:274"], ["p_2_18", "حرمت ربا و احکام قرض و دَین", "احکام", "2:275", "2:283"], ["p_2_19", "دعای پایانی سوره بقره", "دعا و مناجات", "2:285", "2:286"], ["p_3_1", "آیات محکم و متشابه و دعای ثبات قدم", "اعتقادات", "3:7", "3:9"], ["p_3_2", "داستان حضرت مریم، زکریا و عیسی", "حکایات", "3:33", "3:60"], ["p_3_3", "آیه مباهله", "حکایات", "3:61", "3:63"], ["p_3_4", "وحدت اسلامی و امر به معروف", "اخلاق و تربیت", "3:102", "3:110"], ["p_3_5", "غزوه بدر و احد", "حکایات", "3:121", "3:175"], ["p_3_6", "تفکر در آفرینش و دعای اولوالالباب", "دعا و مناجات", "3:190", "3:195"], ["p_4_1", "حقوق یتیمان و عدالت در خانواده", "احکام", "4:1", "4:10"], ["p_4_2", "احکام ارث", "احکام", "4:11", "4:12"], ["p_4_3", "محرمات ازدواج و حقوق همسران", "احکام", "4:19", "4:25"], ["p_4_4", "وضو، تیمم و آداب نماز", "احکام", "4:43", "4:43"], ["p_4_5", "امانت‌داری و عدالت در قضاوت", "اخلاق و تربیت", "4:58", "4:59"], ["p_4_6", "احکام قتل عمد و خطا (دیه و کفاره)", "احکام", "4:92", "4:93"], ["p_4_7", "نماز خوف و قصر در سفر", "احکام", "4:101", "4:103"], ["p_5_1", "حلال و حرام در خوراکی‌ها و شکار", "احکام", "5:1", "5:5"], ["p_5_2", "آیه وضو، غسل و تیمم", "احکام", "5:6", "5:6"], ["p_5_3", "داستان بنی‌اسرائیل و سرزمین مقدس", "حکایات", "5:20", "5:26"], ["p_5_4", "داستان هابیل و قابیل", "حکایات", "5:27", "5:32"], ["p_5_5", "حد محاربه و سرقت", "احکام", "5:33", "5:39"], ["p_5_6", "آیه ولایت و تبلیغ (غدیر)", "اعتقادات", "5:55", "5:67"], ["p_5_7", "کفاره سوگند، حرمت شراب و قمار", "احکام", "5:89", "5:96"], ["p_5_8", "نزول مائده آسمانی بر حواریون", "حکایات", "5:110", "5:115"], ["p_6_1", "توحید در آفرینش و علم غیب الهی", "اعتقادات", "6:59", "6:73"], ["p_6_2", "استدلال توحیدی حضرت ابراهیم", "حکایات", "6:74", "6:83"], ["p_6_3", "ده فرمان اخلاقی و اجتماعی قرآن", "اخلاق و تربیت", "6:151", "6:153"], ["p_7_1", "آفرینش آدم و وسوسه شیطان", "حکایات", "7:11", "7:25"], ["p_7_2", "آداب پوشش و پرهیز از اسراف", "اخلاق و تربیت", "7:26", "7:32"], ["p_7_3", "گفتگوی بهشتیان، دوزخیان و اصحاب اعراف", "قیامت و معاد", "7:44", "7:51"], ["p_7_4", "داستان نوح، هود، صالح، لوط و شعیب", "حکایات", "7:59", "7:93"], ["p_7_5", "موسی، فرعون، ساحران و میقات طور", "حکایات", "7:103", "7:156"], ["p_7_6", "اصحاب سبت (آزمایش ماهی‌گیری)", "حکایات", "7:163", "7:166"], ["p_7_7", "پیمان فطرت (عالم ذر) و بلعم باعورا", "اعتقادات", "7:172", "7:177"], ["p_8_1", "غزوه بدر و یاری فرشتگان", "حکایات", "8:5", "8:19"], ["p_8_2", "احکام خمس و غنائم", "احکام", "8:41", "8:41"], ["p_9_1", "برائت از مشرکان و غزوه حنین", "حکایات", "9:1", "9:27"], ["p_9_2", "ماجرای غار ثور و هجرت", "حکایات", "9:40", "9:40"], ["p_9_3", "مصارف هشت‌گانه زکات", "احکام", "9:60", "9:60"], ["p_9_4", "مسجد ضرار و غزوه تبوک", "حکایات", "9:107", "9:118"], ["p_10_1", "توحید، معاد و حقیقت دنیا", "اعتقادات", "10:1", "10:24"], ["p_10_2", "غرق شدن فرعون و نجات قوم یونس", "حکایات", "10:75", "10:98"], ["p_11_1", "داستان کشتی حضرت نوح و پسرش", "حکایات", "11:25", "11:49"], ["p_11_2", "داستان هود، صالح، ابراهیم، لوط و شعیب", "حکایات", "11:50", "11:95"], ["p_12_1", "خواب یوسف و افتادن در چاه", "حکایات", "12:4", "12:20"], ["p_12_2", "عفت حضرت یوسف و زندان مصر", "حکایات", "12:21", "12:53"], ["p_12_3", "عزیز مصر شدن یوسف و دیدار با یعقوب", "حکایات", "12:54", "12:101"], ["p_13_1", "نشانه‌های توحید در طبیعت و آرامش با یاد خدا", "اعتقادات", "13:1", "13:29"], ["p_14_1", "شکرگزاری و مثال شجره طیبه", "اخلاق و تربیت", "14:7", "14:27"], ["p_14_2", "دعای حضرت ابراهیم برای مکه و فرزندانش", "دعا و مناجات", "14:35", "14:41"], ["p_15_1", "حفظ قرآن و داستان آدم و ابلیس", "حکایات", "15:9", "15:44"], ["p_15_2", "مهمانان ابراهیم، قوم لوط و اصحاب حجر", "حکایات", "15:51", "15:84"], ["p_16_1", "نعمت‌های الهی و شگفتی زنبور عسل", "اعتقادات", "16:1", "16:69"], ["p_16_2", "فرمان به عدل و احسان و حکمت در دعوت", "اخلاق و تربیت", "16:90", "16:128"], ["p_17_1", "معراج پیامبر و احسان به والدین", "اخلاق و تربیت", "17:1", "17:39"], ["p_17_2", "اوقات نماز، نماز شب و عظمت قرآن", "احکام", "17:78", "17:89"], ["p_18_1", "داستان اصحاب کهف", "حکایات", "18:9", "18:26"], ["p_18_2", "داستان صاحب دو باغ (صاحب جنتین)", "حکایات", "18:32", "18:44"], ["p_18_3", "داستان حضرت موسی و خضر", "حکایات", "18:60", "18:82"], ["p_18_4", "داستان ذوالقرنین و سد یأجوج و مأجوج", "حکایات", "18:83", "18:98"], ["p_19_1", "دعای زکریا و ولادت یحیی و عیسی", "حکایات", "19:1", "19:40"], ["p_19_2", "داستان ابراهیم و پیامبران الهی", "حکایات", "19:41", "19:65"], ["p_20_1", "بعثت موسی در وادی طوی و دعای شرح صدر", "دعا و مناجات", "20:9", "20:36"], ["p_20_2", "موسی، فرعون، ساحران و گوساله سامری", "حکایات", "20:37", "20:98"], ["p_21_1", "ابراهیم و شکستن بت‌ها", "حکایات", "21:51", "21:73"], ["p_21_2", "داستان ایوب و دعای حضرت یونس", "دعا و مناجات", "21:83", "21:90"], ["p_22_1", "زلزله قیامت و مراحل آفرینش انسان", "قیامت و معاد", "22:1", "22:7"], ["p_22_2", "فلسفه و مناسک حج و قربانی", "احکام", "22:26", "22:37"], ["p_23_1", "اوصاف مؤمنان رستگار", "اخلاق و تربیت", "23:1", "23:11"], ["p_23_2", "مراحل خلقت جنین و حسرت هنگام مرگ", "قیامت و معاد", "23:12", "23:16"], ["p_24_1", "احکام حد زنا، قذف، لعان و ماجرای افک", "احکام", "24:1", "24:20"], ["p_24_2", "آداب ورود به خانه و حجاب و عفاف", "احکام", "24:27", "24:33"], ["p_24_3", "آیه نور و نشانه‌های قدرت الهی", "اعتقادات", "24:35", "24:46"], ["p_25_1", "اوصاف عبادالرحمن", "اخلاق و تربیت", "25:63", "25:77"], ["p_26_1", "داستان موسی و فرعون و ابراهیم و نوح", "حکایات", "26:10", "26:122"], ["p_26_2", "داستان هود، صالح، لوط و شعیب", "حکایات", "26:123", "26:191"], ["p_27_1", "سلیمان، هدهد و ملکه سبا", "حکایات", "27:15", "27:44"], ["p_28_1", "تولد موسی، مدین و هلاکت فرعون", "حکایات", "28:1", "28:42"], ["p_28_2", "داستان قارون و فرو رفتن در زمین", "حکایات", "28:76", "28:82"], ["p_29_1", "سنت آزمایش الهی و داستان نوح و ابراهیم", "اخلاق و تربیت", "29:1", "29:45"], ["p_30_1", "پیشگویی پیروزی روم و نشانه‌های توحید (فطرت)", "اعتقادات", "30:1", "30:30"], ["p_31_1", "اندرزهای حکیمانه لقمان به فرزندش", "اخلاق و تربیت", "31:12", "31:19"], ["p_32_1", "تدبیر آفرینش، شب‌زنده‌داری و معاد", "اعتقادات", "32:1", "32:22"], ["p_33_1", "غزوه احزاب (خندق)", "حکایات", "33:9", "33:27"], ["p_33_2", "آیه تطهیر، حجاب و صلوات بر پیامبر", "احکام", "33:32", "33:59"], ["p_34_1", "داستان داوود، سلیمان و سیل عرم قوم سبا", "حکایات", "34:10", "34:21"], ["p_35_1", "نشانه‌های توحید و عظمت علمای باخشیت", "اعتقادات", "35:1", "35:28"], ["p_36_1", "داستان اصحاب قریه (حبیب نجار)", "حکایات", "36:13", "36:32"], ["p_36_2", "دلایل معاد و قدرت «کن فیکون»", "قیامت و معاد", "36:77", "36:83"], ["p_37_1", "ذبح اسماعیل و داستان پیامبران در صافات", "حکایات", "37:75", "37:148"], ["p_38_1", "داستان داوود، سلیمان و صبر ایوب", "حکایات", "38:17", "38:44"], ["p_39_1", "آیه امید به رحمت خدا و صحنه‌های قیامت", "قیامت و معاد", "39:53", "39:75"], ["p_40_1", "داستان مؤمن آل فرعون", "حکایات", "40:23", "40:46"], ["p_41_1", "استقامت مؤمنان و دفع بدی با نیکی", "اخلاق و تربیت", "41:30", "41:36"], ["p_42_1", "مشورت، گذشت و اوصاف مؤمنان در شوری", "اخلاق و تربیت", "42:36", "42:43"], ["p_43_1", "غفلت از یاد خدا و داستان موسی و عیسی", "اعتقادات", "43:36", "43:65"], ["p_44_1", "شب قدر و عذاب قوم فرعون", "حکایات", "44:1", "44:33"], ["p_45_1", "نشانه‌های الهی و زانو زدن امت‌ها در قیامت", "قیامت و معاد", "45:1", "45:37"], ["p_46_1", "نیکی به والدین و داستان قوم عاد", "اخلاق و تربیت", "46:15", "46:26"], ["p_47_1", "احکام جهاد، اسیران و تدبر در قرآن", "احکام", "47:1", "47:24"], ["p_48_1", "صلح حدیبیه و بیعت رضوان", "حکایات", "48:1", "48:29"], ["p_49_1", "آداب اجتماعی: پرهیز از غیبت، تجسس و تمسخر", "اخلاق و تربیت", "49:1", "49:18"], ["p_50_1", "احاطه علم خدا، مرگ و روز قیامت (سوره ق)", "قیامت و معاد", "50:1", "50:45"], ["p_51_1", "مهمانان ابراهیم و هدف آفرینش انسان", "حکایات", "51:24", "51:58"], ["p_52_1", "سوگند به طور و نعمت‌های بهشتیان", "قیامت و معاد", "52:1", "52:28"], ["p_53_1", "معراج پیامبر و اصل مسئولیت فردی", "اعتقادات", "53:1", "53:42"], ["p_54_1", "شق‌القمر و سرگذشت اقوام پیشین", "حکایات", "54:1", "54:42"], ["p_55_1", "نعمت‌های دنیا و آخرت (سوره الرحمن)", "قیامت و معاد", "55:1", "55:78"], ["p_56_1", "گروه‌های سه‌گانه در قیامت (سوره واقعه)", "قیامت و معاد", "56:1", "56:96"], ["p_57_1", "تسبیح موجودات، انفاق و پرهیز از دلبستگی به دنیا", "اخلاق و تربیت", "57:1", "57:29"], ["p_58_1", "احکام ظهار و آداب مجالس و نجوا", "احکام", "58:1", "58:13"], ["p_59_1", "اخراج بنی‌نضیر، احکام فیء و اسماء حسنی", "احکام", "59:1", "59:24"], ["p_60_1", "آداب رابطه با غیرمسلمانان و بیعت زنان", "احکام", "60:1", "60:13"], ["p_61_1", "هماهنگی گفتار و عمل و جهاد در راه خدا", "اخلاق و تربیت", "61:1", "61:14"], ["p_62_1", "احکام و آداب نماز جمعه", "احکام", "62:9", "62:11"], ["p_63_1", "نشانه‌های منافقان و توصیه به انفاق", "اخلاق و تربیت", "63:1", "63:11"], ["p_64_1", "تغابن در قیامت و هشدار درباره فریب مال", "قیامت و معاد", "64:1", "64:18"], ["p_65_1", "احکام طلاق، عده و نفقه", "احکام", "65:1", "65:12"], ["p_66_1", "تذکر به همسران پیامبر و مثل آسیه و مریم", "حکایات", "66:1", "66:12"], ["p_67_1", "حکومت الهی و شگفتی آفرینش آسمان‌ها (ملک)", "اعتقادات", "67:1", "67:30"], ["p_68_1", "اخلاق عظیم پیامبر و داستان اصحاب باغ", "حکایات", "68:1", "68:33"], ["p_69_1", "وقوع قیامت و دریافت نامه اعمال (حاقه)", "قیامت و معاد", "69:1", "69:52"], ["p_70_1", "وصف قیامت و صفات نمازگزاران راستین", "قیامت و معاد", "70:1", "70:44"], ["p_71_1", "دعوت و مناجات حضرت نوح", "حکایات", "71:1", "71:28"], ["p_72_1", "ایمان گروهی از جنیان به قرآن (سوره جن)", "حکایات", "72:1", "72:28"], ["p_73_1", "آداب نماز شب و ترتیل قرآن (مزمل)", "اخلاق و تربیت", "73:1", "73:20"], ["p_74_1", "آغاز دعوت، پاکیزگی و سرنوشت مجرمان (مدثر)", "قیامت و معاد", "74:1", "74:56"], ["p_75_1", "سوگند به نفس لوامه و صحنه جان دادن (قیامت)", "قیامت و معاد", "75:1", "75:40"], ["p_76_1", "اطعام ابرار و نعمت‌های بهشتی (انسان)", "اخلاق و تربیت", "76:1", "76:31"], ["p_77_1", "تهدید مکذبان و نشانه‌های قیامت (مرسلات)", "قیامت و معاد", "77:1", "77:50"], ["p_78_1", "خبر بزرگ قیامت و پاداش متقین (نبأ)", "قیامت و معاد", "78:1", "78:40"], ["p_79_1", "قبض ارواح، داستان موسی و فرعون و قیامت (نازعات)", "قیامت و معاد", "79:1", "79:46"], ["p_80_1", "ارزش طالب حقیقت و فرار انسان در قیامت (عبس)", "اخلاق و تربیت", "80:1", "80:42"], ["p_81_1", "دگرگونی جهان در قیامت و عظمت وحی (تکویر)", "قیامت و معاد", "81:1", "81:29"], ["p_82_1", "گناه ناسپاسی و فرشتگان نویسنده اعمال (انفطار)", "قیامت و معاد", "82:1", "82:19"], ["p_83_1", "نکوهش کم‌فروشی و سرنوشت نیکان و بدان (مطففین)", "اخلاق و تربیت", "83:1", "83:36"], ["p_84_1", "شکافتن آسمان و حساب آسان و سخت (انشقاق)", "قیامت و معاد", "84:1", "84:25"], ["p_85_1", "داستان اصحاب اخدود (بروج)", "حکایات", "85:1", "85:22"], ["p_86_1", "آفرینش انسان و حقانیت قرآن (طارق)", "اعتقادات", "86:1", "86:17"], ["p_87_1", "تسبیح، تزکیه و برتری آخرت بر دنیا (اعلی)", "اخلاق و تربیت", "87:1", "87:19"], ["p_88_1", "چهره دوزخیان و بهشتیان و تفکر در خلقت (غاشیه)", "قیامت و معاد", "88:1", "88:26"], ["p_89_1", "سرگذشت عاد و ثمود و نفس مطمئنه (فجر)", "حکایات", "89:1", "89:30"], ["p_90_1", "آفرینش انسان در رنج و گذر از عقبه (بلد)", "اخلاق و تربیت", "90:1", "90:20"], ["p_91_1", "تزکیه نفس و داستان ناقه صالح (شمس)", "حکایات", "91:1", "91:15"], ["p_92_1", "سرانجام انفاق و تقوا در برابر بخل (لیل)", "اخلاق و تربیت", "92:1", "92:21"], ["p_93_1", "دلجویی از پیامبر و تکریم یتیم (ضحی)", "اخلاق و تربیت", "93:1", "93:11"], ["p_94_1", "شرح صدر و آسانی پس از سختی (شرح)", "اخلاق و تربیت", "94:1", "94:8"], ["p_95_1", "آفرینش انسان در بهترین صورت (تین)", "اعتقادات", "95:1", "95:8"], ["p_96_1", "نخستین وحی و ارزش علم و قلم (علق)", "اعتقادات", "96:1", "96:19"], ["p_97_1", "نزول قرآن و فضیلت شب قدر (قدر)", "اعتقادات", "97:1", "97:5"], ["p_98_1", "اخلاص در عبادت و سرانجام اهل ایمان (بینه)", "اعتقادات", "98:1", "98:8"], ["p_99_1", "زلزله قیامت و پاداش ذره‌ای خیر و شر (زلزله)", "قیامت و معاد", "99:1", "99:8"], ["p_100_1", "ناسپاسی انسان و آشکار شدن راز دل‌ها (عادیات)", "قیامت و معاد", "100:1", "100:11"], ["p_101_1", "ترازوی اعمال در روز قیامت (قارعه)", "قیامت و معاد", "101:1", "101:11"], ["p_102_1", "غفلت افزون‌طلبی و بازخواست نعمت‌ها (تکاثر)", "اخلاق و تربیت", "102:1", "102:8"], ["p_103_1", "زیانکاری انسان و راه نجات (عصر)", "اخلاق و تربیت", "103:1", "103:3"], ["p_104_1", "نکوهش عیب‌جویی و مال‌اندوزی (همزه)", "اخلاق و تربیت", "104:1", "104:9"], ["p_105_1", "داستان اصحاب فیل (فیل)", "حکایات", "105:1", "105:5"], ["p_106_1", "نعمت امنیت و روزی مکه (قریش)", "اخلاق و تربیت", "106:1", "106:4"], ["p_107_1", "نکوهش ریاکاری و بی‌توجهی به یتیم (ماعون)", "اخلاق و تربیت", "107:1", "107:7"], ["p_108_1", "بشارت کوثر و شکرگزاری (کوثر)", "اعتقادات", "108:1", "108:3"], ["p_109_1", "برائت از شرک و توحید عبادی (کافرون)", "اعتقادات", "109:1", "109:6"], ["p_110_1", "فتح مکه و فرمان تسبیح و استغفار (نصر)", "حکایات", "110:1", "110:3"], ["p_111_1", "سرانجام ابولهب (مسد)", "حکایات", "111:1", "111:5"], ["p_112_1", "توحید خالص و یگانگی خداوند (اخلاص)", "اعتقادات", "112:1", "112:4"], ["p_113_1", "پناه بردن از شر حسودان و تاریکی (فلق)", "دعا و مناجات", "113:1", "113:5"], ["p_114_1", "پناه بردن از وسواس شیطان (ناس)", "دعا و مناجات", "114:1", "114:6"]];
 
     window.loadPresetQuranTopics = function() {
@@ -17894,7 +18075,7 @@
       refreshBulkTopicColorOptions();
       renderTopicsList();
       renderAllVisibleTopics();
-      showToast(`${toFaNum(added)} موضوع دسته‌بندی‌شده به مصحف اضافه شد (همه قابل ویرایش و حذف هستند).`);
+      if (!userData.topicsSeededV50 || document.getElementById('topicsDrawer')?.classList.contains('open')) showToast(`${toFaNum(added)} موضوع دسته‌بندی‌شده به مصحف اضافه شد (همه قابل ویرایش و حذف هستند).`);
     };
 
     window.removePresetQuranTopics = function() {
@@ -18323,6 +18504,22 @@
       initV38Features();
       initV40Features();
       initV47Features();
+      if (!userData.topicsSeededV50) {
+        _suppressGistDirty = true;
+        try {
+          userData.topics = [];
+          userData.topicsVisible = true;
+          userData.topicsSeededV50 = true;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userData)); } catch (e) {}
+        } finally {
+          _suppressGistDirty = false;
+        }
+        const catSel = document.getElementById('presetTopicCatSelect');
+        if (catSel) catSel.value = 'all';
+        if (typeof loadPresetQuranTopics === 'function') {
+          loadPresetQuranTopics();
+        }
+      }
       initPwaSupport();
       updateTransTafsirIconsUI();
       document.body.classList.toggle('is-fullscreen', isFullscreen);
