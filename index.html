@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google" content="notranslate" />
-  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۷ (PWA آفلاین)</title>
+  <title>مصحف حفظ قرآن ۱۴۰۵ — نسخه ۴۸ (PWA آفلاین)</title>
   <meta name="theme-color" id="metaThemeColor" content="#fcfaf4" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="مصحف ۱۴۰۵" />
-  <link rel="manifest" href="./manifest.webmanifest?v=47" />
-  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=47" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=47" />
-  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=47" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=47" />
+  <link rel="manifest" href="./manifest.webmanifest?v=48" />
+  <link rel="icon" type="image/x-icon" href="./rehal.ico?v=48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./rehal-192.png?v=48" />
+  <link rel="icon" type="image/svg+xml" href="./rehal.svg?v=48" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./rehal-192.png?v=48" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -4524,6 +4524,27 @@
       cursor: text;
     }
 
+
+    /* ==================== نسخه ۴۸: جابه‌جایی آزاد بین دو صفحه + تغییر اندازه و چرخش کادر + حالت هوشمند همه ابزارها ==================== */
+    .mushaf-page.annot-drag-top {
+      z-index: 28 !important;
+    }
+    .annot-resize-handle {
+      cursor: nwse-resize;
+    }
+    .annot-rotate-handle {
+      cursor: grab;
+    }
+    .annot-rotate-handle:active {
+      cursor: grabbing;
+    }
+    .annot-smart-btn.active {
+      background: #0f766e !important;
+      color: #ffffff !important;
+      border-color: #0f766e !important;
+      font-weight: 700;
+    }
+
   </style>
 </head>
 <body data-theme="paper">
@@ -4641,6 +4662,7 @@
         <strong id="annotWidthVal" style="min-width:14px; text-align:center; color:var(--text-main);">۳</strong>
       </div>
 
+      <button id="btnAnnotSmart" class="annot-mini-btn annot-smart-btn active" title="حالت هوشمند برای همه ابزارهای رسم (شناخت کلمات، آیات و حاشیه صفحه)">⚡ هوشمند</button>
       <button id="btnAnnotFill" class="annot-mini-btn" title="پس‌زمینه ملایم برای کادر مستطیلی، بیضی، یادداشت و دیالوگ">پرکردن</button>
 
       <span class="annot-sep"></span>
@@ -5239,7 +5261,7 @@
       <input id="importFile" type="file" accept=".json" style="display:none;" />
     </div>
     <div style="border-top:1px dashed var(--border); padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۷</b></span>
+      <span style="font-size:11px; color:var(--text-muted);">نسخه فعلی: <b>۴۸</b></span>
       <button id="btnForceAppUpdate" class="scope-quick-btn" style="font-size:11.5px; padding:4px 10px; color:var(--accent); border-color:var(--accent);" onclick="forceUpdateAppVersion()" title="پاکسازی کش کد برنامه و دریافت فوری آخرین نسخه از گیت‌هاب بدون پاک شدن یادداشت‌ها و ۶۰۴ صفحه">🔄 به‌روزرسانی نسخه</button>
     </div>
   </div>
@@ -13141,6 +13163,7 @@
     let annotColor = '#dc2626';
     let annotWidth = 3;
     let annotFill = false;
+    let annotSmart = true;
     let annotSelected = null; // { page, id }
     let smartHlLastTap = { page: 0, verseKey: '', time: 0 };
     let smartHlLastTapId = '';
@@ -13238,15 +13261,55 @@
       return { minX: 0, minY: 0, width: BASE_PAGE_W, height: BASE_PAGE_H, maxX: BASE_PAGE_W, maxY: BASE_PAGE_H };
     }
 
-    function getSvgPoint(svgEl, clientX, clientY) {
+    function getSvgPoint(svgEl, clientX, clientY, allowOutside = false) {
       const r = svgEl.getBoundingClientRect();
       const b = getSvgViewBoxBounds(svgEl);
       const x = b.minX + ((clientX - r.left) / Math.max(1, r.width)) * b.width;
       const y = b.minY + ((clientY - r.top) / Math.max(1, r.height)) * b.height;
+      if (allowOutside) {
+        return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+      }
       return {
         x: Math.round(Math.max(b.minX, Math.min(b.maxX, x)) * 10) / 10,
         y: Math.round(Math.max(b.minY, Math.min(b.maxY, y)) * 10) / 10
       };
+    }
+
+    // انتقال یکپارچه هر شکل یا نوشته از یک صفحه به صفحه دیگر در نمای دوصفحه‌ای
+    function transferAnnotItemIfMovedToOtherPage(item, fromPage, fromSvgEl, clientX, clientY) {
+      const pageEls = Array.from(document.querySelectorAll('#spread .mushaf-page[data-page]'));
+      if (pageEls.length < 2) return fromPage;
+      let targetPageEl = null;
+      for (const pEl of pageEls) {
+        const r = pEl.getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+          targetPageEl = pEl;
+          break;
+        }
+      }
+      if (!targetPageEl) return fromPage;
+      const targetPage = Number(targetPageEl.dataset.page);
+      if (!targetPage || targetPage === fromPage) return fromPage;
+      const targetSvgEl = targetPageEl.querySelector(`.page-annot-svg[data-annot-page="${targetPage}"]`);
+      if (!targetSvgEl) return fromPage;
+
+      const ptFrom = getSvgPoint(fromSvgEl, clientX, clientY, true);
+      const ptTo = getSvgPoint(targetSvgEl, clientX, clientY, true);
+      const dx = ptTo.x - ptFrom.x;
+      const dy = ptTo.y - ptFrom.y;
+
+      const srcList = getPageDrawings(fromPage);
+      const idx = srcList.findIndex(it => it.id === item.id);
+      if (idx === -1) return fromPage;
+
+      pushAnnotUndo(targetPage);
+      srcList.splice(idx, 1);
+      moveAnnotationItem(item, dx, dy);
+      getPageDrawings(targetPage).push(item);
+      annotSelected = { page: targetPage, id: item.id };
+      renderPageAnnotations(fromPage);
+      renderPageAnnotations(targetPage);
+      return targetPage;
     }
 
     function snapPointIfShift(x1, y1, x2, y2, shiftKey) {
@@ -13752,10 +13815,15 @@
         }));
       } else if (item.type === 'text') {
         const fontSize = item.size || Math.max(10, 8 + sw * 1.2);
-        const w = Math.max(40, item.w || 110);
-        const h = Math.max(20, item.h || 26);
+        const w = Math.max(44, item.w || 110);
+        const h = Math.max(22, item.h || 26);
+        const cx = item.x + w / 2;
+        const cy = item.y + h / 2;
+        const rot = Number(item.rotation) || 0;
+        const inner = createSvgEl('g', rot ? { transform: `rotate(${rot.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})` } : {});
+
         if (item.fill) {
-          g.appendChild(createSvgEl('rect', {
+          inner.appendChild(createSvgEl('rect', {
             x: item.x, y: item.y, width: w, height: h,
             rx: 7, ry: 7,
             fill: hexToRgba(col, 0.13),
@@ -13771,22 +13839,22 @@
         div.style.fontWeight = '600';
         div.textContent = item.text || '';
         fo.appendChild(div);
-        g.appendChild(fo);
+        inner.appendChild(fo);
+        g.appendChild(inner);
       } else if (item.type === 'callout') {
         const fontSize = item.size || Math.max(9.5, 8 + sw * 1.0);
         const w = Math.max(64, item.w || 120);
         const h = Math.max(26, item.h || 34);
         const cx = item.x + w / 2;
         const cy = item.y + h / 2;
+        const rot = Number(item.rotation) || 0;
         const tx = item.tipX ?? (item.x + w / 2);
         const ty = item.tipY ?? (item.y + h + 18);
 
-        // محاسبه پایه مثلث اشاره‌گر کادر دیالوگ به سمت کلمه هدف
         const ang = Math.atan2(ty - cy, tx - cx);
         const perpX = -Math.sin(ang);
         const perpY = Math.cos(ang);
         const baseHalf = Math.min(8, Math.min(w, h) * 0.22);
-        // نقطه اتصال روی نزدیک‌ترین لبه مستطیل
         const edgeX = Math.max(item.x + 8, Math.min(item.x + w - 8, tx));
         const edgeY = Math.max(item.y + 8, Math.min(item.y + h - 8, ty));
         const bx1 = (edgeX + perpX * baseHalf).toFixed(1);
@@ -13794,11 +13862,8 @@
         const bx2 = (edgeX - perpX * baseHalf).toFixed(1);
         const by2 = (edgeY - perpY * baseHalf).toFixed(1);
 
-        const bgFill = item.fill
-          ? hexToRgba(col, 0.16)
-          : 'var(--bg-toolbar)';
+        const bgFill = item.fill ? hexToRgba(col, 0.16) : 'var(--bg-toolbar)';
 
-        // خط و بدنه دنباله دیالوگ
         g.appendChild(createSvgEl('polygon', {
           points: `${tx.toFixed(1)},${ty.toFixed(1)} ${bx1},${by1} ${bx2},${by2}`,
           fill: bgFill,
@@ -13807,21 +13872,22 @@
           'stroke-linejoin': 'round'
         }));
 
-        // بدنه کادر دیالوگ (گوشه‌گرد)
-        g.appendChild(createSvgEl('rect', {
+        const boxG = createSvgEl('g', rot ? { transform: `rotate(${rot.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})` } : {});
+        boxG.appendChild(createSvgEl('rect', {
           x: item.x, y: item.y, width: w, height: h,
           rx: 9, ry: 9,
           fill: bgFill,
           stroke: col,
           'stroke-width': Math.max(1.2, sw * 0.65)
         }));
-
-        // پوشاندن خط داخلی اتصال دنباله به کادر برای ظاهر کاملاً یکپارچه
-        g.appendChild(createSvgEl('polygon', {
-          points: `${tx.toFixed(1)},${ty.toFixed(1)} ${bx1},${by1} ${bx2},${by2}`,
-          fill: bgFill,
-          stroke: 'none'
-        }));
+        if (!rot) {
+          g.appendChild(boxG);
+          g.appendChild(createSvgEl('polygon', {
+            points: `${tx.toFixed(1)},${ty.toFixed(1)} ${bx1},${by1} ${bx2},${by2}`,
+            fill: bgFill,
+            stroke: 'none'
+          }));
+        }
 
         const fo = createSvgEl('foreignObject', { x: item.x + 2, y: item.y + 1, width: Math.max(20, w - 4), height: Math.max(16, h - 2) });
         const div = document.createElement('div');
@@ -13831,9 +13897,9 @@
         div.style.fontWeight = '500';
         div.textContent = item.text || '';
         fo.appendChild(div);
-        g.appendChild(fo);
+        boxG.appendChild(fo);
+        if (rot) g.appendChild(boxG);
 
-        // دستگیره جابه‌جایی نوک فلش دیالوگ در حالت انتخاب
         if (isSelected && annotMode) {
           g.appendChild(createSvgEl('circle', {
             class: 'annot-tip-handle',
@@ -13847,8 +13913,16 @@
       }
 
       if (isSelected && annotMode) {
-        const b = getItemBounds(item);
-        g.appendChild(createSvgEl('rect', {
+        const isBoxEditable = (item.type === 'text' || item.type === 'callout' || item.type === 'rect');
+        const b = isBoxEditable
+          ? { x: item.x, y: item.y, w: Math.max(40, item.w || 110), h: Math.max(20, item.h || 26) }
+          : getItemBounds(item);
+        const cx = b.x + b.w / 2;
+        const cy = b.y + b.h / 2;
+        const rot = (item.type === 'text' || item.type === 'callout') ? (Number(item.rotation) || 0) : 0;
+        const selG = createSvgEl('g', rot ? { transform: `rotate(${rot.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})` } : {});
+
+        selG.appendChild(createSvgEl('rect', {
           x: b.x - 3, y: b.y - 3,
           width: Math.max(8, b.w + 6), height: Math.max(8, b.h + 6),
           rx: 6, ry: 6,
@@ -13858,6 +13932,33 @@
           'stroke-dasharray': '4 3',
           'pointer-events': 'none'
         }));
+
+        if (isBoxEditable) {
+          selG.appendChild(createSvgEl('rect', {
+            class: 'annot-resize-handle',
+            'data-resize-handle': item.id,
+            x: b.x - 7, y: b.y + b.h - 1,
+            width: 10, height: 10, rx: 3,
+            fill: '#2563eb',
+            stroke: '#ffffff',
+            'stroke-width': 1.6
+          }));
+          if (item.type === 'text' || item.type === 'callout') {
+            selG.appendChild(createSvgEl('line', {
+              x1: cx, y1: b.y - 3, x2: cx, y2: b.y - 18,
+              stroke: '#2563eb', 'stroke-width': 1.3, 'pointer-events': 'none'
+            }));
+            selG.appendChild(createSvgEl('circle', {
+              class: 'annot-rotate-handle',
+              'data-rotate-handle': item.id,
+              cx: cx, cy: b.y - 21, r: 5.5,
+              fill: '#ffffff',
+              stroke: '#0f766e',
+              'stroke-width': 2
+            }));
+          }
+        }
+        g.appendChild(selG);
       }
 
       return g;
@@ -14066,6 +14167,39 @@
             }
           }
 
+          const resizeHandle = e.target.closest('.annot-resize-handle');
+          if (resizeHandle) {
+            const id = resizeHandle.dataset.resizeHandle;
+            const item = getPageDrawings(page).find(it => it.id === id);
+            if (item) {
+              pushAnnotUndo(page);
+              annotSelected = { page, id };
+              const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+              annotDragState = {
+                mode: 'resize-box', page, svgEl, item,
+                startX: pUnc.x, startY: pUnc.y,
+                origX: item.x, origY: item.y,
+                origW: Math.max(44, item.w || 110), origH: Math.max(22, item.h || 26),
+                pointerId: e.pointerId
+              };
+              try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+              return;
+            }
+          }
+
+          const rotateHandle = e.target.closest('.annot-rotate-handle');
+          if (rotateHandle) {
+            const id = rotateHandle.dataset.rotateHandle;
+            const item = getPageDrawings(page).find(it => it.id === id);
+            if (item) {
+              pushAnnotUndo(page);
+              annotSelected = { page, id };
+              annotDragState = { mode: 'rotate-box', page, svgEl, item, pointerId: e.pointerId };
+              try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+              return;
+            }
+          }
+
           const tipHandle = e.target.closest('.annot-tip-handle');
           if (tipHandle) {
             const id = tipHandle.dataset.tipHandle;
@@ -14084,8 +14218,10 @@
             const id = shapeG.dataset.annotId;
             const item = getPageDrawings(page).find(it => it.id === id);
             if (item) {
+              const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+              svgEl.closest('.mushaf-page')?.classList.add('annot-drag-top');
               annotSelected = { page, id };
-              annotDragState = { mode: 'move', page, svgEl, item, lastX: pt.x, lastY: pt.y, moved: false, snapshotPushed: false, pointerId: e.pointerId };
+              annotDragState = { mode: 'move', page, svgEl, item, lastX: pUnc.x, lastY: pUnc.y, moved: false, snapshotPushed: false, pointerId: e.pointerId };
               try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
               renderAllVisibleAnnotations();
               updateAnnotUI();
@@ -14227,18 +14363,58 @@
         if (annotTool === 'pen' || annotTool === 'highlighter') {
           draft = { id: makeAnnotId(), type: annotTool, points: [[pt.x, pt.y]], color: annotColor, width: annotWidth };
         } else if (annotTool === 'line' || annotTool === 'zigzag' || annotTool === 'arrow') {
-          draft = { id: makeAnnotId(), type: annotTool, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y, color: annotColor, width: annotWidth };
-        } else if (annotTool === 'rect') {
-          draft = { id: makeAnnotId(), type: 'rect', x: pt.x, y: pt.y, w: 1, h: 1, color: annotColor, width: annotWidth, fill: annotFill };
-        } else if (annotTool === 'ellipse') {
-          draft = { id: makeAnnotId(), type: 'ellipse', cx: pt.x, cy: pt.y, rx: 1, ry: 1, color: annotColor, width: annotWidth, fill: annotFill };
+          let sx = pt.x, sy = pt.y;
+          let smartCache = null, anchorIdx = -1;
+          if (annotSmart) {
+            smartCache = collectPageSmartWords(svgEl.closest('.mushaf-page'), svgEl);
+            anchorIdx = findSmartWordAtPoint(pt, smartCache, false);
+            if (anchorIdx >= 0) {
+              const w0 = smartCache.words[anchorIdx];
+              if (annotTool === 'arrow') { sx = w0.cx; sy = w0.cy; }
+              else { sx = w0.x2; sy = w0.y2 + 1.5; }
+            }
+          }
+          draft = { id: makeAnnotId(), type: annotTool, x1: sx, y1: sy, x2: sx, y2: sy, color: annotColor, width: annotWidth };
+          annotSelected = null;
+          annotDragState = { mode: 'draw', page, svgEl, startX: sx, startY: sy, draft, smartCache, anchorIdx, pointerId: e.pointerId };
+          try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+          renderPageAnnotations(page, draft);
+          return;
+        } else if (annotTool === 'rect' || annotTool === 'ellipse') {
+          let smartCache = null, anchorIdx = -1;
+          if (annotSmart) {
+            smartCache = collectPageSmartWords(svgEl.closest('.mushaf-page'), svgEl);
+            anchorIdx = findSmartWordAtPoint(pt, smartCache, false);
+          }
+          if (annotTool === 'rect') {
+            const w0 = anchorIdx >= 0 ? smartCache.words[anchorIdx] : null;
+            draft = w0
+              ? { id: makeAnnotId(), type: 'rect', x: w0.x1 - 3, y: w0.y1 - 2, w: (w0.x2 - w0.x1) + 6, h: (w0.y2 - w0.y1) + 4, color: annotColor, width: annotWidth, fill: annotFill }
+              : { id: makeAnnotId(), type: 'rect', x: pt.x, y: pt.y, w: 1, h: 1, color: annotColor, width: annotWidth, fill: annotFill };
+          } else {
+            const w0 = anchorIdx >= 0 ? smartCache.words[anchorIdx] : null;
+            draft = w0
+              ? { id: makeAnnotId(), type: 'ellipse', cx: w0.cx, cy: w0.cy, rx: (w0.x2 - w0.x1) / 2 + 4, ry: (w0.y2 - w0.y1) / 2 + 3, color: annotColor, width: annotWidth, fill: annotFill }
+              : { id: makeAnnotId(), type: 'ellipse', cx: pt.x, cy: pt.y, rx: 1, ry: 1, color: annotColor, width: annotWidth, fill: annotFill };
+          }
+          annotSelected = null;
+          annotDragState = { mode: 'draw', page, svgEl, startX: pt.x, startY: pt.y, draft, smartCache, anchorIdx, pointerId: e.pointerId };
+          try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+          renderPageAnnotations(page, draft);
+          return;
         } else if (annotTool === 'callout') {
           const vb = getSvgViewBoxBounds(svgEl);
+          let cTipX = pt.x, cTipY = pt.y;
+          if (annotSmart) {
+            const sc = collectPageSmartWords(svgEl.closest('.mushaf-page'), svgEl);
+            const wi = findSmartWordAtPoint(pt, sc, false);
+            if (wi >= 0) { cTipX = sc.words[wi].cx; cTipY = sc.words[wi].y2 + 1; }
+          }
           draft = {
             id: makeAnnotId(),
             type: 'callout',
-            tipX: pt.x,
-            tipY: pt.y,
+            tipX: cTipX,
+            tipY: cTipY,
             x: Math.max(vb.minX + 4, Math.min(vb.maxX - 114, pt.x - 55)),
             y: Math.max(vb.minY + 4, pt.y - 46),
             w: 110,
@@ -14287,17 +14463,46 @@
           return;
         }
 
+        if (annotDragState.mode === 'resize-box') {
+          const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+          const it = annotDragState.item;
+          const newRight = annotDragState.origX + annotDragState.origW;
+          const newW = Math.max(46, Math.min(380, newRight - pUnc.x));
+          const newH = Math.max(22, Math.min(320, pUnc.y - annotDragState.origY));
+          it.x = newRight - newW;
+          it.w = Math.round(newW);
+          it.h = Math.round(newH);
+          renderPageAnnotations(page);
+          return;
+        }
+
+        if (annotDragState.mode === 'rotate-box') {
+          const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+          const it = annotDragState.item;
+          const w = Math.max(44, it.w || 110);
+          const h = Math.max(22, it.h || 26);
+          const cx = it.x + w / 2;
+          const cy = it.y + h / 2;
+          let deg = (Math.atan2(pUnc.y - cy, pUnc.x - cx) * 180 / Math.PI) + 90;
+          const nearest45 = Math.round(deg / 45) * 45;
+          if (Math.abs(deg - nearest45) <= 4.5) deg = nearest45;
+          it.rotation = Math.round(deg);
+          renderPageAnnotations(page);
+          return;
+        }
+
         if (annotDragState.mode === 'move') {
-          const dx = pt.x - annotDragState.lastX;
-          const dy = pt.y - annotDragState.lastY;
+          const pUnc = getSvgPoint(svgEl, e.clientX, e.clientY, true);
+          const dx = pUnc.x - annotDragState.lastX;
+          const dy = pUnc.y - annotDragState.lastY;
           if (Math.hypot(dx, dy) < 0.6) return;
           if (!annotDragState.snapshotPushed) {
             pushAnnotUndo(page);
             annotDragState.snapshotPushed = true;
           }
           moveAnnotationItem(annotDragState.item, dx, dy);
-          annotDragState.lastX = pt.x;
-          annotDragState.lastY = pt.y;
+          annotDragState.lastX = pUnc.x;
+          annotDragState.lastY = pUnc.y;
           annotDragState.moved = true;
           renderPageAnnotations(page);
           return;
@@ -14325,23 +14530,72 @@
               renderPageAnnotations(page, d);
             }
           } else if (d.type === 'line' || d.type === 'zigzag' || d.type === 'arrow') {
+            if (annotSmart && annotDragState.smartCache && annotDragState.anchorIdx >= 0) {
+              const sc = annotDragState.smartCache;
+              const wEndIdx = findSmartWordAtPoint(pt, sc, true);
+              if (wEndIdx >= 0) {
+                const w0 = sc.words[annotDragState.anchorIdx];
+                const w1 = sc.words[wEndIdx];
+                if (d.type === 'arrow') {
+                  d.x1 = w0.cx; d.y1 = w0.cy;
+                  d.x2 = w1.cx; d.y2 = w1.cy;
+                } else {
+                  const sameLine = w0.lineIdx === w1.lineIdx;
+                  if (sameLine) {
+                    d.x1 = Math.max(w0.x2, w1.x2);
+                    d.x2 = Math.min(w0.x1, w1.x1);
+                    d.y1 = d.y2 = Math.max(w0.y2, w1.y2) + 1.5;
+                  } else {
+                    const snapped = snapPointIfShift(d.x1, d.y1, pt.x, pt.y, e.shiftKey);
+                    d.x2 = snapped.x; d.y2 = snapped.y;
+                  }
+                }
+                renderPageAnnotations(page, d);
+                return;
+              }
+            }
             const snapped = snapPointIfShift(d.x1, d.y1, pt.x, pt.y, e.shiftKey);
             d.x2 = snapped.x;
             d.y2 = snapped.y;
             renderPageAnnotations(page, d);
-          } else if (d.type === 'rect') {
-            d.x = Math.min(annotDragState.startX, pt.x);
-            d.y = Math.min(annotDragState.startY, pt.y);
-            d.w = Math.abs(pt.x - annotDragState.startX);
-            d.h = Math.abs(pt.y - annotDragState.startY);
-            renderPageAnnotations(page, d);
-          } else if (d.type === 'ellipse') {
-            const minX = Math.min(annotDragState.startX, pt.x);
-            const minY = Math.min(annotDragState.startY, pt.y);
-            d.rx = Math.abs(pt.x - annotDragState.startX) / 2;
-            d.ry = Math.abs(pt.y - annotDragState.startY) / 2;
-            d.cx = minX + d.rx;
-            d.cy = minY + d.ry;
+          } else if (d.type === 'rect' || d.type === 'ellipse') {
+            if (annotSmart && annotDragState.smartCache && annotDragState.anchorIdx >= 0) {
+              const sc = annotDragState.smartCache;
+              const wEndIdx = findSmartWordAtPoint(pt, sc, true);
+              if (wEndIdx >= 0) {
+                const a = Math.min(annotDragState.anchorIdx, wEndIdx);
+                const b = Math.max(annotDragState.anchorIdx, wEndIdx);
+                let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+                for (let k = a; k <= b; k++) {
+                  const wk = sc.words[k];
+                  minX = Math.min(minX, wk.x1); maxX = Math.max(maxX, wk.x2);
+                  minY = Math.min(minY, wk.y1); maxY = Math.max(maxY, wk.y2);
+                }
+                if (Number.isFinite(minX)) {
+                  if (d.type === 'rect') {
+                    d.x = minX - 3; d.y = minY - 2; d.w = (maxX - minX) + 6; d.h = (maxY - minY) + 4;
+                  } else {
+                    d.rx = (maxX - minX) / 2 + 4; d.ry = (maxY - minY) / 2 + 3;
+                    d.cx = (minX + maxX) / 2; d.cy = (minY + maxY) / 2;
+                  }
+                  renderPageAnnotations(page, d);
+                  return;
+                }
+              }
+            }
+            if (d.type === 'rect') {
+              d.x = Math.min(annotDragState.startX, pt.x);
+              d.y = Math.min(annotDragState.startY, pt.y);
+              d.w = Math.abs(pt.x - annotDragState.startX);
+              d.h = Math.abs(pt.y - annotDragState.startY);
+            } else {
+              const minX = Math.min(annotDragState.startX, pt.x);
+              const minY = Math.min(annotDragState.startY, pt.y);
+              d.rx = Math.abs(pt.x - annotDragState.startX) / 2;
+              d.ry = Math.abs(pt.y - annotDragState.startY) / 2;
+              d.cx = minX + d.rx;
+              d.cy = minY + d.ry;
+            }
             renderPageAnnotations(page, d);
           } else if (d.type === 'callout') {
             const vb = getSvgViewBoxBounds(svgEl);
@@ -14358,8 +14612,12 @@
         annotDragState = null;
         try { svgEl.releasePointerCapture(st.pointerId); } catch (err) {}
 
-        if (st.mode === 'move' || st.mode === 'move-tip' || st.mode === 'resize-shl') {
-          if (st.moved || st.mode === 'move-tip' || st.mode === 'resize-shl') {
+        svgEl.closest('.mushaf-page')?.classList.remove('annot-drag-top');
+        if (st.mode === 'move' || st.mode === 'move-tip' || st.mode === 'resize-shl' || st.mode === 'resize-box' || st.mode === 'rotate-box') {
+          if (st.mode === 'move' && st.moved && e) {
+            transferAnnotItemIfMovedToOtherPage(st.item, page, svgEl, e.clientX, e.clientY);
+          }
+          if (st.moved || st.mode !== 'move') {
             saveUserData();
             updateAnnotUI();
           }
@@ -14534,6 +14792,8 @@
       if (wSlider) wSlider.value = annotWidth;
       if (wVal) wVal.textContent = toFaNum(annotWidth);
 
+      const smartBtn = document.getElementById('btnAnnotSmart');
+      if (smartBtn) smartBtn.classList.toggle('active', annotSmart);
       const fillBtn = document.getElementById('btnAnnotFill');
       if (fillBtn) fillBtn.classList.toggle('active', annotFill);
 
@@ -14587,6 +14847,11 @@
       document.getElementById('annotWidthSlider').addEventListener('input', (e) => setAnnotWidth(e.target.value));
       document.getElementById('annotShlOpSlider')?.addEventListener('pointerdown', () => { if (annotSelected) pushAnnotUndo(annotSelected.page); });
       document.getElementById('annotShlOpSlider')?.addEventListener('input', (e) => setSelectedSmartHlOpacity(e.target.value));
+      document.getElementById('btnAnnotSmart')?.addEventListener('click', () => {
+        annotSmart = !annotSmart;
+        updateAnnotUI();
+        showToast(annotSmart ? 'حالت هوشمند (شناخت کلمات و آیات) برای همه ابزارها روشن شد.' : 'حالت رسم آزاد فعال شد.');
+      });
       document.getElementById('btnAnnotFill').addEventListener('click', () => {
         annotFill = !annotFill;
         if (annotSelected) {
