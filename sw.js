@@ -1,5 +1,5 @@
-// Service Worker — فهم قرآن (نسخه ۷۱ PWA آفلاین)
-const SHELL_CACHE = 'mushaf-hifz-1405-shell-v71';
+// Service Worker — فهم قرآن (نسخه ۷۲ PWA آفلاین)
+const SHELL_CACHE = 'mushaf-hifz-1405-shell-v72';
 const ASSET_CACHE = 'mushaf-hifz-1405-assets-v1';
 
 const SHELL_FILES = [
